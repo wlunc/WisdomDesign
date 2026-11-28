@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDSearchField` (source `contracts/WDSearchField
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:336,338,340,341,343,347,348,349,350,351,353,357,358,359,360,361,363,367,368,370,374,375,376,377,378,386,388,389,390,411,413,414,415,416,417`
+- `docs/specs/01-basic.md:336,338,340,341,343,347,348,349,350,351,353,357,358,359,360,361,363,367,368,370,374,375,376,377,378,380,382,383,384,386,388,389,390,392,396,397,398,399,400,401,403,407,408,409,411,413,414,415,416,417`
 
 ## 设计者摘要
 
@@ -53,11 +53,32 @@ Contract: `contracts-digest.json#WDSearchField` (source `contracts/WDSearchField
 - 状态=无结果; 视觉=容器保持正常；下方换成 `WDEmptyState`; 动效=—（`docs/specs/01-basic.md:377`）
 - 状态=禁用; 视觉=整体 40%; 动效=无（`docs/specs/01-basic.md:378`）
 
+## 布局（来自正式规格 §6）
+
+- 位于页头或列表上方，左右边距 `space.5`（16）（`docs/specs/01-basic.md:382`）
+- 与下方内容的间距 `space.4`（12）（`docs/specs/01-basic.md:383`）
+- 聚焦展开取消按钮时，**容器宽度收窄，不是整体右移**——列表内容位置保持不动（`docs/specs/01-basic.md:384`）
+
 ## 内容（来自正式规格 §7）
 
 - 占位符写清搜索范围：「搜索任务或成员」，不要只写「搜索」（`docs/specs/01-basic.md:388`）
 - 输入 1 个字符即可开始搜，不需要最少字符数（`docs/specs/01-basic.md:389`）
 - 无结果文案要给出下一步：「没找到"储物间"，换个词试试」（`docs/specs/01-basic.md:390`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=聚焦; 结果=键盘弹出，取消按钮展开（`docs/specs/01-basic.md:396`）
+- 操作=输入; 结果=300ms 防抖后过滤，输入过程中不阻塞（`docs/specs/01-basic.md:397`）
+- 操作=点击清除; 结果=清空内容，保持聚焦与取消按钮展开（`docs/specs/01-basic.md:398`）
+- 操作=点击取消; 结果=清空内容、收起键盘、取消按钮收回（`docs/specs/01-basic.md:399`）
+- 操作=回车; 结果=收起键盘，保留结果（`docs/specs/01-basic.md:400`）
+- 操作=结果更新; 结果=通过 `aria-live` 播报「找到 3 项」（`docs/specs/01-basic.md:401`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=取消按钮展开; 令牌=`motion.duration.fast` 160ms，宽度与透明度同步（`docs/specs/01-basic.md:407`）
+- 过渡=清除按钮出现; 令牌=`motion.duration.fast` 160ms 淡入（`docs/specs/01-basic.md:408`）
+- 过渡=结果刷新; 令牌=不做整列表动画，避免输入时闪烁（`docs/specs/01-basic.md:409`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -81,4 +102,5 @@ Contract: `contracts-digest.json#WDSearchField` (source `contracts/WDSearchField
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

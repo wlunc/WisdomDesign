@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDFAB` (source `contracts/WDFAB.yaml`, sha256 `
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:1576,1578,1580,1581,1583,1585,1587,1591,1592,1593,1595,1599,1600,1601,1603,1607,1608,1609,1610,1611,1620,1622,1623,1624,1644,1646,1647,1648,1649,1650`
+- `docs/specs/02-advanced.md:1576,1578,1580,1581,1583,1585,1587,1591,1592,1593,1595,1599,1600,1601,1603,1607,1608,1609,1610,1611,1613,1615,1616,1617,1618,1620,1622,1623,1624,1626,1630,1631,1632,1633,1635,1639,1640,1641,1642,1644,1646,1647,1648,1649,1650`
 
 ## 设计者摘要
 
@@ -48,11 +48,32 @@ Contract: `contracts-digest.json#WDFAB` (source `contracts/WDFAB.yaml`, sha256 `
 - 状态=展开; 视觉=图标旋转 45°，子操作逐个出现; 动效=240ms，错峰 40ms（`docs/specs/02-advanced.md:1610`）
 - 状态=禁用; 视觉=40%; 动效=无（`docs/specs/02-advanced.md:1611`）
 
+## 布局（来自正式规格 §6）
+
+- 距右边缘 `space.5`（18 视觉，取 18）（`docs/specs/02-advanced.md:1615`）
+- 距底部安全区 18；有 Tab 栏时改为 92（Tab 栏高 58 + 间距 8 + 留白）（`docs/specs/02-advanced.md:1616`）
+- 是页面**最后一个**进入无障碍焦点序列的交互元素（视觉上压在最上层，但逻辑顺序在内容之后）（`docs/specs/02-advanced.md:1617`）
+- 子操作向上展开，纵向排列，间距 `space.3`（8）（`docs/specs/02-advanced.md:1618`）
+
 ## 内容（来自正式规格 §7）
 
 - 图标必须配无障碍标签；展开态的子操作用"图标 + 文字"而不是纯图标（`docs/specs/02-advanced.md:1622`）
 - 一个页面最多一个 FAB（`docs/specs/02-advanced.md:1623`）
 - 展开态最多 4 个子操作，超过说明该用整页（`docs/specs/02-advanced.md:1624`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击; 结果=执行主操作 / 展开子操作（`docs/specs/02-advanced.md:1630`）
+- 操作=展开后点击遮罩; 结果=收起（`docs/specs/02-advanced.md:1631`）
+- 操作=展开后点击子操作; 结果=执行并收起（`docs/specs/02-advanced.md:1632`）
+- 操作=下拉滚动; 结果=缩小但不隐藏（隐藏后用户找不到）（`docs/specs/02-advanced.md:1633`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=按下; 令牌=`motion.duration.instant` 100ms（`docs/specs/02-advanced.md:1639`）
+- 过渡=展开; 令牌=240ms，子操作错峰 40ms，`motion.spring.gentle`（`docs/specs/02-advanced.md:1640`）
+- 过渡=图标旋转; 令牌=240ms `motion.spring.snappy`（`docs/specs/02-advanced.md:1641`）
+- 过渡=滚动缩放; 令牌=`motion.spring.gentle`（`docs/specs/02-advanced.md:1642`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -76,4 +97,5 @@ Contract: `contracts-digest.json#WDFAB` (source `contracts/WDFAB.yaml`, sha256 `
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

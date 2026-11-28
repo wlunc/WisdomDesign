@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDSegmentedControl` (source `contracts/WDSegmen
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:13,15,17,18,20,22,26,27,28,30,34,35,36,37,38,40,44,45,47,49,53,54,55,56,64,66,67,68,89,91,92,93,94,95`
+- `docs/specs/02-advanced.md:13,15,17,18,20,22,26,27,28,30,34,35,36,37,38,40,44,45,47,49,53,54,55,56,58,60,61,62,64,66,67,68,70,74,75,76,77,79,81,85,86,87,89,91,92,93,94,95`
 
 ## 设计者摘要
 
@@ -51,11 +51,31 @@ Contract: `contracts-digest.json#WDSegmentedControl` (source `contracts/WDSegmen
 - 状态=按下; 视觉=该段文字临时降到 70% 不透明度; 动效=100ms（`docs/specs/02-advanced.md:55`）
 - 状态=禁用; 视觉=整体 40%，不响应; 动效=无（`docs/specs/02-advanced.md:56`）
 
+## 布局（来自正式规格 §6）
+
+- 默认**内容宽度**（按段数与最小宽撑开）；需要撑满时用全宽并在两端留 `space.5`（`docs/specs/02-advanced.md:60`）
+- 与下方内容间距 `space.5`（16）（`docs/specs/02-advanced.md:61`）
+- 不与返回按钮、标题放在同一行（`docs/specs/02-advanced.md:62`）
+
 ## 内容（来自正式规格 §7）
 
 - 每段 2–4 个汉字，等长最佳（`docs/specs/02-advanced.md:66`）
 - 段文字不用标点、不用换行（`docs/specs/02-advanced.md:67`）
 - 同一组内句式一致（都是名词，或都是时间范围）（`docs/specs/02-advanced.md:68`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击未选项; 结果=切换，指示块滑动，内容替换（`docs/specs/02-advanced.md:74`）
+- 操作=点击已选项; 结果=**不重复触发**，不重置内容滚动位置（`docs/specs/02-advanced.md:75`）
+- 操作=横向拖动指示块; 结果=支持时实时跟随，松手吸附；不支持时只响应点击（`docs/specs/02-advanced.md:76`）
+- 操作=键盘; 结果=方向键在段之间移动并即时切换（`docs/specs/02-advanced.md:77`）
+- 内容切换时**保留各视图自己的滚动位置**，不共用。（`docs/specs/02-advanced.md:79`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=指示块滑动; 令牌=280ms，`motion.spring.snappy`（`docs/specs/02-advanced.md:85`）
+- 过渡=文字颜色与字重; 令牌=`motion.duration.fast` 160ms（`docs/specs/02-advanced.md:86`）
+- 过渡=内容替换; 令牌=不做交叉淡化——同页面切换用直接替换，避免重影（`docs/specs/02-advanced.md:87`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -79,4 +99,5 @@ Contract: `contracts-digest.json#WDSegmentedControl` (source `contracts/WDSegmen
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDTabBar` (source `contracts/WDTabBar.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:1356,1358,1360,1361,1363,1365,1367,1371,1372,1373,1374,1375,1376,1377,1379,1383,1384,1386,1390,1391,1392,1393,1401,1403,1404,1405,1421,1423,1424,1425,1426`
+- `docs/specs/02-advanced.md:1356,1358,1360,1361,1363,1365,1367,1371,1372,1373,1374,1375,1376,1377,1379,1383,1384,1386,1390,1391,1392,1393,1395,1397,1398,1399,1401,1403,1404,1405,1407,1411,1412,1413,1414,1416,1418,1419,1421,1423,1424,1425,1426`
 
 ## 设计者摘要
 
@@ -50,11 +50,29 @@ Contract: `contracts-digest.json#WDTabBar` (source `contracts/WDTabBar.yaml`, sh
 - 状态=按下; 视觉=图标缩放 0.94; 动效=100ms（`docs/specs/02-advanced.md:1392`）
 - 状态=带角标; 视觉=图标右上角计数徽标; 动效=—（`docs/specs/02-advanced.md:1393`）
 
+## 布局（来自正式规格 §6）
+
+- 浮在内容之上，内容底部需预留 58 + 8 + `space.5` = 82 的留白（`docs/specs/02-advanced.md:1397`）
+- 项目等分，各占相同宽度（`docs/specs/02-advanced.md:1398`）
+- 滚动时**可收缩为无标签的胶囊**，向上滚动立即展开（`docs/specs/02-advanced.md:1399`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 ≤ 4 个汉字，用名词（"今天"、"家庭"）（`docs/specs/02-advanced.md:1403`）
 - 不用图标代替标签（首次使用的用户认不出）（`docs/specs/02-advanced.md:1404`）
 - 角标计数超 99 显示"99+"，为 0 时隐藏（`docs/specs/02-advanced.md:1405`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击未选项; 结果=切换，重置该区域的导航栈（`docs/specs/02-advanced.md:1411`）
+- 操作=点击已选项; 结果=该区域滚动到顶部（**不重置导航栈**）（`docs/specs/02-advanced.md:1412`）
+- 操作=再次点击已选项且已在顶部; 结果=该区域滚动到顶部（无其他动作）（`docs/specs/02-advanced.md:1413`）
+- 操作=左右滑动内容; 结果=若支持，与点击等效（`docs/specs/02-advanced.md:1414`）
+
+## 动效（来自正式规格 §9）
+
+- 选中态 200ms 变色与字重过渡；收缩 / 展开 `motion.spring.gentle`；（`docs/specs/02-advanced.md:1418`）
+- 切换区域时**不做横向滑动动画**（会让人以为是同一页面的分页）。（`docs/specs/02-advanced.md:1419`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -77,4 +95,5 @@ Contract: `contracts-digest.json#WDTabBar` (source `contracts/WDTabBar.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

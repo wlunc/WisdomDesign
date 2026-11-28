@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDStepper` (source `contracts/WDStepper.yaml`, 
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:844,846,848,849,851,853,855,859,860,862,864,868,869,870,872,876,877,878,879,880,888,890,891,906,908,909,910,911,912`
+- `docs/specs/01-basic.md:844,846,848,849,851,853,855,859,860,862,864,868,869,870,872,876,877,878,879,880,882,884,885,886,888,890,891,893,897,898,899,900,902,904,906,908,909,910,911,912`
 
 ## 设计者摘要
 
@@ -48,10 +48,27 @@ Contract: `contracts-digest.json#WDStepper` (source `contracts/WDStepper.yaml`, 
 - 状态=到上限; 视觉=加号按钮禁用，减号正常（`docs/specs/01-basic.md:879`）
 - 状态=整体禁用; 视觉=全部 45%（`docs/specs/01-basic.md:880`）
 
+## 布局（来自正式规格 §6）
+
+- 表单里右对齐，与字段标签在同一行（`docs/specs/01-basic.md:884`）
+- 与相邻元素间距 `space.4`（12）（`docs/specs/01-basic.md:885`）
+- 容器宽度随内容变化，不拉伸（`docs/specs/01-basic.md:886`）
+
 ## 内容（来自正式规格 §7）
 
 - 数值用等宽数字，位数变化时容器宽度**可以**变化，但要给出 100ms 宽度过渡避免抖动（`docs/specs/01-basic.md:890`）
 - 到边界时不做提示文字，按钮置灰即可（`docs/specs/01-basic.md:891`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击 + / −; 结果=步进 1，带轻触觉（`docs/specs/01-basic.md:897`）
+- 操作=长按 + / −; 结果=连续步进，先慢后快（`docs/specs/01-basic.md:898`）
+- 操作=到达边界; 结果=按钮禁用，继续点击无效果、无触觉（`docs/specs/01-basic.md:899`）
+- 操作=键盘; 结果=方向键上下调整（`docs/specs/01-basic.md:900`）
+
+## 动效（来自正式规格 §9）
+
+- 数值切换 100ms 淡入（不是滑动，滑动会让连续步进时的数字糊成一片）；按钮按下 100ms；容器宽度变化 100ms。（`docs/specs/01-basic.md:904`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -75,4 +92,5 @@ Contract: `contracts-digest.json#WDStepper` (source `contracts/WDStepper.yaml`, 
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

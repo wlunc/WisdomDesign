@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDIconButton` (source `contracts/WDIconButton.y
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:143,145,147,148,150,152,154,158,159,161,163,167,168,169,170,171,173,175,176,183,185,186,198,200,201,202,203`
+- `docs/specs/01-basic.md:143,145,147,148,150,152,154,158,159,161,163,167,168,169,170,171,173,175,176,178,180,181,183,185,186,188,190,191,192,194,196,198,200,201,202,203`
 
 ## 设计者摘要
 
@@ -47,10 +47,25 @@ Contract: `contracts-digest.json#WDIconButton` (source `contracts/WDIconButton.y
 - 与 Button 一致：默认 / 按下（缩放 0.97）/ 聚焦（3pt 光环）/ 禁用（40%）。（`docs/specs/01-basic.md:175`）
 - 图标按钮**没有加载态**——加载状态下应当换成 `WDButton` 或骨架。（`docs/specs/01-basic.md:176`）
 
+## 布局（来自正式规格 §6）
+
+- 一行内最多 3 个，间距 `space.3`（8）（`docs/specs/01-basic.md:180`）
+- 导航栏内的图标按钮与屏幕边缘间距 `space.5`（16）（`docs/specs/01-basic.md:181`）
+
 ## 内容（来自正式规格 §7）
 
 - 必须提供无障碍标签，写**动作**而不是图标名：写"搜索"不写"放大镜"（`docs/specs/01-basic.md:185`）
 - 图标不配文字时不做视觉截断，图标本身保持完整（`docs/specs/01-basic.md:186`）
+
+## 交互（来自正式规格 §8）
+
+- 点击 → 立即执行，**不做二次确认**。（`docs/specs/01-basic.md:190`）
+- 破坏性动作不放在 IconButton 里——没有文字说明的删除按钮是事故源头。（`docs/specs/01-basic.md:191`）
+- 长按：默认不响应；工具栏场景可显示工具提示。（`docs/specs/01-basic.md:192`）
+
+## 动效（来自正式规格 §9）
+
+- 同 Button：按下 `motion.duration.instant`，聚焦光环 `motion.duration.fast`。（`docs/specs/01-basic.md:196`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -73,4 +88,5 @@ Contract: `contracts-digest.json#WDIconButton` (source `contracts/WDIconButton.y
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

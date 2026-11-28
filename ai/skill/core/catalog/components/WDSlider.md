@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDSlider` (source `contracts/WDSlider.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:747,749,751,752,754,756,758,762,763,764,765,766,768,772,773,774,776,780,781,782,783,791,793,794,795,812,814,815,816,817,818`
+- `docs/specs/01-basic.md:747,749,751,752,754,756,758,762,763,764,765,766,768,772,773,774,776,780,781,782,783,785,787,788,789,791,793,794,795,797,801,802,803,804,805,807,809,810,812,814,815,816,817,818`
 
 ## 设计者摘要
 
@@ -49,11 +49,30 @@ Contract: `contracts-digest.json#WDSlider` (source `contracts/WDSlider.yaml`, sh
 - 状态=聚焦; 视觉=手柄外扩 3pt 光环; 动效=160ms（`docs/specs/01-basic.md:782`）
 - 状态=禁用; 视觉=整体 45%，手柄变灰，不响应; 动效=无（`docs/specs/01-basic.md:783`）
 
+## 布局（来自正式规格 §6）
+
+- 轨道上方放标签（如"完成度"），右侧放当前值（"62%"），两者在同一行（`docs/specs/01-basic.md:787`）
+- 数值标签用等宽数字，避免拖动时宽度跳动（`docs/specs/01-basic.md:788`）
+- 与上下元素间距 `space.4`（12）（`docs/specs/01-basic.md:789`）
+
 ## 内容（来自正式规格 §7）
 
 - 数值格式固定：百分比带 `%`，时间带单位（"1 天前"），金额带货币符号（`docs/specs/01-basic.md:793`）
 - 拖动过程中实时更新数值，**松手才算一次有效变更**（`docs/specs/01-basic.md:794`）
 - 离散档位时显示档位名称而不是原始数字（`docs/specs/01-basic.md:795`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=拖动手柄; 结果=实时跟随，数值同步更新（`docs/specs/01-basic.md:801`）
+- 操作=点击轨道; 结果=跳到该位置并触发一次变更（`docs/specs/01-basic.md:802`）
+- 操作=拖到端点; 结果=到边界后不再移动，手柄给出阻力感（`docs/specs/01-basic.md:803`）
+- 操作=键盘; 结果=方向键 ±1 步长，`Home` / `End` 跳到两端（`docs/specs/01-basic.md:804`）
+- 操作=松手; 结果=触发一次 `onChange`，带轻触觉（`docs/specs/01-basic.md:805`）
+
+## 动效（来自正式规格 §9）
+
+- 手柄放大与数值更新 100ms（跟随手指，不能有延迟）；聚焦光环 160ms；（`docs/specs/01-basic.md:809`）
+- 点击轨道跳到位置时 200ms 过渡（不是瞬移）。（`docs/specs/01-basic.md:810`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -77,4 +96,5 @@ Contract: `contracts-digest.json#WDSlider` (source `contracts/WDSlider.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

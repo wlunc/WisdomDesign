@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDAvatar` (source `contracts/WDAvatar.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1115,1117,1119,1120,1122,1124,1126,1130,1131,1132,1133,1134,1136,1140,1141,1142,1143,1145,1149,1150,1151,1159,1161,1162,1163,1165,1167,1171,1172,1173,1174,1176,1177,1178,1179,1180,1194,1196,1197,1198,1199`
+- `docs/specs/01-basic.md:1115,1117,1119,1120,1122,1124,1126,1130,1131,1132,1133,1134,1136,1140,1141,1142,1143,1145,1149,1150,1151,1153,1155,1156,1157,1159,1161,1162,1163,1165,1167,1171,1172,1173,1174,1176,1177,1178,1179,1180,1182,1186,1187,1188,1190,1192,1194,1196,1197,1198,1199`
 
 ## 设计者摘要
 
@@ -49,6 +49,12 @@ Contract: `contracts-digest.json#WDAvatar` (source `contracts/WDAvatar.yaml`, sh
 - 状态=离线; 视觉=无状态点（**不用灰色点**，避免和在线点混淆）（`docs/specs/01-basic.md:1150`）
 - 状态=已停用成员; 视觉=头像整体 50% 并去饱和（四档底同时受影响，仍保留身份识别）（`docs/specs/01-basic.md:1151`）
 
+## 布局（来自正式规格 §6）
+
+- 与右侧文字间距 `space.4`（12）（`docs/specs/01-basic.md:1155`）
+- 列表行内头像与行边缘间距 `space.5`（16）（`docs/specs/01-basic.md:1156`）
+- 头像永远垂直居中于所在行（`docs/specs/01-basic.md:1157`）
+
 ## 内容（来自正式规格 §7）
 
 - 首字取名字第一个字符；英文名取首字母大写（`docs/specs/01-basic.md:1161`）
@@ -65,6 +71,16 @@ Contract: `contracts-digest.json#WDAvatar` (source `contracts/WDAvatar.yaml`, sh
 - **分配 = `FNV1a32(memberID) mod 4`**（成员 ID 的 UTF-8 字节做 FNV-1a，取 mod 4）。不用数组下标、不用出现顺序；**允许撞色**；（`docs/specs/01-basic.md:1178`）
 - 四色刻意**不进 `semantic`**（U12 槽位冻结在 32），落在令牌 `member.{light,dark}.tone-N`；（`docs/specs/01-basic.md:1179`）
 - 完整推导（含取样 fixture 与深色档抬亮理由）见 `../14-member-tones-media-tooltip.md` §1。（`docs/specs/01-basic.md:1180`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击（成员资料入口）; 结果=打开该成员的资料页（`docs/specs/01-basic.md:1186`）
+- 操作=点击（仅标识）; 结果=不响应，无按下反馈（`docs/specs/01-basic.md:1187`）
+- 操作=长按; 结果=显示成员名提示（仅紧凑列表里姓名被隐藏时）（`docs/specs/01-basic.md:1188`）
+
+## 动效（来自正式规格 §9）
+
+- 头像不做动画。照片加载完成用 160ms 淡入（不用缩放，避免列表滚动时抖动）。（`docs/specs/01-basic.md:1192`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -87,4 +103,5 @@ Contract: `contracts-digest.json#WDAvatar` (source `contracts/WDAvatar.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

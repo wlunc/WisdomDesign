@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDNavigationBar` (source `contracts/WDNavigatio
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:1247,1249,1251,1252,1254,1258,1259,1260,1261,1263,1267,1268,1269,1271,1273,1277,1278,1279,1281,1285,1286,1287,1288,1297,1299,1300,1301,1321,1323,1324,1325,1326,1327`
+- `docs/specs/02-advanced.md:1247,1249,1251,1252,1254,1258,1259,1260,1261,1263,1267,1268,1269,1271,1273,1277,1278,1279,1281,1285,1286,1287,1288,1290,1292,1293,1294,1295,1297,1299,1300,1301,1303,1307,1308,1309,1310,1311,1313,1317,1318,1319,1321,1323,1324,1325,1326,1327`
 
 ## 设计者摘要
 
@@ -51,11 +51,32 @@ Contract: `contracts-digest.json#WDNavigationBar` (source `contracts/WDNavigatio
 - 状态=大标题收缩; 视觉=大标题缩到内联标题的位置并降字号; 动效=`motion.spring.gentle`（`docs/specs/02-advanced.md:1287`）
 - 状态=返回按下; 视觉=按钮缩放 0.97 + `fill.pressed`; 动效=100ms（`docs/specs/02-advanced.md:1288`）
 
+## 布局（来自正式规格 §6）
+
+- 导航栏固定在顶部，内容在其下方滚动（`docs/specs/02-advanced.md:1292`）
+- 大标题模式下，大标题与内容左边缘对齐（`space.5`）（`docs/specs/02-advanced.md:1293`）
+- 右侧操作最多 2 个，超过时合并进"更多"（`docs/specs/02-advanced.md:1294`）
+- 页面内容顶部需预留 `space.7`（24）起始留白（`docs/specs/02-advanced.md:1295`）
+
 ## 内容（来自正式规格 §7）
 
 - 标题 ≤ 8 个汉字，用页面名而不是动作名（"家庭"而不是"查看家庭"）（`docs/specs/02-advanced.md:1299`）
 - 标题不用缩写、不用省略号；放不下时优先缩短文案（`docs/specs/02-advanced.md:1300`）
 - 返回按钮**只显示箭头不显示文字**（除非空间充裕且需要指明来源页）（`docs/specs/02-advanced.md:1301`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击返回; 结果=返回上一页（`docs/specs/02-advanced.md:1307`）
+- 操作=点击大标题; 结果=列表滚动到顶部（`docs/specs/02-advanced.md:1308`）
+- 操作=向下滚动; 结果=大标题收缩为内联，导航栏转玻璃底（`docs/specs/02-advanced.md:1309`）
+- 操作=向上滚动到顶; 结果=大标题恢复，导航栏转透明（`docs/specs/02-advanced.md:1310`）
+- 操作=边缘右滑（iOS）; 结果=返回上一页（`docs/specs/02-advanced.md:1311`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=大标题收缩 / 展开; 令牌=`motion.spring.gentle`，跟随滚动进度而非固定时长（`docs/specs/02-advanced.md:1317`）
+- 过渡=玻璃底切换; 令牌=`motion.duration.base` 240ms 交叉淡化（`docs/specs/02-advanced.md:1318`）
+- 过渡=返回按下; 令牌=`motion.duration.instant` 100ms（`docs/specs/02-advanced.md:1319`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -79,4 +100,5 @@ Contract: `contracts-digest.json#WDNavigationBar` (source `contracts/WDNavigatio
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

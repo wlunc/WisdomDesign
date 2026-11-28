@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDActionSheet` (source `contracts/WDActionSheet
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:653,655,657,658,660,664,665,666,668,670,674,675,676,677,678,679,681,685,686,687,689,693,694,695,696,704,706,707,708,723,725,726,727,728`
+- `docs/specs/02-advanced.md:653,655,657,658,660,664,665,666,668,670,674,675,676,677,678,679,681,685,686,687,689,693,694,695,696,698,700,701,702,704,706,707,708,710,714,715,716,717,719,721,723,725,726,727,728`
 
 ## 设计者摘要
 
@@ -53,11 +53,28 @@ Contract: `contracts-digest.json#WDActionSheet` (source `contracts/WDActionSheet
 - 状态=破坏性; 视觉=文字 `status.danger`; 动效=—（`docs/specs/02-advanced.md:695`）
 - 状态=关闭; 视觉=下滑淡出; 动效=240ms（`docs/specs/02-advanced.md:696`）
 
+## 布局（来自正式规格 §6）
+
+- 面板宽度 = 屏幕宽 − 2 × `space.5`（16）（`docs/specs/02-advanced.md:700`）
+- 操作列表底部与取消胶囊之间固定 `space.3`（8）（`docs/specs/02-advanced.md:701`）
+- 破坏性操作放在**列表最下方**（或独立成组），不能夹在中间（`docs/specs/02-advanced.md:702`）
+
 ## 内容（来自正式规格 §7）
 
 - 每项 ≤ 8 个汉字，动词开头（"复制链接"、"设为已完成"）（`docs/specs/02-advanced.md:706`）
 - 危险操作写清后果（"删除任务"而不是"删除"）（`docs/specs/02-advanced.md:707`）
 - 面板顶部可加一行标题说明操作对象（"整理储物间"），`type.footnote`，色 `text.secondary`（`docs/specs/02-advanced.md:708`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击某项; 结果=执行、关闭（`docs/specs/02-advanced.md:714`）
+- 操作=点击取消; 结果=关闭，不执行（`docs/specs/02-advanced.md:715`）
+- 操作=点击遮罩; 结果=同取消（`docs/specs/02-advanced.md:716`）
+- 操作=返回键 / `Esc`; 结果=同取消（`docs/specs/02-advanced.md:717`）
+
+## 动效（来自正式规格 §9）
+
+- 滑入 340ms `motion.spring.gentle`；关闭 240ms；行按下 100ms。（`docs/specs/02-advanced.md:721`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -80,4 +97,5 @@ Contract: `contracts-digest.json#WDActionSheet` (source `contracts/WDActionSheet
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

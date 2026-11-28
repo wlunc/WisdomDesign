@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDBanner` (source `contracts/WDBanner.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:858,860,862,863,865,867,871,872,873,874,876,880,881,882,883,884,886,890,891,892,893,895,897,901,902,903,911,913,914,915,930,932,933,934,935`
+- `docs/specs/02-advanced.md:858,860,862,863,865,867,871,872,873,874,876,880,881,882,883,884,886,890,891,892,893,895,897,901,902,903,905,907,908,909,911,913,914,915,917,921,922,923,925,927,928,930,932,933,934,935`
 
 ## 设计者摘要
 
@@ -53,11 +53,28 @@ Contract: `contracts-digest.json#WDBanner` (source `contracts/WDBanner.yaml`, sh
 - 状态=可关闭; 说明=右上角有关闭键，关闭后本次会话不再出现（`docs/specs/02-advanced.md:902`）
 - 状态=出现; 说明=240ms 淡入 + 8pt 下移，不循环（`docs/specs/02-advanced.md:903`）
 
+## 布局（来自正式规格 §6）
+
+- 页面顶部，或所在分组内顶部，左右边距 `space.5`（16）（`docs/specs/02-advanced.md:907`）
+- 与下方内容间距 `space.4`（12）（`docs/specs/02-advanced.md:908`）
+- 同一页面最多 2 条，多条时按严重度排序：错误 → 警示 → 信息（`docs/specs/02-advanced.md:909`）
+
 ## 内容（来自正式规格 §7）
 
 - 一句话说清"发生了什么 + 需要做什么"："网络不可用，改动已暂存本地"（`docs/specs/02-advanced.md:913`）
 - ≤ 40 个汉字，超过 2 行说明这条信息不该用 Banner 承载（`docs/specs/02-advanced.md:914`）
 - 操作按钮文案具体："去设置"、"重试"，不用"知道了"（`docs/specs/02-advanced.md:915`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击操作按钮; 结果=执行对应动作，Banner 可保留或关闭（`docs/specs/02-advanced.md:921`）
+- 操作=点击关闭键; 结果=关闭，本次会话不再出现（持久化到会话级，不写磁盘）（`docs/specs/02-advanced.md:922`）
+- 操作=点击 Banner 本体; 结果=无操作时无响应（`docs/specs/02-advanced.md:923`）
+
+## 动效（来自正式规格 §9）
+
+- 出现 240ms 淡入 + 8pt 下移；关闭 160ms 淡出 + 高度收起。（`docs/specs/02-advanced.md:927`）
+- **不做循环动画**，也不做呼吸效果——常驻元素持续动会持续抢注意力。（`docs/specs/02-advanced.md:928`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -80,4 +97,5 @@ Contract: `contracts-digest.json#WDBanner` (source `contracts/WDBanner.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

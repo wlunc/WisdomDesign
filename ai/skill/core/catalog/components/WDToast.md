@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDToast` (source `contracts/WDToast.yaml`, sha2
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:754,756,758,759,761,763,765,767,771,772,773,774,775,776,778,782,783,784,785,787,791,792,793,794,795,803,805,806,807,825,827,828,829,830,831`
+- `docs/specs/02-advanced.md:754,756,758,759,761,763,765,767,771,772,773,774,775,776,778,782,783,784,785,787,791,792,793,794,795,797,799,800,801,803,805,806,807,809,813,814,815,816,818,822,823,825,827,828,829,830,831`
 
 ## 设计者摘要
 
@@ -52,11 +52,29 @@ Contract: `contracts-digest.json#WDToast` (source `contracts/WDToast.yaml`, sha2
 - 状态=消失; 时长=160ms 淡出（`docs/specs/02-advanced.md:794`）
 - 状态=手指悬停; 时长=暂停计时（`docs/specs/02-advanced.md:795`）
 
+## 布局（来自正式规格 §6）
+
+- 底部居中，距安全区 `space.5`（16）（`docs/specs/02-advanced.md:799`）
+- 同时只显示**一条**；新 Toast 顶掉旧 Toast，不排队堆叠（`docs/specs/02-advanced.md:800`）
+- 与底部 Tab 栏共存时出现在 Tab 栏上方 `space.4`（12）（`docs/specs/02-advanced.md:801`）
+
 ## 内容（来自正式规格 §7）
 
 - 一句话 ≤ 20 个汉字，说结果不说过程（"任务已保存"而不是"正在保存任务"）（`docs/specs/02-advanced.md:805`）
 - 不用"成功！"这类只有情绪没有信息的文案（`docs/specs/02-advanced.md:806`）
 - 带操作时按钮文案具体："撤销"而不是"好"（`docs/specs/02-advanced.md:807`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击 Toast; 结果=无操作时为无响应（不关闭）；带操作时触发该操作并关闭（`docs/specs/02-advanced.md:813`）
+- 操作=点击页面其他区域; 结果=**不关闭**，Toast 自己会消失（`docs/specs/02-advanced.md:814`）
+- 操作=向上滑; 结果=立即关闭（`docs/specs/02-advanced.md:815`）
+- 操作=连续触发; 结果=复用同一个 Toast，重置计时并替换内容（`docs/specs/02-advanced.md:816`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=出现; 令牌=`motion.component.toast-in` 320ms，上移 12pt + 淡入，`motion.spring.gentle`（`docs/specs/02-advanced.md:822`）
+- 过渡=消失; 令牌=`motion.duration.fast` 160ms 淡出（不做位移，避免和出现方向相反显得突兀）（`docs/specs/02-advanced.md:823`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -80,4 +98,5 @@ Contract: `contracts-digest.json#WDToast` (source `contracts/WDToast.yaml`, sha2
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

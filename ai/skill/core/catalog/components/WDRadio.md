@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDRadio` (source `contracts/WDRadio.yaml`, sha2
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:656,658,660,661,663,665,667,671,672,674,676,680,681,683,687,688,689,690,698,700,701,702,716,718,719,720,721,722`
+- `docs/specs/01-basic.md:656,658,660,661,663,665,667,671,672,674,676,680,681,683,687,688,689,690,692,694,695,696,698,700,701,702,704,708,709,710,712,714,716,718,719,720,721,722`
 
 ## 设计者摘要
 
@@ -46,11 +46,27 @@ Contract: `contracts-digest.json#WDRadio` (source `contracts/WDRadio.yaml`, sha2
 - 状态=按下; 视觉=缩放至 0.92; 动效=100ms; 触觉=轻（`docs/specs/01-basic.md:689`）
 - 状态=禁用; 视觉=整体 40%，**保留选中状态**; 动效=无; 触觉=无（`docs/specs/01-basic.md:690`）
 
+## 布局（来自正式规格 §6）
+
+- 纵向排列，组内间距 `space.4`（12）（`docs/specs/01-basic.md:694`）
+- 一组最多 5 项，超过改用 `WDPicker`（`docs/specs/01-basic.md:695`）
+- 一组内**不换行**：换行会让用户误以为分成两组（`docs/specs/01-basic.md:696`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 2–10 个汉字，名词短语（`docs/specs/01-basic.md:700`）
 - 同组内所有选项的句式保持一致（都是名词，或都是"动词 + 宾语"）（`docs/specs/01-basic.md:701`）
 - 不要加"请选择"之类的引导语，选项本身就是引导（`docs/specs/01-basic.md:702`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击选项; 结果=选中该项，同组其余项自动取消（`docs/specs/01-basic.md:708`）
+- 操作=点击已选项; 结果=**保持选中**，不提供取消（单选组的语义是"必须有一个"）（`docs/specs/01-basic.md:709`）
+- 操作=键盘; 结果=方向键在组内移动并即时选中，`Tab` 整组进出一个焦点（`docs/specs/01-basic.md:710`）
+
+## 动效（来自正式规格 §9）
+
+- 内圆点 200ms `cubic-bezier(.2, 1.5, .5, 1)`；外圈底色 220ms 线性；按下缩放 100ms。（`docs/specs/01-basic.md:714`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -74,4 +90,5 @@ Contract: `contracts-digest.json#WDRadio` (source `contracts/WDRadio.yaml`, sha2
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDCheckbox` (source `contracts/WDCheckbox.yaml`
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:547,549,551,552,554,556,560,561,562,564,568,569,571,573,577,578,579,581,585,586,587,588,589,590,598,600,601,602,622,624,625,626,627,628,629`
+- `docs/specs/01-basic.md:547,549,551,552,554,556,560,561,562,564,568,569,571,573,577,578,579,581,585,586,587,588,589,590,592,594,595,596,598,600,601,602,604,608,609,610,611,613,617,618,619,620,622,624,625,626,627,628,629`
 
 ## 设计者摘要
 
@@ -52,11 +52,31 @@ Contract: `contracts-digest.json#WDCheckbox` (source `contracts/WDCheckbox.yaml`
 - 状态=禁用; 视觉=整体 40%，**保留当前勾选状态**; 动效=无; 触觉=无（`docs/specs/01-basic.md:589`）
 - 状态=光晕; 视觉=选中瞬间外扩，`brand` 42% → 透明; 动效=`motion.component.checkbox-glow` 400ms; 触觉=—（`docs/specs/01-basic.md:590`）
 
+## 布局（来自正式规格 §6）
+
+- 纵向列表，行间距 `space.4`（12）（`docs/specs/01-basic.md:594`）
+- 多列最多两列，列间距 `space.5`（16）（`docs/specs/01-basic.md:595`）
+- 任务行内，方框在左，与标题间距 `space.3`（8）（`docs/specs/01-basic.md:596`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 2–12 个汉字，名词短语或短句（`docs/specs/01-basic.md:600`）
 - 不用问句（"是否共享？"），直接写状态（"共享给家人"）（`docs/specs/01-basic.md:601`）
 - 任务行标题过长时截断，不换行（`docs/specs/01-basic.md:602`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击方框; 结果=切换，光晕播放一次（`docs/specs/01-basic.md:608`）
+- 操作=点击标签; 结果=同方框（`docs/specs/01-basic.md:609`）
+- 操作=任务行内点击整行; 结果=切换完成状态（`docs/specs/01-basic.md:610`）
+- 操作=半选点击; 结果=变为全选（不做三态循环）（`docs/specs/01-basic.md:611`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=勾的描边; 令牌=`motion.component.checkbox-draw` 260ms，`cubic-bezier(.2, 1.6, .5, 1)`（`docs/specs/01-basic.md:617`）
+- 过渡=填充与投影; 令牌=220ms，同曲线（`docs/specs/01-basic.md:618`）
+- 过渡=光晕扩散; 令牌=`motion.component.checkbox-glow` 400ms，只播一次（`docs/specs/01-basic.md:619`）
+- 过渡=按下缩放; 令牌=`motion.duration.instant` 100ms（`docs/specs/01-basic.md:620`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -81,4 +101,5 @@ Contract: `contracts-digest.json#WDCheckbox` (source `contracts/WDCheckbox.yaml`
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

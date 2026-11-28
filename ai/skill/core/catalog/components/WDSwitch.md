@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDSwitch` (source `contracts/WDSwitch.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:444,446,448,449,451,453,455,457,461,462,464,466,470,471,473,475,479,480,481,482,490,492,493,514,516,517,518,519,520`
+- `docs/specs/01-basic.md:444,446,448,449,451,453,455,457,461,462,464,466,470,471,473,475,479,480,481,482,484,486,487,488,490,492,493,495,499,500,501,502,504,508,509,510,512,514,516,517,518,519,520`
 
 ## 设计者摘要
 
@@ -47,10 +47,30 @@ Contract: `contracts-digest.json#WDSwitch` (source `contracts/WDSwitch.yaml`, sh
 - 状态=按下; 视觉=滑块临时放大到 1.06; 动效=100ms; 触觉=—（`docs/specs/01-basic.md:481`）
 - 状态=禁用; 视觉=整体 40%，不响应; 动效=无; 触觉=无（`docs/specs/01-basic.md:482`）
 
+## 布局（来自正式规格 §6）
+
+- 开关固定在行右侧，与右边缘间距 `space.5`（16）（`docs/specs/01-basic.md:486`）
+- 整行可点：点击标签区域同样切换，热区不小于 `size.touch-target-min-ios`（Android 用 `size.touch-target-min-android`）（`docs/specs/01-basic.md:487`）
+- 与上一行的间距 `space.4`（12）（`docs/specs/01-basic.md:488`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 4–10 个汉字，动词或名词短语，不用疑问句（`docs/specs/01-basic.md:492`）
 - 描述一行，最多 18 个汉字，超过换成两行说明文字而不是截断（`docs/specs/01-basic.md:493`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击轨道; 结果=切换，立即写入（`docs/specs/01-basic.md:499`）
+- 操作=拖动滑块; 结果=实时跟随手指，松手按位置吸附到最近的一端（`docs/specs/01-basic.md:500`）
+- 操作=点击标签区域; 结果=同点击轨道（`docs/specs/01-basic.md:501`）
+- 操作=写入失败; 结果=轨道回弹到原位置 + `WDBanner` 说明原因，**不做静默失败**（`docs/specs/01-basic.md:502`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=滑块位移; 令牌=`motion.component.switch-knob` 300ms，`cubic-bezier(.2, 1.5, .45, 1)`（`docs/specs/01-basic.md:508`）
+- 过渡=轨道变色; 令牌=`motion.component.switch-track` 260ms 线性（`docs/specs/01-basic.md:509`）
+- 过渡=按下放大; 令牌=`motion.duration.instant` 100ms（`docs/specs/01-basic.md:510`）
+- 滑块用弹性曲线，轨道用线性——两者时长不同步是刻意的，视觉上滑块"甩"到位、底色随后跟上。（`docs/specs/01-basic.md:512`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -74,4 +94,5 @@ Contract: `contracts-digest.json#WDSwitch` (source `contracts/WDSwitch.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDPicker` (source `contracts/WDPicker.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:120,122,124,125,127,131,132,133,135,139,140,141,142,143,145,149,150,151,153,155,159,160,161,162,163,171,173,174,175,193,195,196,197,198`
+- `docs/specs/02-advanced.md:120,122,124,125,127,131,132,133,135,139,140,141,142,143,145,149,150,151,153,155,159,160,161,162,163,165,167,168,169,171,173,174,175,177,181,182,183,184,186,188,190,191,193,195,196,197,198`
 
 ## 设计者摘要
 
@@ -53,11 +53,30 @@ Contract: `contracts-digest.json#WDPicker` (source `contracts/WDPicker.yaml`, sh
 - 状态=已选; 视觉=当前项左侧打勾，其余等高占位; 动效=—（`docs/specs/02-advanced.md:162`）
 - 状态=禁用; 视觉=整体 40%; 动效=无（`docs/specs/02-advanced.md:163`）
 
+## 布局（来自正式规格 §6）
+
+- 触发入口在表单里右对齐，与标签同一行（`docs/specs/02-advanced.md:167`）
+- 弹出层从触发入口对齐展开，空间不足时自动翻转方向（`docs/specs/02-advanced.md:168`）
+- 弹出层与触发入口间距 `space.2`（4）（`docs/specs/02-advanced.md:169`）
+
 ## 内容（来自正式规格 §7）
 
 - 选项文字 2–8 个汉字，左对齐（`docs/specs/02-advanced.md:173`）
 - 支持分组标题（`type.overline`），分组内选项缩进 `space.5`（`docs/specs/02-advanced.md:174`）
 - 当前值超长时截断，不换行（`docs/specs/02-advanced.md:175`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击触发入口; 结果=展开（`docs/specs/02-advanced.md:181`）
+- 操作=点击选项; 结果=选中、关闭、触发一次 `onChange`（`docs/specs/02-advanced.md:182`）
+- 操作=点击遮罩 / `Esc`; 结果=关闭，不改变当前值（`docs/specs/02-advanced.md:183`）
+- 操作=展开后滚动; 结果=选项列表内部滚动，遮罩不滚动（`docs/specs/02-advanced.md:184`）
+- 展开时**把当前选项滚到可视区中间**，不要让用户自己找。（`docs/specs/02-advanced.md:186`）
+
+## 动效（来自正式规格 §9）
+
+- 弹出层 240ms `motion.spring.gentle`，从触发入口方向缩放入场；关闭 160ms 淡出。（`docs/specs/02-advanced.md:190`）
+- 勾选标记出现 160ms，不做位移。（`docs/specs/02-advanced.md:191`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -80,4 +99,5 @@ Contract: `contracts-digest.json#WDPicker` (source `contracts/WDPicker.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

@@ -16,7 +16,7 @@ Contract: `contracts-digest.json#WDChip` (source `contracts/WDChip.yaml`, sha256
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:935,937,943,945,947,949,953,954,956,960,961,962,963,964,966,970,971,972,973,982,984,985,986,1002,1004,1005,1006,1007,1008`
+- `docs/specs/01-basic.md:935,937,943,945,947,949,953,954,956,960,961,962,963,964,966,970,971,972,973,975,977,978,979,980,982,984,985,986,988,992,993,994,995,997,999,1000,1002,1004,1005,1006,1007,1008`
 
 ## 设计者摘要
 
@@ -46,11 +46,30 @@ Contract: `contracts-digest.json#WDChip` (source `contracts/WDChip.yaml`, sha256
 - 状态=选中; 视觉=换 surface 底 + 深色文字; 动效=200ms 底色与文字同步（`docs/specs/01-basic.md:972`）
 - 状态=禁用; 视觉=40%; 动效=无（`docs/specs/01-basic.md:973`）
 
+## 布局（来自正式规格 §6）
+
+- 横向排列，间距 `space.3`（8）（`docs/specs/01-basic.md:977`）
+- **允许横向滚动**（横向溢出不换行）——换行会让筛选区高度跳动（`docs/specs/01-basic.md:978`）
+- 与下方内容间距 `space.4`（12）（`docs/specs/01-basic.md:979`）
+- 同一行内所有 Chip 高度一致（`docs/specs/01-basic.md:980`）
+
 ## 内容（来自正式规格 §7）
 
 - 文字 2–6 个汉字（`docs/specs/01-basic.md:984`）
 - 可删除芯片的内容必须是**具体值**（"妈妈"），不是类别（"成员"）（`docs/specs/01-basic.md:985`）
 - 展示型芯片不要超过 3 个，超出的信息用文字表达（`docs/specs/01-basic.md:986`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击可选芯片; 结果=切换选中，立即过滤（`docs/specs/01-basic.md:992`）
+- 操作=点击删除键; 结果=只删除该芯片，不触发整行点击（`docs/specs/01-basic.md:993`）
+- 操作=长按可删除芯片; 结果=不做额外菜单，避免和拖拽排序冲突（`docs/specs/01-basic.md:994`）
+- 操作=横向拖动; 结果=滚动，不触发放大或删除（`docs/specs/01-basic.md:995`）
+
+## 动效（来自正式规格 §9）
+
+- 选中切换 200ms；删除时 240ms 淡出 + 宽度收缩（同排后续芯片左移）；（`docs/specs/01-basic.md:999`）
+- 新芯片插入时 240ms 淡入 + 右移，错峰 20ms。（`docs/specs/01-basic.md:1000`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -74,4 +93,5 @@ Contract: `contracts-digest.json#WDChip` (source `contracts/WDChip.yaml`, sha256
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

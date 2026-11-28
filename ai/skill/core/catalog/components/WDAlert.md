@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDAlert` (source `contracts/WDAlert.yaml`, sha2
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:430,432,434,435,437,439,443,444,445,446,447,449,453,454,455,456,457,458,460,464,465,466,467,469,473,474,475,483,485,486,487,488,508,510,511,512,513,514`
+- `docs/specs/02-advanced.md:430,432,434,435,437,439,443,444,445,446,447,449,453,454,455,456,457,458,460,464,465,466,467,469,473,474,475,477,479,480,481,483,485,486,487,488,490,494,495,496,497,498,500,504,505,506,508,510,511,512,513,514`
 
 ## 设计者摘要
 
@@ -54,12 +54,32 @@ Contract: `contracts-digest.json#WDAlert` (source `contracts/WDAlert.yaml`, sha2
 - 状态=按钮按下; 视觉=按钮底色 `fill.pressed`（`docs/specs/02-advanced.md:474`）
 - 状态=长文案; 视觉=正文超过 3 行时卡片内部滚动，卡片高度不超过屏幕的 60%（`docs/specs/02-advanced.md:475`）
 
+## 布局（来自正式规格 §6）
+
+- 卡片在遮罩内**水平居中、垂直居中偏上**（垂直居中会显得重心过低）（`docs/specs/02-advanced.md:479`）
+- 卡片与屏幕左右最小间距 `space.8`（32）（`docs/specs/02-advanced.md:480`）
+- 按钮等宽；两按钮之间分割线与卡片等宽（`docs/specs/02-advanced.md:481`）
+
 ## 内容（来自正式规格 §7）
 
 - 标题 ≤ 12 个汉字，一句话说清要决定什么（"删除这条任务？"）（`docs/specs/02-advanced.md:485`）
 - 正文 ≤ 60 个汉字，补充后果（"删除后无法恢复，其他成员也看不到了"）（`docs/specs/02-advanced.md:486`）
 - 按钮文案用**动词**："删除"、"放弃修改"，不用"确定 / 取消"这种没有信息量的词（`docs/specs/02-advanced.md:487`）
 - 取消按钮保留"取消"即可，它本身就是标准语义（`docs/specs/02-advanced.md:488`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击确认; 结果=执行动作并关闭（`docs/specs/02-advanced.md:494`）
+- 操作=点击取消; 结果=关闭，不执行（`docs/specs/02-advanced.md:495`）
+- 操作=点击遮罩; 结果=**不关闭**——Alert 的前提是必须做出选择（`docs/specs/02-advanced.md:496`）
+- 操作=`Esc` / 返回键; 结果=等价于取消（`docs/specs/02-advanced.md:497`）
+- 操作=重复点击确认; 结果=第一次点击后禁用按钮，防止重复提交（`docs/specs/02-advanced.md:498`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=遮罩淡入; 令牌=`motion.duration.fast` 160ms 线性（`docs/specs/02-advanced.md:504`）
+- 过渡=卡片入场; 令牌=`motion.duration.base` 240ms，缩放 0.92 → 1（`docs/specs/02-advanced.md:505`）
+- 过渡=关闭; 令牌=160ms 淡出，不做缩放（`docs/specs/02-advanced.md:506`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -83,4 +103,5 @@ Contract: `contracts-digest.json#WDAlert` (source `contracts/WDAlert.yaml`, sha2
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

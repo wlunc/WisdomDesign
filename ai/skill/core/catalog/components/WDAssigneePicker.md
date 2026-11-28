@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDAssigneePicker` (source `contracts/WDAssignee
 
 ## 来源追溯
 
-- `docs/specs/03-patterns.md:379,381,383,384,386,388,392,393,394,395,396,398,402,403,404,405,406,407,409,413,414,415,416,418,422,423,424,425,426,435,437,438,439,456,458,459,460,461,462`
+- `docs/specs/03-patterns.md:379,381,383,384,386,388,392,393,394,395,396,398,402,403,404,405,406,407,409,413,414,415,416,418,422,423,424,425,426,428,430,431,432,433,435,437,438,439,441,445,446,447,448,449,451,453,454,456,458,459,460,461,462`
 
 ## 设计者摘要
 
@@ -57,11 +57,31 @@ Contract: `contracts-digest.json#WDAssigneePicker` (source `contracts/WDAssignee
 - 状态=禁用成员（已离开家庭）; 视觉=头像 40% 并去饱和，**仍可见但不可选**; 动效=无（`docs/specs/03-patterns.md:425`）
 - 状态=整体禁用; 视觉=全部 40%; 动效=无（`docs/specs/03-patterns.md:426`）
 
+## 布局（来自正式规格 §6）
+
+- 横向排列，可横向滚动；滚动条不显示（`docs/specs/03-patterns.md:430`）
+- 当前选中项**始终保持在可视区内**（初始渲染时滚到该项）（`docs/specs/03-patterns.md:431`）
+- 组上方有标签（"指派给"），`type.footnote`，色 `text.secondary`（`docs/specs/03-patterns.md:432`）
+- 与下方内容间距 `space.5`（16）（`docs/specs/03-patterns.md:433`）
+
 ## 内容（来自正式规格 §7）
 
 - 名字 ≤ 4 个汉字，超出截断（`docs/specs/03-patterns.md:437`）
 - 没有名字的成员只显示头像，不显示占位文字（`docs/specs/03-patterns.md:438`）
 - 成员按"最近协作过"排序，不按字母——家庭场景里最近的人最可能是要选的人（`docs/specs/03-patterns.md:439`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击头像; 结果=切换选中（`docs/specs/03-patterns.md:445`）
+- 操作=点击"未指派"; 结果=清空选择（`docs/specs/03-patterns.md:446`）
+- 操作=横向拖动; 结果=滚动，不触发放大（`docs/specs/03-patterns.md:447`）
+- 操作=长按头像; 结果=显示成员资料浮层（`docs/specs/03-patterns.md:448`）
+- 操作=点击溢出项 `+n`; 结果=展开完整成员列表（`WDBottomSheet`）（`docs/specs/03-patterns.md:449`）
+
+## 动效（来自正式规格 §9）
+
+- 选中 200ms `motion.spring.bouncy`（缩放 1.05 后回弹到 1），外环 160ms 淡入；（`docs/specs/03-patterns.md:453`）
+- 横向滚动到选中项时用 240ms `motion.spring.gentle`。（`docs/specs/03-patterns.md:454`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -85,4 +105,5 @@ Contract: `contracts-digest.json#WDAssigneePicker` (source `contracts/WDAssignee
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

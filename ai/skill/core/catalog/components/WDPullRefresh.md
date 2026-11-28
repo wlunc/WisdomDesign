@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDPullRefresh` (source `contracts/WDPullRefresh
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:1140,1142,1144,1145,1147,1149,1153,1154,1155,1156,1158,1162,1163,1164,1165,1166,1168,1172,1173,1175,1179,1180,1181,1182,1190,1192,1193,1194,1214,1216,1217,1218,1219`
+- `docs/specs/02-advanced.md:1140,1142,1144,1145,1147,1149,1153,1154,1155,1156,1158,1162,1163,1164,1165,1166,1168,1172,1173,1175,1179,1180,1181,1182,1184,1186,1187,1188,1190,1192,1193,1194,1196,1200,1201,1202,1203,1204,1206,1210,1211,1212,1214,1216,1217,1218,1219`
 
 ## 设计者摘要
 
@@ -52,11 +52,31 @@ Contract: `contracts-digest.json#WDPullRefresh` (source `contracts/WDPullRefresh
 - 状态=刷新中; 视觉=指示器固定显示，环旋转（`docs/specs/02-advanced.md:1181`）
 - 状态=完成; 视觉=160ms 后收起（`docs/specs/02-advanced.md:1182`）
 
+## 布局（来自正式规格 §6）
+
+- 指示器水平居中（`docs/specs/02-advanced.md:1186`）
+- 指示器出现时**不下推列表内容**，而是覆盖在列表上方（避免内容位移）（`docs/specs/02-advanced.md:1187`）
+- 刷新完成后列表回到顶部位置，不保留偏移（`docs/specs/02-advanced.md:1188`）
+
 ## 内容（来自正式规格 §7）
 
 - 文字三态固定为"下拉刷新 / 松开刷新 / 正在刷新"（`docs/specs/02-advanced.md:1192`）
 - 不显示上一次刷新时间（那是 Banner 或页脚的职责）（`docs/specs/02-advanced.md:1193`）
 - 刷新失败时收起指示器并弹 `WDToast`，不把错误文字挤在下拉区（`docs/specs/02-advanced.md:1194`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=下拉; 结果=阻力递增；超过 64 后松手触发刷新（`docs/specs/02-advanced.md:1200`）
+- 操作=阈值处; 结果=触发一次轻触觉（**只触发一次**，不随手指抖动重复触发）（`docs/specs/02-advanced.md:1201`）
+- 操作=刷新中再下拉; 结果=不响应（`docs/specs/02-advanced.md:1202`）
+- 操作=刷新超时; 结果=10 秒后收起诉失败（`docs/specs/02-advanced.md:1203`）
+- 操作=键盘操作; 结果=提供"刷新"辅助操作，不强制手势（`docs/specs/02-advanced.md:1204`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=指示器跟随; 令牌=实时，无动画（`docs/specs/02-advanced.md:1210`）
+- 过渡=回弹; 令牌=`motion.spring.snappy`（`docs/specs/02-advanced.md:1211`）
+- 过渡=环旋转; 令牌=刷新期间持续，`prefers-reduced-motion` 时改为静态环（`docs/specs/02-advanced.md:1212`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -79,4 +99,5 @@ Contract: `contracts-digest.json#WDPullRefresh` (source `contracts/WDPullRefresh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

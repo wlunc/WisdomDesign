@@ -19,7 +19,7 @@ Contract: `contracts-digest.json#WDButton` (source `contracts/WDButton.yaml`, sh
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:13,15,17,18,19,21,25,26,27,28,29,31,33,37,38,39,41,42,44,48,49,50,51,52,53,55,56,64,68,69,70,71,72,73,82,84,85,86,87,109,111,112,113,114,115,116`
+- `docs/specs/01-basic.md:13,15,17,18,19,21,25,26,27,28,29,31,33,37,38,39,41,42,44,48,49,50,51,52,53,55,56,64,68,69,70,71,72,73,75,77,78,79,80,82,84,85,86,87,89,93,94,95,96,97,99,103,104,105,107,109,111,112,113,114,115,116`
 
 ## 设计者摘要
 
@@ -62,12 +62,34 @@ Contract: `contracts-digest.json#WDButton` (source `contracts/WDButton.yaml`, sh
 - 状态=加载; 视觉=标签原位换成指示器，容器宽度**不变**；保留原标签供读屏; 动效=指示器持续旋转; 触觉=触发时轻（`docs/specs/01-basic.md:72`）
 - 状态=悬停; 视觉=仅指针设备，亮度 98%; 动效=`motion.duration.instant`; 触觉=—（`docs/specs/01-basic.md:73`）
 
+## 布局（来自正式规格 §6）
+
+- 同一组按钮水平排列，间距 `space.3`（8）（`docs/specs/01-basic.md:77`）
+- 竖排时**主操作在上**，间距 `space.4`（12）（`docs/specs/01-basic.md:78`）
+- 纵向堆叠的按钮组可以全宽；水平并排的按钮内容宽度即可，不要等宽拉伸（`docs/specs/01-basic.md:79`）
+- 宽度不足以放下全部文字时，标签**不换行**，容器向外扩；容器宽度受父级限制时标签截断（`docs/specs/01-basic.md:80`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 2–6 个汉字，最多 12 个字符（`docs/specs/01-basic.md:84`）
 - 动词开头，不用"确定/好的"这类无信息量的词；删除场景直接写"删除"（`docs/specs/01-basic.md:85`）
 - 不用句号结尾（`docs/specs/01-basic.md:86`）
 - 加载态文案由加载指示器承担，标签不改成"加载中"（`docs/specs/01-basic.md:87`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击; 结果=按下态 → 触发 `onClick`。若 `onClick` 内部会发起异步操作，调用方负责切到加载态（`docs/specs/01-basic.md:93`）
+- 操作=长按; 结果=默认不响应。上下文菜单场景由外层容器处理（`docs/specs/01-basic.md:94`）
+- 操作=拖拽; 结果=不响应（`docs/specs/01-basic.md:95`）
+- 操作=键盘; 结果=空格 / 回车触发；`Tab` 聚焦时显示聚焦光环（`docs/specs/01-basic.md:96`）
+- 操作=重复点击; 结果=加载态期间忽略后续点击，不排队（`docs/specs/01-basic.md:97`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=按下 / 抬起; 令牌=`motion.duration.instant` 100ms，`cubic-bezier(.2, 1.5, .5, 1)`（`docs/specs/01-basic.md:103`）
+- 过渡=加载态切换; 令牌=`motion.duration.fast` 160ms 交叉淡化（`docs/specs/01-basic.md:104`）
+- 过渡=聚焦光环; 令牌=`motion.duration.fast` 160ms（`docs/specs/01-basic.md:105`）
+- 按下用弹性曲线（回弹感来自曲线，不是弹簧动画）；状态切换用线性时长。（`docs/specs/01-basic.md:107`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -92,4 +114,5 @@ Contract: `contracts-digest.json#WDButton` (source `contracts/WDButton.yaml`, sh
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

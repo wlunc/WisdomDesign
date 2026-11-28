@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDDatePicker` (source `contracts/WDDatePicker.y
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:225,227,229,230,232,236,237,238,239,241,245,246,247,248,250,254,255,256,257,259,263,264,265,266,267,268,276,278,279,280,297,299,300,301,302,303`
+- `docs/specs/02-advanced.md:225,227,229,230,232,236,237,238,239,241,245,246,247,248,250,254,255,256,257,259,263,264,265,266,267,268,270,272,273,274,276,278,279,280,282,286,287,288,289,290,292,294,295,297,299,300,301,302,303`
 
 ## 设计者摘要
 
@@ -54,11 +54,30 @@ Contract: `contracts-digest.json#WDDatePicker` (source `contracts/WDDatePicker.y
 - 状态=已过期; 视觉=日期文字用 `status.danger`（`docs/specs/02-advanced.md:267`）
 - 状态=禁用; 视觉=40%，日历中不可选的日期降到 30%（`docs/specs/02-advanced.md:268`）
 
+## 布局（来自正式规格 §6）
+
+- 触发行在表单里右对齐（`docs/specs/02-advanced.md:272`）
+- 快捷 Chip 放在触发行下方，左对齐，横向可滚动（`docs/specs/02-advanced.md:273`）
+- 日历弹出时占据底部或内联展开，不与键盘同时出现（`docs/specs/02-advanced.md:274`）
+
 ## 内容（来自正式规格 §7）
 
 - 日期格式跟随系统区域设置，**不硬编码为 YYYY-MM-DD**（`docs/specs/02-advanced.md:278`）
 - 相对日期用自然语言："今天"、"明天"、"3 天后"（`docs/specs/02-advanced.md:279`）
 - 范围显示"10月3日 – 10月7日"，中间用短横线（`docs/specs/02-advanced.md:280`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击触发入口; 结果=展开日历，默认定位到当前值所在的月份（`docs/specs/02-advanced.md:286`）
+- 操作=点击快捷 Chip; 结果=直接选定并关闭（`docs/specs/02-advanced.md:287`）
+- 操作=点击日期; 结果=选中；范围模式下第二次点击设置结束日期（`docs/specs/02-advanced.md:288`）
+- 操作=切换月份; 结果=左右滑动或箭头，`motion.duration.fast`（`docs/specs/02-advanced.md:289`）
+- 操作=清除; 结果=清空值，触发一次 `onChange(nil)`（`docs/specs/02-advanced.md:290`）
+
+## 动效（来自正式规格 §9）
+
+- 日历展开 340ms `motion.spring.gentle`；月份切换 160ms 横向位移；（`docs/specs/02-advanced.md:294`）
+- 选中日期 200ms `motion.spring.snappy` 缩放反馈。（`docs/specs/02-advanced.md:295`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -82,4 +101,5 @@ Contract: `contracts-digest.json#WDDatePicker` (source `contracts/WDDatePicker.y
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

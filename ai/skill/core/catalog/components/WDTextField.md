@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDTextField` (source `contracts/WDTextField.yam
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:223,225,227,228,230,234,235,236,237,238,239,241,245,246,247,248,249,250,251,252,254,258,259,260,262,266,267,268,269,270,278,280,281,282,283,301,303,304,305,306,307`
+- `docs/specs/01-basic.md:223,225,227,228,230,234,235,236,237,238,239,241,245,246,247,248,249,250,251,252,254,258,259,260,262,266,267,268,269,270,272,274,275,276,278,280,281,282,283,285,289,290,291,292,293,294,295,297,299,301,303,304,305,306,307`
 
 ## 设计者摘要
 
@@ -58,12 +58,32 @@ Contract: `contracts-digest.json#WDTextField` (source `contracts/WDTextField.yam
 - 状态=禁用; 视觉=整体 40%，不允许聚焦; 动效=无（`docs/specs/01-basic.md:269`）
 - 状态=只读; 视觉=背景用 `surface.card-sunken`，文字用 `text.secondary`，可选中不可编辑; 动效=无（`docs/specs/01-basic.md:270`）
 
+## 布局（来自正式规格 §6）
+
+- 表单里字段纵向排列，间距 `space.5`（16）（`docs/specs/01-basic.md:274`）
+- 同一行最多两个字段，此时间距 `space.4`（12）（`docs/specs/01-basic.md:275`）
+- 字段容器**默认全宽**，只有同一行两个字段时才各占一半（`docs/specs/01-basic.md:276`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 2–8 个汉字，**必填，不允许只用占位符当标签**（`docs/specs/01-basic.md:280`）
 - 占位符写示例而不是重复标签：标签"任务名称"，占位符"例如：整理储物间"（`docs/specs/01-basic.md:281`）
 - 错误文案一句话说清"哪里错了 + 怎么改"："名称已被占用，换一个试试"（`docs/specs/01-basic.md:282`）
 - 字数计数显示 `当前/上限`，接近上限时（≥90%）换 `status.warning`（`docs/specs/01-basic.md:283`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击容器任意位置; 结果=聚焦输入区（`docs/specs/01-basic.md:289`）
+- 操作=聚焦; 结果=键盘弹出，页面滚动避让，字段保持可见（`docs/specs/01-basic.md:290`）
+- 操作=输入; 结果=实时校验只做格式级（数字、邮箱）；内容级校验失焦后再做（`docs/specs/01-basic.md:291`）
+- 操作=清除按钮; 结果=清空并保持聚焦（`docs/specs/01-basic.md:292`）
+- 操作=显隐切换; 结果=明文/密文切换，图标同步换，**保持光标位置**（`docs/specs/01-basic.md:293`）
+- 操作=回车; 结果=提交并收起键盘；多字段表单里跳到下一字段（`docs/specs/01-basic.md:294`）
+- 操作=失焦; 结果=触发完整校验（`docs/specs/01-basic.md:295`）
+
+## 动效（来自正式规格 §9）
+
+- 聚焦描边与光环 `motion.duration.fast` 160ms 线性；错误文案出现 160ms 淡入 + 4pt 下移。（`docs/specs/01-basic.md:299`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -87,4 +107,5 @@ Contract: `contracts-digest.json#WDTextField` (source `contracts/WDTextField.yam
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

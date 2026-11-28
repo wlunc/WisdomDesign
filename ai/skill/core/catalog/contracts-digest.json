@@ -1349,6 +1349,47 @@
       "source": "contracts/WDSlider.yaml",
       "sourceSha256": "faa8517894c8ddef6dd9cec9e933a50ee9ef1cd588285872e7c1e1feff9fd11c"
     },
+    "WDStatusSelector": {
+      "slots": [
+        "options",
+        "label"
+      ],
+      "params": [
+        {
+          "name": "options",
+          "default": null
+        },
+        {
+          "name": "selection",
+          "default": null
+        },
+        {
+          "name": "label",
+          "default": null
+        },
+        {
+          "name": "positionText",
+          "default": null
+        },
+        {
+          "name": "positionSeparator",
+          "default": ""
+        }
+      ],
+      "enums": {
+        "WDStatusTone": [
+          "success",
+          "warning",
+          "danger"
+        ]
+      },
+      "defaults": {
+        "positionText": null,
+        "positionSeparator": ""
+      },
+      "source": "contracts/WDStatusSelector.yaml",
+      "sourceSha256": "98a73058d09e8a412488c89d2540ffbe25a707d7eb3fce1c718e8821bfdfc494"
+    },
     "WDStepper": {
       "slots": [
         "label"

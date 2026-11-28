@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDAvatarStack` (source `contracts/WDAvatarStack
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1222,1224,1226,1227,1229,1231,1233,1237,1238,1239,1240,1242,1246,1247,1249,1251,1259,1261,1262,1263,1277,1279,1280,1281`
+- `docs/specs/01-basic.md:1222,1224,1226,1227,1229,1231,1233,1237,1238,1239,1240,1242,1246,1247,1249,1251,1253,1255,1256,1257,1259,1261,1262,1263,1265,1269,1270,1271,1273,1275,1277,1279,1280,1281`
 
 ## 设计者摘要
 
@@ -44,11 +44,27 @@ Contract: `contracts-digest.json#WDAvatarStack` (source `contracts/WDAvatarStack
 
 - 堆叠本身无状态。成员变动时（新增/离开）用 240ms 淡入淡出，不重排已有位置。（`docs/specs/01-basic.md:1251`）
 
+## 布局（来自正式规格 §6）
+
+- 与右侧文字间距 `space.3`（8）（`docs/specs/01-basic.md:1255`）
+- 与其他元素竞争空间时，**优先压缩堆叠**（减少显示数量），而不是压缩文字（`docs/specs/01-basic.md:1256`）
+- 堆叠总宽 = 直径 + (显示数 − 1) × (直径 − 重叠量)（`docs/specs/01-basic.md:1257`）
+
 ## 内容（来自正式规格 §7）
 
 - `+n` 中的 n = 总人数 − 已显示数（`docs/specs/01-basic.md:1261`）
 - 少于 2 人不使用堆叠（`docs/specs/01-basic.md:1262`）
 - 溢出项用 `text.secondary` 而不是某个成员的配色（`docs/specs/01-basic.md:1263`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击堆叠; 结果=展开完整成员列表（用 `WDBottomSheet`）（`docs/specs/01-basic.md:1269`）
+- 操作=点击单个头像; 结果=打开该成员资料（`docs/specs/01-basic.md:1270`）
+- 操作=点击 `+n`; 结果=同点击堆叠（`docs/specs/01-basic.md:1271`）
+
+## 动效（来自正式规格 §9）
+
+- 展开时成员逐个进入，错峰 `motion.component.list-stagger`（20ms），240ms `motion.spring.gentle`。（`docs/specs/01-basic.md:1275`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -70,4 +86,5 @@ Contract: `contracts-digest.json#WDAvatarStack` (source `contracts/WDAvatarStack
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

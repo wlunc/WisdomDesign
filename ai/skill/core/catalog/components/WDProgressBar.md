@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDProgressBar` (source `contracts/WDProgressBar
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1371,1373,1375,1376,1378,1380,1382,1386,1387,1388,1389,1391,1395,1396,1397,1398,1400,1404,1405,1406,1407,1416,1418,1419,1420,1436,1438,1439,1440,1441,1442`
+- `docs/specs/01-basic.md:1371,1373,1375,1376,1378,1380,1382,1386,1387,1388,1389,1391,1395,1396,1397,1398,1400,1404,1405,1406,1407,1409,1411,1412,1413,1414,1416,1418,1419,1420,1422,1424,1426,1430,1431,1432,1434,1436,1438,1439,1440,1441,1442`
 
 ## 设计者摘要
 
@@ -49,11 +49,29 @@ Contract: `contracts-digest.json#WDProgressBar` (source `contracts/WDProgressBar
 - 状态=不确定; 视觉=一段 35% 宽来回移动; 动效=1.4s 循环（`docs/specs/01-basic.md:1406`）
 - 状态=禁用; 视觉=整体 45%; 动效=无（`docs/specs/01-basic.md:1407`）
 
+## 布局（来自正式规格 §6）
+
+- 轨道上方放说明文字，右侧放数值（"45%"），两者同一行（`docs/specs/01-basic.md:1411`）
+- 与上下元素间距 `space.4`（12）（`docs/specs/01-basic.md:1412`）
+- 默认全宽；卡片内跟随卡片内边距（`docs/specs/01-basic.md:1413`）
+- 多段进度纵向排列，间距 `space.3`（8）（`docs/specs/01-basic.md:1414`）
+
 ## 内容（来自正式规格 §7）
 
 - 百分比用等宽数字（`docs/specs/01-basic.md:1418`）
 - 分段模式显示"3 / 5"而不是"60%"（`docs/specs/01-basic.md:1419`）
 - 数值不超过 100%，超过时截断并记录错误（`docs/specs/01-basic.md:1420`）
+
+## 交互（来自正式规格 §8）
+
+- 不可交互。需要用户操作才能推进时，用 `WDButton` 而不是可点进度条。（`docs/specs/01-basic.md:1424`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=数值变化; 令牌=240ms 线性（不用缓出，缓出会让接近完成时看起来卡住）（`docs/specs/01-basic.md:1430`）
+- 过渡=首次出现; 令牌=`motion.component.progress-easeout` 3200ms 缓出（`docs/specs/01-basic.md:1431`）
+- 过渡=不确定态; 令牌=1.4s 循环，`ease-in-out`（`docs/specs/01-basic.md:1432`）
+- 不确定态**超过 1 秒**才显示，避免一闪而过。（`docs/specs/01-basic.md:1434`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -77,4 +95,5 @@ Contract: `contracts-digest.json#WDProgressBar` (source `contracts/WDProgressBar
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

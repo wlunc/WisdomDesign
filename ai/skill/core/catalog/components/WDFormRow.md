@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDFormRow` (source `contracts/WDFormRow.yaml`, 
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:331,333,335,336,338,342,343,344,345,347,351,352,353,354,355,357,361,362,363,365,369,370,371,372,381,383,384,385,386,401,403,404,405,406`
+- `docs/specs/02-advanced.md:331,333,335,336,338,342,343,344,345,347,351,352,353,354,355,357,361,362,363,365,369,370,371,372,374,376,377,378,379,381,383,384,385,386,388,392,393,394,395,397,399,401,403,404,405,406`
 
 ## 设计者摘要
 
@@ -52,12 +52,30 @@ Contract: `contracts-digest.json#WDFormRow` (source `contracts/WDFormRow.yaml`, 
 - 状态=错误; 视觉=说明文字换成 danger 色错误文案（`docs/specs/02-advanced.md:371`）
 - 状态=禁用; 视觉=标签与控件整体 40%（`docs/specs/02-advanced.md:372`）
 
+## 布局（来自正式规格 §6）
+
+- 同一表单里**排布方式必须统一**，不要一半左右一半上下（`docs/specs/02-advanced.md:376`）
+- 关联的字段放在相邻行，中间不插无关字段（`docs/specs/02-advanced.md:377`）
+- 分组时行与行之间的分割线从标签起始处内缩（`docs/specs/02-advanced.md:378`）
+- 页面左右边距 `space.5`（16）（`docs/specs/02-advanced.md:379`）
+
 ## 内容（来自正式规格 §7）
 
 - 标签 2–8 个汉字，名词短语，**不加冒号**（`docs/specs/02-advanced.md:383`）
 - 标签与控件的值语义要区分：标签"截止日期"，值"明天"，不要两边都写日期（`docs/specs/02-advanced.md:384`）
 - 说明文字一行，≤ 20 个汉字；错误文字一行，越短越好（`docs/specs/02-advanced.md:385`）
 - 错误文字必须说清"哪里错 + 怎么改"（`docs/specs/02-advanced.md:386`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=点击标签; 结果=聚焦对应控件（左右排布时）（`docs/specs/02-advanced.md:392`）
+- 操作=点击整行; 结果=仅当行内只有一个控件且控件本身可聚焦时，聚焦该控件（`docs/specs/02-advanced.md:393`）
+- 操作=校验失败; 结果=就地显示错误文字，**不弹窗、不滚动到顶部**（`docs/specs/02-advanced.md:394`）
+- 操作=提交时校验; 结果=滚动到第一个错误的行并聚焦（`docs/specs/02-advanced.md:395`）
+
+## 动效（来自正式规格 §9）
+
+- 错误文字出现 160ms 淡入 + 4pt 下移；行高随之增加，用 `motion.duration.fast` 过渡，避免整表跳动。（`docs/specs/02-advanced.md:399`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -80,4 +98,5 @@ Contract: `contracts-digest.json#WDFormRow` (source `contracts/WDFormRow.yaml`, 
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

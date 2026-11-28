@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDBottomSheet` (source `contracts/WDBottomSheet
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:542,544,546,547,549,553,554,555,556,557,558,560,564,565,566,567,568,569,571,575,576,577,578,580,584,585,586,587,596,598,599,600,621,623,624,625,626,627`
+- `docs/specs/02-advanced.md:542,544,546,547,549,553,554,555,556,557,558,560,564,565,566,567,568,569,571,575,576,577,578,580,584,585,586,587,589,591,592,593,594,596,598,599,600,602,606,607,608,609,610,612,616,617,618,619,621,623,624,625,626,627`
 
 ## 设计者摘要
 
@@ -56,11 +56,33 @@ Contract: `contracts-digest.json#WDBottomSheet` (source `contracts/WDBottomSheet
 - 状态=松手; 视觉=速度 ≥ 500pt/s 或位移超过 40% 时关闭，否则回弹; 动效=`motion.spring.snappy`（`docs/specs/02-advanced.md:586`）
 - 状态=关闭; 视觉=面板下滑 240ms，遮罩淡出 160ms; 动效=—（`docs/specs/02-advanced.md:587`）
 
+## 布局（来自正式规格 §6）
+
+- 面板宽度 = 屏幕宽；宽屏（≥ 600）时最大宽 480 并水平居中（`docs/specs/02-advanced.md:591`）
+- 底部操作区固定在面板底部，内容在其上方滚动（`docs/specs/02-advanced.md:592`）
+- 内容顶部与头部的间距 `space.4`（12）（`docs/specs/02-advanced.md:593`）
+- 键盘弹出时面板整体上移，不遮挡当前字段（`docs/specs/02-advanced.md:594`）
+
 ## 内容（来自正式规格 §7）
 
 - 标题 ≤ 10 个汉字，说明这个面板在做什么（"新建任务"）（`docs/specs/02-advanced.md:598`）
 - 内容过长时内部滚动，不把面板撑到全屏——需要全屏说明应该用整页（`docs/specs/02-advanced.md:599`）
 - 底部操作区最多两个按钮，主操作在右（`docs/specs/02-advanced.md:600`）
+
+## 交互（来自正式规格 §8）
+
+- 操作=下拉面板; 结果=关闭（不可关闭变体除外）（`docs/specs/02-advanced.md:606`）
+- 操作=下拉内容区; 结果=先滚动内容，到顶后继续下拉才拖动面板（`docs/specs/02-advanced.md:607`）
+- 操作=点击遮罩; 结果=关闭；有未保存修改时先弹 `WDAlert` 确认（`docs/specs/02-advanced.md:608`）
+- 操作=点击把手; 结果=在半屏与大之间切换（`docs/specs/02-advanced.md:609`）
+- 操作=返回键 / `Esc`; 结果=同点击遮罩（`docs/specs/02-advanced.md:610`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=面板入场; 令牌=`motion.duration.slow` 340ms，`motion.spring.gentle`（`docs/specs/02-advanced.md:616`）
+- 过渡=面板关闭; 令牌=`motion.duration.base` 240ms（`docs/specs/02-advanced.md:617`）
+- 过渡=detent 切换; 令牌=`motion.spring.snappy`（`docs/specs/02-advanced.md:618`）
+- 过渡=遮罩; 令牌=160ms，与面板位移同步（`docs/specs/02-advanced.md:619`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -84,4 +106,5 @@ Contract: `contracts-digest.json#WDBottomSheet` (source `contracts/WDBottomSheet
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

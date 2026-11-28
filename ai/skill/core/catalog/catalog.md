@@ -26,10 +26,10 @@
 | `WDEmptyState` | 没有内容时，说明**为什么没有**以及**接下来能做什么**。 | 空状态, 空页面, 无内容, 空列表, empty state | `docs/specs/02-advanced.md:958` |
 | `WDFAB` | 页面的**主操作**，悬浮在内容之上，滚动时保持可达。 | 悬浮按钮, 主操作按钮, floating action | `docs/specs/02-advanced.md:1576` |
 | `WDFormRow` | 表单里的一行：一个标签配一个控件。**它定义的是排布与对齐，不是控件本身**。 | 表单行, 设置行, 表单项, form row | `docs/specs/02-advanced.md:331` |
-| `WDIcon` | 表达概念或状态的最小图形单位。**图标不单独承载操作**。 | 图标, 图形符号, icon | `docs/specs/01-basic.md:1894` |
+| `WDIcon` | 表达概念或状态的最小图形单位。**图标不单独承载操作**。 | 图标, 图形符号, icon | `docs/specs/01-basic.md:2050` |
 | `WDIconButton` | 纯图标的单一动作。空间紧张或动作含义无歧义时使用。 | 图标按钮, 纯图标按钮, icon button | `docs/specs/01-basic.md:143` |
 | `WDListRow` | 列表里的一行。承载"一条记录 + 一个动作"。 | 列表行, 列表项, 条目, list row | `docs/specs/01-basic.md:1692` |
-| `WDListSection` | 把列表项分组。**分组的边界靠间距和标题，不靠分割线**。 | 列表分组, 列表区, 分组列表, list section | `docs/specs/01-basic.md:1802` |
+| `WDListSection` | 把列表项分组。**分组的边界靠间距和标题，不靠分割线**。 | 列表分组, 列表区, 分组列表, list section | `docs/specs/01-basic.md:1958` |
 | `WDNavigationBar` | 页面级导航容器：告诉用户"这是哪"，并提供返回与页面级操作。 | 导航栏, 顶部栏, 标题栏, 返回栏, navigation bar | `docs/specs/02-advanced.md:1247` |
 | `WDPicker` | 从 **5 个以上**的选项里选一个。 | 选择器, 滚轮选择, 下拉选择, picker | `docs/specs/02-advanced.md:120` |
 | `WDProgressBar` | 线性进度。任务完成度、上传下载、多步骤流程。 | 进度条, 线性进度, progress bar | `docs/specs/01-basic.md:1371` |
@@ -40,6 +40,7 @@
 | `WDSegmentedControl` | 2–5 个互斥选项之间切换，**切换即时生效，内容在同一页面内替换**。 | 分段控件, 分段, 视图切换, segmented control | `docs/specs/02-advanced.md:13` |
 | `WDSkeleton` | 内容加载中的占位，**保持布局稳定**，避免内容出现时页面跳动。 | 骨架屏, 占位, 加载占位, skeleton | `docs/specs/02-advanced.md:1055` |
 | `WDSlider` | 在连续或较大范围里取值，且**具体数值不如大致位置重要**。 | 滑块, 拖动条, 拖动取值, slider | `docs/specs/01-basic.md:747` |
+| `WDStatusSelector` | 在列表行、详情头部或局部区域，**一次点击写入 2–4 个互斥状态值之一**；写入有副作用、失败可回滚、撤销走 Toast。 | 状态选择, 库存状态, 状态切换, status selector | `docs/specs/02-advanced.md:1681` |
 | `WDStepper` | 小范围整数增减，取值精度比 Slider 高、输入成本比 TextField 低。 | 步进器, 数量增减, 加减, stepper | `docs/specs/01-basic.md:844` |
 | `WDSwitch` | **即时生效**的布尔开关。拨动即写入，没有确认按钮。 | 开关, 拨动开关, toggle, switch | `docs/specs/01-basic.md:444` |
 | `WDTabBar` | 顶层导航。在互不隶属的几个主区域之间切换。 | 标签栏, 底部导航, 底部标签, tab bar | `docs/specs/02-advanced.md:1356` |
@@ -47,4 +48,4 @@
 | `WDToast` | **非阻塞**的轻提示，告知"刚刚发生了一件事"。 | 轻提示, 提示条, 短暂提示, toast | `docs/specs/02-advanced.md:754` |
 | `WDToolbar` | 与**当前上下文**相关的一组操作。和 TabBar 的区别是：TabBar 切换区域，Toolbar 操作当前内容。 | 工具栏, 操作栏, 底部操作栏, toolbar | `docs/specs/02-advanced.md:1452` |
 
-Count: 37 formal components; R1-R5 recipes are excluded.
+Count: 38 formal components; R1-R5 recipes are excluded.

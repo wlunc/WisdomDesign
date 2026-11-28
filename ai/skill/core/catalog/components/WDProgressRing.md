@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDProgressRing` (source `contracts/WDProgressRi
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1465,1467,1469,1470,1472,1474,1476,1480,1481,1482,1483,1485,1489,1490,1491,1493,1497,1498,1499,1508,1510,1511,1512,1528,1530,1531,1532,1533`
+- `docs/specs/01-basic.md:1465,1467,1469,1470,1472,1474,1476,1480,1481,1482,1483,1485,1489,1490,1491,1493,1497,1498,1499,1501,1503,1504,1505,1506,1508,1510,1511,1512,1514,1516,1518,1522,1523,1524,1526,1528,1530,1531,1532,1533`
 
 ## 设计者摘要
 
@@ -47,11 +47,29 @@ Contract: `contracts-digest.json#WDProgressRing` (source `contracts/WDProgressRi
 - 状态=完成; 视觉=环色转 `status.success`; 动效=弹一下 + 成功触觉，只播一次（`docs/specs/01-basic.md:1498`）
 - 状态=停滞; 视觉=环色降饱和到 70%; 动效=无（`docs/specs/01-basic.md:1499`）
 
+## 布局（来自正式规格 §6）
+
+- 环内数字用 `type.title2` 等宽（`docs/specs/01-basic.md:1503`）
+- 与右侧文字间距 `space.5`（16）（`docs/specs/01-basic.md:1504`）
+- 一张卡最多一个环（`docs/specs/01-basic.md:1505`）
+- 环与文字垂直居中对齐（`docs/specs/01-basic.md:1506`）
+
 ## 内容（来自正式规格 §7）
 
 - 环内数字不超过 4 个字符（"60%"、"3/5"、"完成"）（`docs/specs/01-basic.md:1510`）
 - 环外必须有说明文字，环本身不解释自己代表什么（`docs/specs/01-basic.md:1511`）
 - 计数模式的分子不超过分母（`docs/specs/01-basic.md:1512`）
+
+## 交互（来自正式规格 §8）
+
+- 默认不可交互。需要点击时整块（环 + 文字）作为热区，不要只让环可点。（`docs/specs/01-basic.md:1516`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=首次增长; 令牌=`motion.component.progress-easeout` 3200ms 缓出（`docs/specs/01-basic.md:1522`）
+- 过渡=完成反馈; 令牌=`motion.spring.bouncy` 一次，配合成功触觉（`docs/specs/01-basic.md:1523`）
+- 过渡=数值更新; 令牌=数字 240ms 过渡，与弧同步（`docs/specs/01-basic.md:1524`）
+- **不用线性**：线性增长在接近结束时看起来像卡住。（`docs/specs/01-basic.md:1526`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -74,4 +92,5 @@ Contract: `contracts-digest.json#WDProgressRing` (source `contracts/WDProgressRi
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。

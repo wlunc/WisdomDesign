@@ -4,7 +4,7 @@
   "generatorVersion": "1.0",
   "banner": "GENERATED FILE - DO NOT EDIT.\nSource: wisdomdesign design truth sources via tools/ai-skill/lib/extract-design.js.\nRegenerate with: node tools/ai-skill/lib/extract-design.js | node tools/ai-skill/lib/generate-core-catalog.js --out <dir>\nNo platform API claims are included.",
   "policy": {
-    "specs": "用途、反例、状态、内容与无障碍结论唯一来自 docs/specs/01-basic.md、02-advanced.md、03-patterns.md。",
+    "specs": "用途、反例、状态、布局、交互、动效、内容、无障碍与平台差异结论唯一来自 docs/specs/01-basic.md、02-advanced.md、03-patterns.md。",
     "contracts": "参数、槽位、默认值与枚举唯一来自 contracts/WD*.yaml。",
     "tokens": "视觉数值唯一来自 tokens/wisdom.tokens.json；本提取器只记录版本与摘要。",
     "overlay": "overlay 只补检索关键词、组合关系和页面区域，不覆盖真源。",
@@ -17,9 +17,9 @@
     }
   },
   "counts": {
-    "components": 37,
-    "contracts": 37,
-    "formalSpecs": 37,
+    "components": 38,
+    "contracts": 38,
+    "formalSpecs": 38,
     "formalRecipes": 5
   },
   "tokens": {
@@ -368,7 +368,7 @@
       "card": "components/WDIcon.md",
       "purposeSource": {
         "path": "docs/specs/01-basic.md",
-        "line": 1894,
+        "line": 2050,
         "lineText": "### 1. 用途"
       },
       "contract": {
@@ -416,7 +416,7 @@
       "card": "components/WDListSection.md",
       "purposeSource": {
         "path": "docs/specs/01-basic.md",
-        "line": 1802,
+        "line": 1958,
         "lineText": "### 1. 用途"
       },
       "contract": {
@@ -586,6 +586,22 @@
       "overlay": "ai/skill/component-overlays/WDSlider.json"
     },
     {
+      "id": "WDStatusSelector",
+      "specNumber": 38,
+      "specName": "StatusSelector",
+      "card": "components/WDStatusSelector.md",
+      "purposeSource": {
+        "path": "docs/specs/02-advanced.md",
+        "line": 1681,
+        "lineText": "### 1. 用途"
+      },
+      "contract": {
+        "path": "contracts/WDStatusSelector.yaml",
+        "sha256": "98a73058d09e8a412488c89d2540ffbe25a707d7eb3fce1c718e8821bfdfc494"
+      },
+      "overlay": "ai/skill/component-overlays/WDStatusSelector.json"
+    },
+    {
       "id": "WDStepper",
       "specNumber": 9,
       "specName": "Stepper",
@@ -689,11 +705,11 @@
     },
     {
       "path": "docs/specs/01-basic.md",
-      "sha256": "8efa1736b456a5ea60e9c4aa6473ad6d72b05dc6f997f867e4baba687dcb82aa"
+      "sha256": "b78273fbf669eedbfdbc1679f9882421eb7810ac0afda26fa4f4b5560f37ca21"
     },
     {
       "path": "docs/specs/02-advanced.md",
-      "sha256": "1ca2247e5fa04cb25067ae7bd01bd4e863775bcf618433ce3e1f582df75f5648"
+      "sha256": "c47cb6de3921fece9aa849e314f2368573b2a326b57ab4f420af40b393ee658a"
     },
     {
       "path": "docs/specs/03-patterns.md",
@@ -713,7 +729,7 @@
     },
     {
       "path": "contracts/README.md",
-      "sha256": "3f164c950f7628a1d80917bea54e5c32e28d6a00fe5918048347b5e3c6a85743"
+      "sha256": "aa7497f56bf3534f009b88ed44f75492de805cbbefc86221844b7355428d3c3d"
     },
     {
       "path": "contracts/WDActionSheet.yaml",
@@ -838,6 +854,10 @@
     {
       "path": "contracts/WDSlider.yaml",
       "sha256": "faa8517894c8ddef6dd9cec9e933a50ee9ef1cd588285872e7c1e1feff9fd11c"
+    },
+    {
+      "path": "contracts/WDStatusSelector.yaml",
+      "sha256": "98a73058d09e8a412488c89d2540ffbe25a707d7eb3fce1c718e8821bfdfc494"
     },
     {
       "path": "contracts/WDStepper.yaml",

@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDSkeleton` (source `contracts/WDSkeleton.yaml`
 
 ## 来源追溯
 
-- `docs/specs/02-advanced.md:1055,1057,1059,1060,1062,1064,1065,1067,1071,1072,1073,1074,1076,1080,1081,1082,1084,1086,1094,1096,1097,1112,1114,1115,1116,1117`
+- `docs/specs/02-advanced.md:1055,1057,1059,1060,1062,1064,1065,1067,1071,1072,1073,1074,1076,1080,1081,1082,1084,1086,1088,1090,1091,1092,1094,1096,1097,1099,1101,1103,1107,1108,1110,1112,1114,1115,1116,1117`
 
 ## 设计者摘要
 
@@ -46,10 +46,26 @@ Contract: `contracts-digest.json#WDSkeleton` (source `contracts/WDSkeleton.yaml`
 
 - 只有一种状态（加载中）。加载完成后骨架**整块替换**为真实内容，不做逐块替换。（`docs/specs/02-advanced.md:1086`）
 
+## 布局（来自正式规格 §6）
+
+- 骨架的外边距、间距与真实内容**完全一致**（`docs/specs/02-advanced.md:1090`）
+- 骨架数量取真实内容的典型数量（列表取 5–6 行，不要渲染 50 行）（`docs/specs/02-advanced.md:1091`）
+- 骨架不滚动（`docs/specs/02-advanced.md:1092`）
+
 ## 内容（来自正式规格 §7）
 
 - 骨架内**不写任何文字**。写"加载中…"会让页面在加载完成时发生文本跳动。（`docs/specs/02-advanced.md:1096`）
 - 需要说明进度时用 `WDProgressBar` 的不确定态。（`docs/specs/02-advanced.md:1097`）
+
+## 交互（来自正式规格 §8）
+
+- 不可交互。骨架出现时，页面滚动应被禁用（内容高度还没确定）。（`docs/specs/02-advanced.md:1101`）
+
+## 动效（来自正式规格 §9）
+
+- 过渡=微光扫过; 令牌=`motion.component.skeleton-shimmer` 2200ms 线性，循环（`docs/specs/02-advanced.md:1107`）
+- 过渡=替换为内容; 令牌=160ms 交叉淡化（`docs/specs/02-advanced.md:1108`）
+- 开启"减弱动态效果"时**停止微光**，显示静态灰块。（`docs/specs/02-advanced.md:1110`）
 
 ## 无障碍（来自正式规格 §10）
 
@@ -72,4 +88,5 @@ Contract: `contracts-digest.json#WDSkeleton` (source `contracts/WDSkeleton.yaml`
 
 ## 平台说明
 
-本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。
+本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：
+Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。
