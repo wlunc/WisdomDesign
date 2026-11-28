@@ -32,13 +32,13 @@
 | 文件 | 范围 | 规格 | 画廊 |
 | --- | --- | --- | --- |
 | [`01-basic.md`](01-basic.md) | 01–20 基础组件 | ✅ | [基础组件画廊](../../design/gallery/wisdom-components.html) |
-| [`02-advanced.md`](02-advanced.md) | 21–36 高级组件 | ✅ | [高级组件画廊](../../design/gallery/wisdom-advanced.html) |
+| [`02-advanced.md`](02-advanced.md) | 21–36、38 高级组件 | ✅ | [高级组件画廊](../../design/gallery/wisdom-advanced.html) |
 | [`03-patterns.md`](03-patterns.md) | 37 组件 + R1–R5 配方 | ✅ | [场景配方画廊](../../design/gallery/wisdom-patterns.html) |
 
 **第三层和上面两层写法不同**：场景模式里 5 个是「配方」（用已有组件拼出来的固定组合），只有 1 个是正式组件（37 · AssigneePicker）。
 配方的验收方式是撞边界数据，不是逐条对像素。原因见 [`03-patterns.md`](03-patterns.md) 开头。
 
-组件口径的单一真源是 **37 个组件 + 5 个配方**，其它文档（含 `02-components.md`）引用此口径，不再各写一份。
+组件口径的单一真源是 **38 个组件 + 5 个配方**，其它文档（含 `02-components.md`）引用此口径，不再各写一份。
 
 ## 组件索引
 
@@ -62,6 +62,7 @@
 | 16 | ProgressRing | P0 | [01-basic.md](01-basic.md) |
 | 17 | Card | P0 | [01-basic.md](01-basic.md) |
 | 18 | ListRow | P0 | [01-basic.md](01-basic.md) |
+| 18-A | ListRowWithAccessory | P0 | [01-basic.md](01-basic.md) |
 | 19 | ListSection | P0 | [01-basic.md](01-basic.md) |
 | 20 | Icon | P0 | [01-basic.md](01-basic.md) |
 | 37 | AssigneePicker | P1 | [03-patterns.md](03-patterns.md) |
@@ -78,7 +79,7 @@
 | R4 | ReminderChip | 提醒时间胶囊 |
 | R5 | FamilySpaceCard | 家庭空间入口卡 |
 
-## 高级组件索引（21–36）
+## 高级组件索引（21–36、38）
 
 | 编号 | 组件 | 优先级 | 规格 |
 | --- | --- | --- | --- |
@@ -98,6 +99,7 @@
 | 34 | TabBar | P0 | [02-advanced.md](02-advanced.md) |
 | 35 | Toolbar | P1 | [02-advanced.md](02-advanced.md) |
 | 36 | FAB | P1 | [02-advanced.md](02-advanced.md) |
+| 38 | StatusSelector | P0 | [02-advanced.md](02-advanced.md) |
 
 ## 参考
 

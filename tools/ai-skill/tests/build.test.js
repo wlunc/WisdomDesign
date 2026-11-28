@@ -121,7 +121,9 @@ test('Core package has no provider, api-card, or native template content', () =>
   assert.ok(!files.some(file => /template/i.test(file)), files.join(','));
   const manifest = readManifest();
   assert.deepStrictEqual(manifest.contents.platforms, ['core']);
-  assert.deepStrictEqual(manifest.coverage.components, { specOnly: 37, experimental: 0, verified: 0, unsupported: 0 });
+  // 38 semantic components: the 18-A WDListRowWithAccessory contract is a family variant and
+  // must not be counted here (N1 regression; see tests/manifest-catalog.test.js).
+  assert.deepStrictEqual(manifest.coverage.components, { specOnly: 38, experimental: 0, verified: 0, unsupported: 0 });
 });
 
 // The shipped token copy is the single source of visual numbers; if it ever diverges from the
@@ -138,13 +140,16 @@ test('shipped design tokens are byte-identical to the hashed truth source', () =
   assert.strictEqual(filesIndex.sha256['tokens/wisdom.tokens.json'], digest(shipped), 'files.json must hash the shipped tokens');
 });
 // P1: the contract digest is what lets the validator judge `variant` inside the package, so it must
-// ship, cover all 37 components, and stay free of the platform signatures contracts/*.yaml carries.
+// ship, cover all 38 semantic components (the 18-A family variant is registered in the catalog but
+// deliberately excluded, same rule as catalogIds/coverage), and stay free of the platform
+// signatures contracts/*.yaml carries.
 test('contract digest ships, covers every component and leaks no platform API', () => {
   const digestPath = path.join(DEFAULT_PKG, 'catalog', 'contracts-digest.json');
   assert.ok(fs.existsSync(digestPath), 'catalog/contracts-digest.json must ship');
   const digest = JSON.parse(fs.readFileSync(digestPath, 'utf8'));
   const ids = Object.keys(digest.components);
-  assert.strictEqual(ids.length, 37, 'digest must cover all 37 components');
+  assert.strictEqual(ids.length, 38, 'digest must cover all 38 semantic components');
+  assert.ok(!ids.includes('WDListRowWithAccessory'), 'the 18-A family variant must stay out of the component digest');
   assert.match(readManifest().sources.design.contractDigest, /contracts-digest\.json$/);
   const text = fs.readFileSync(digestPath, 'utf8');
   assert.doesNotMatch(text, /@escaping|Binding<|Modifier\.|\(\) -> Void/, 'digest must stay platform-free');

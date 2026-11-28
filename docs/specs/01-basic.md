@@ -1795,6 +1795,162 @@ Android 用 `Canvas` + `drawArc`，或用 `CircularProgressIndicator` 的 `progr
 
 ---
 
+# 18-A · ListRowWithAccessory
+
+### 1. 用途
+
+在保留 WDListRow 的文字/前导/行高/分隔线/选中态的前提下，**在行尾放一个可独立操作的 accessory**（本版只服务 WDStatusSelector）。
+
+**用：**
+
+- 库存行「文字 + 三态状态选择器」；
+- 任务行「文字 + 状态选择器」；
+- 任何“行本身可点，但行尾还有一个独立单值控件”的行。
+
+**不要用：**
+
+- 行尾只是只读值/徽标/箭头 → 用 WDListRow 的 trailing；
+- 行尾是按钮、开关、输入框 → 本版不承诺；需要另行设计；
+- 一行放多个 accessory → 不支持；
+- 需要横向拖动的控件 → 不支持。
+
+### 2. 解剖
+
+~~~
+[ leading 34 ] [ 标题 / 副标题 ] [ Spacer ≥12 ] [ accessory ]
+行背景 / 选中条 / 分隔线由行容器绘制；accessory 不自绘卡片
+~~~
+
+### 3. 尺寸
+
+| 项 | 值 |
+| --- | --- |
+| 行高 | 继承 18：44 / 60 / 76；AX3 换行时由内容撑开 |
+| 水平内距 | 16 |
+| leading | 34（继承） |
+| 文字与 accessory 间距 | ≥12 |
+| 文字区最小宽 | 120 |
+| accessory 视觉高 | 32（selector） |
+| accessory 热区 | ≥44（iOS）/ 48（Android） |
+| 分隔线内缩 | 继承 18（有前导 62 / 无前导 16） |
+
+### 4. 变体
+
+| 变体 | 说明 |
+| --- | --- |
+| 标准 | 横排：文字 + accessory |
+| AX3 / 窄屏 | 纵排：文字在上，accessory 占满第二行 |
+
+不提供：多个 accessory、可滚动 accessory、玻璃 accessory。
+
+### 5. 状态
+
+| 状态 | 视觉 |
+| --- | --- |
+| 默认 | 透明背景；accessory 自己显示选中值 |
+| 按下（文字区） | 文字区 fill.pressed；accessory 不跟着变 |
+| 选中（行） | 左侧 3pt 品牌条 + surface.tint 全行底；选中语义只挂文字区 |
+| 禁用 | 由宿主 .disabled；行与 accessory 一起降 40% |
+| 高对比度 | 行分隔线/选中条按既有；accessory 按自身规范 |
+
+### 6. 布局
+
+- 横排：HStack { leading; VStack(title, subtitle); Spacer(minLength: 12); accessory }。
+- 行容器用 ViewThatFits(in: .horizontal)：横排放不下 → 纵排（文字在上、accessory 第二行占满）；**不用 GeometryReader，不固定高度**。
+- 纵排时行高由内容撑开，分隔线仍在底部；accessory 左右对齐行内边距。
+- RTL：accessory 在 trailing 侧（视觉左侧）；内部段序镜像；分隔线内缩按 leading 计算。
+- 44 行：accessory 视觉 32、热区 44；行高 44；accessory 上下透明扩展不越相邻行。
+- 分隔线/背景/选中条由行容器画；accessory 不画卡片、不叠 elevation。
+
+### 7. 内容
+
+- 标题/副标题沿用 18：标题 ≤20 汉字、副标题 ≤24 汉字、各一行。
+- accessory 的内容由控件自己负责（selector 的组标签/段标签）。
+- 行文字区不重复 accessory 的值；避免“标题里写状态，行尾又选状态”。
+
+### 8. 交互
+
+| 操作 | 结果 |
+| --- | --- |
+| 点文字区 | 触发行 action（若提供）；不触发 accessory |
+| 点 accessory | 触发 accessory；不触发行 action |
+| 点 accessory 区空白 | 不触发行 action |
+| 左滑 | 若提供 swipeAction，仍是行级；accessory 不接收横向拖动 |
+| 长按/多选 | 本版不承诺；如需要，另开变体 |
+| 硬件键盘 | 文字区 → accessory 顺序；Tab 不跳格，进入 accessory 后由控件内部处理 |
+
+### 9. 动效
+
+- 行按下：100ms fill.pressed，只作用于文字区。
+- 行选中：160ms 背景/品牌条（继承 18）。
+- AX3 换行：无动画，避免滚动抖动。
+- Reduce Motion：按下/选中直接切换。
+
+### 10. 无障碍
+
+- 外层 .accessibilityElement(children: .contain)，形成**两个焦点**：
+  1. 文字区：title + subtitle 合并；若有 action，是按钮；若 isSelected，加 .isSelected；
+  2. accessory：独立控件（selector 自己 contain + 组标签）。
+- 朗读顺序：文字区 → accessory。
+- **不能**把 accessory 读成行的 accessibilityValue；行尾不再有 badge/value。
+- 行背景/选中条/分隔线不进无障碍树；leading 图标装饰。
+- 点按区域：文字区 Button 只覆盖 leading + 文字；accessory 独立命中；accessory 区空白不触发行。
+- 触控：文字区任意高度 ≥44；accessory ≥44；两者不重叠。
+- 动态字体：文字增长；放不下时纵排；不截断。
+- RTL：accessory 在 trailing；顺序“文字 → accessory”。
+- 语音：不提供自定义 announcement；由控件选中态自然播报。
+
+### 11. 平台差异
+
+| 项 | iOS | Android |
+| --- | --- | --- |
+| 形态 | 新泛型行变体 | 新 composable 行变体或 trailingSemantics 开关 |
+| 语义 | 文字区 + accessory 两焦点 | mergeDescendants = true 需关闭/拆分，否则 accessory 被并 |
+| 热区 | 44 | 48（布局盒） |
+| AX3 | ViewThatFits 横排→纵排 | 自适应布局/FlowRow；不截断 |
+
+### 12. 工作签名（不是最终签名）
+
+~~~swift
+public struct WDListRowWithAccessory<Accessory: View>: View {
+  public init(
+    title: Text,
+    subtitle: Text? = nil,
+    leading: WDListRowLeading = .none,
+    isSelected: Bool = false,
+    swipeAction: WDListRowSwipeAction = .none,
+    showsSeparator: Bool = true,
+    action: (() -> Void)? = nil,
+    @ViewBuilder accessory: () -> Accessory
+  )
+}
+~~~
+
+约束：
+
+- 旧 WDListRow / WDListRowTrailing 不改；本类型是新增。
+- accessory 只放一个交互控件；本版只服务 WDStatusSelector。
+- action 只覆盖文字区；accessory 的点击不触发行。
+- swipeAction 可选；accessory 不接收横向拖动；若实现困难，v1 可先不开放。
+- ViewThatFits 负责横排/纵排；不引入 GeometryReader / 固定高度 / AnyView。
+
+### 13. 验收清单
+
+- [ ] 旧 WDListRow 快照/行高/朗读行为零变化。
+- [ ] 44 / 60 行横排不挤压文字；文字区 ≥120；分隔线/背景/选中条连续。
+- [ ] AX3 自动纵排，文字完整，accessory 占满第二行；行高由内容撑开。
+- [ ] 两个焦点；朗读顺序“文字区 → accessory”；accessory 不被行 .combine 吞掉。
+- [ ] 点 accessory 不触发行 action；点文字区触发；accessory 区空白不触发。
+- [ ] RTL 下 accessory 在视觉左侧；内部段序镜像。
+- [ ] 44 行 accessory 热区 44；不覆盖相邻行；Android 48。
+- [ ] 行 swipeAction 与 accessory 点击/拖动不冲突（若开放）。
+- [ ] 禁用态行与 accessory 一起降 40%。
+- [ ] 新类型进 api/WisdomUI.api.json 为追加；CHANGELOG minor；无旧调用迁移。
+
+---
+
+---
+
 # 19 · ListSection
 
 **视觉参考**：画廊 19 ｜ **优先级** P0

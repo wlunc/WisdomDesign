@@ -17,7 +17,7 @@
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "e4397bba7d64adde20670069001e60c294656247fd698662d3e8ea1565267a7f",
+      "trackedContentHash": "9fe3459ebb3e47021d86e4d00cf24166bcd1916cfd4f91bfa80da3dfa50e4376",
       "apiSnapshotSha256": "58fb3291f1180552994c9c0ae81331d81adcdea50b0572e8a5837628164c4ce1",
       "toolchain": {
         "xcode": "27.2",
@@ -48,5 +48,6 @@
     "iOS UI matrix and library gate are recorded separately in iOS/ai/skill-provider/verification.json.",
     "Android M3 is paused by user decision; its provider remains experimental."
   ],
+  "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js.",
   "rebaselineNote": "Re-pinned on 2026-11-27 after Xcode 27.2 upgraded the toolchain and the previous baseline commit (c3c32f3) was superseded. The old dirty files no longer exist; the worktree was committed clean first."
 }

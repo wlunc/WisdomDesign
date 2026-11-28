@@ -1,0 +1,50 @@
+# WDListRowWithAccessory — 18-A 行变体（iOS 侧契约）
+# 依据：设计规格 v1.0 §第二部分；C1 决议（18-A，不是 39）
+# 说明：旧 WDListRow.yaml 不改；本文件登记行变体。accessory 复用 F-15 既有词。
+
+component: WDListRowWithAccessory
+family: WDListRow
+variant: 18-A
+
+params:
+  - name: title
+    ios: title
+    type: Text
+  - name: subtitle
+    ios: subtitle
+    type: "Text?"
+    default: null
+  - name: leading
+    ios: leading
+    type: WDListRowLeading
+    default: .none
+  - name: selected
+    ios: isSelected
+    type: Bool
+    default: false
+  - name: swipeAction
+    ios: swipeAction
+    type: WDListRowSwipeAction
+    default: .none
+  - name: showsSeparator
+    ios: showsSeparator
+    type: Bool
+    default: true
+  - name: action
+    ios: action
+    type: "(() -> Void)?"
+    default: null
+  - name: accessory
+    ios: accessory
+    type: "() -> Accessory"
+
+slots: [title, subtitle, leading, accessory]
+
+default:
+  subtitle: null
+  leading: .none
+  isSelected: false
+  swipeAction: .none
+  showsSeparator: true
+  action: null
+enums: {}

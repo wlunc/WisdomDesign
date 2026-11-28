@@ -1,0 +1,32 @@
+# WDStatusSelector — 设计契约条目（38）
+# 依据：设计规格 v1.0（2026-11-28 设计签发）；C1 决议 2026-11-28
+# 说明：状态选择器；accessory 复用既有槽位词，不新增 F-15 词。
+
+component: WDStatusSelector
+params:
+  - name: options
+    ios: options
+    type: "[WDStatusOption]"
+  - name: selection
+    ios: selection
+    type: "Binding<String>"
+  - name: label
+    ios: label
+    type: "Text"
+  - name: positionText
+    ios: positionText
+    type: "((Int, Int) -> Text)?"
+    default: null
+  - name: positionSeparator
+    ios: positionSeparator
+    type: "Text"
+    default: ""
+
+slots: [options, label]
+
+default:
+  positionText: null
+  positionSeparator: ""
+
+enums:
+  WDStatusTone: [success, warning, danger]

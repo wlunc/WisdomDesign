@@ -42,7 +42,7 @@ function resolveOutside(base, target) {
 }
 
 function extractFromDesign() {
-  const result = spawnSync('node', [EXTRACTOR], { encoding: 'utf8' });
+  const result = spawnSync('node', [EXTRACTOR], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw new Error(`failed to start JS extractor: ${result.error.message}`);
   if (result.status !== 0) throw new Error(`JS extractor failed (${result.status}): ${result.stderr}`);
   return result.stdout;
@@ -53,7 +53,7 @@ function readExtract(args) {
   let data;
   try { data = JSON.parse(text); } catch (error) { throw new Error(`extract JSON parse failed: ${error.message}`); }
   if (!data || data.schemaVersion !== '1.0') throw new Error('unsupported extract schemaVersion');
-  if (!Array.isArray(data.components) || data.components.length !== 37) throw new Error(`expected 37 components, got ${data.components?.length}`);
+  if (!Array.isArray(data.components) || data.components.length !== 38) throw new Error(`expected 38 components, got ${data.components?.length}`);
   const ids = data.components.map((component) => component.id);
   if (new Set(ids).size !== ids.length) throw new Error('duplicate component id in extract');
   return data;
@@ -101,6 +101,13 @@ function sourceRefs(component) {
   component.purpose.sourceRefs.forEach(add);
   for (const key of ['states', 'content', 'accessibility']) {
     const block = (component.conclusions || {})[key];
+    if (block) block.sourceRefs.forEach(add);
+  }
+  // Only the behavior sections the card actually quotes: §11 platforms is intentionally not
+  // rendered in Core cards (platform-only content, see cardBody), so listing its lines here would
+  // point a reader at spec lines the card does not show.
+  for (const key of ['layout', 'interaction', 'motion']) {
+    const block = (component.behavior || {})[key];
     if (block) block.sourceRefs.forEach(add);
   }
   // §2/§3/§4 rows are quoted verbatim in the card, so their lines belong in 来源追溯 exactly like
@@ -260,8 +267,15 @@ function card(component) {
     ...visualBlock('尺寸（来自正式规格 §3）', (component.visual || {}).size),
     ...visualBlock('变体（来自正式规格 §4）', (component.visual || {}).variants),
     ...conclusionBlock('状态（来自正式规格 §5）', (component.conclusions || {}).states),
+    ...conclusionBlock('布局（来自正式规格 §6）', (component.behavior || {}).layout),
     ...conclusionBlock('内容（来自正式规格 §7）', (component.conclusions || {}).content),
+    ...conclusionBlock('交互（来自正式规格 §8）', (component.behavior || {}).interaction),
+    ...conclusionBlock('动效（来自正式规格 §9）', (component.behavior || {}).motion),
     ...conclusionBlock('无障碍（来自正式规格 §10）', (component.conclusions || {}).accessibility),
+    // §11 平台差异 is deliberately NOT rendered into the Core card: that section names concrete
+    // SwiftUI / Compose APIs (Modifier.*, Binding<…>, .clipShape(…)), which violates the Core
+    // package's design-only boundary (SKILL.md: "no platform API"). The extractor still collects
+    // it as behavior.platforms so platform providers can quote it from the same design truth.
     '## 契约摘要（来自 YAML）',
     '',
     `- params: ${component.contract.params.length}`,
@@ -276,7 +290,8 @@ function card(component) {
     '',
     '## 平台说明',
     '',
-    '本卡不包含任何 Swift / Kotlin 平台 API 猜测。平台实现与证据只由对应 Provider 提供。',
+    '本卡不包含任何 Swift / Kotlin 平台 API 猜测，也不转载正式规格 §11 的平台差异结论：',
+    'Core 只发布设计语义；§11 由对应平台 Provider 的 API 卡承载。平台实现与证据只由 Provider 提供。',
     ''
   ];
   return markdownDoc(`${component.id} 语义卡`, lines);

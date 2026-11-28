@@ -71,7 +71,7 @@ function writeFile(root, relative, content) {
   fs.writeFileSync(target, normalize(content));
 }
 function runGenerator(tempCatalog) {
-  const result = spawnSync('node', [GENERATOR, '--out', tempCatalog, '--allow-outside-root'], { encoding: 'utf8' });
+  const result = spawnSync('node', [GENERATOR, '--out', tempCatalog, '--allow-outside-root'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw new Error('catalog generator failed to start: ' + result.error.message);
   if (result.status !== 0) throw new Error('catalog generator failed: ' + result.stderr);
 }
@@ -86,22 +86,22 @@ const SKILL_IDENTITY = {
   core: {
     name: 'wisdom-page-design',
     scope: 'design semantics only. No platform API, no native template, no code generation.',
-    description: 'WisdomDesign 页面设计 Skill（仅设计语义）：37 组件用途与反例检索、Page Spec 编写与结构校验、跨端页面交接。适合设计与需求评审；不手写 UI 组件，组件取自对应平台组件库；需要写代码时请改用 wisdom-page-ios。',
+    description: 'WisdomDesign 页面设计 Skill（仅设计语义）：38 组件用途与反例检索、Page Spec 编写与结构校验、跨端页面交接。适合设计与需求评审；不手写 UI 组件，组件取自对应平台组件库；需要写代码时请改用 wisdom-page-ios。',
   },
   ios: {
     name: 'wisdom-page-ios',
     scope: 'design semantics + iOS SwiftUI public API cards, golden template and scaffolder. Android is not included.',
-    description: 'WisdomDesign iOS 开发 Skill：37 组件设计语义 + 79 张真实 SwiftUI API 卡（签名/调用形态）+ 黄金页面模板与脚手架 + iOS 能力画像。用于 SwiftUI 页面实现；编译与 UI 验证仍需在 Xcode 工程内执行。',
+    description: 'WisdomDesign iOS 开发 Skill：38 组件设计语义 + 79 张真实 SwiftUI API 卡（签名/调用形态）+ 黄金页面模板与脚手架 + iOS 能力画像。用于 SwiftUI 页面实现；编译与 UI 验证仍需在 Xcode 工程内执行。',
   },
   android: {
     name: 'wisdom-page-android',
     scope: 'design semantics + Android Compose public API cards and template. Android implementation is paused; treat as experimental.',
-    description: 'WisdomDesign Android 开发 Skill（实验/暂停）：37 组件设计语义 + 17 张 Compose API 卡 + Compose 黄金模板。Android 组件库尚未完成，原生编译与 UI 矩阵未验证；仅在明确知道限制时使用。',
+    description: 'WisdomDesign Android 开发 Skill（实验/暂停）：38 组件设计语义 + 17 张 Compose API 卡 + Compose 黄金模板。Android 组件库尚未完成，原生编译与 UI 矩阵未验证；仅在明确知道限制时使用。',
   },
   all: {
     name: 'wisdom-page',
     scope: 'design semantics + iOS and Android payloads. Route by task; never mix platform APIs.',
-    description: 'WisdomDesign 跨端页面 Skill：37 组件语义、Page Spec 校验，附 iOS（79 张）与 Android（17 张）API 卡与黄金模板。用于双端设计与代码生成；不宣称未经编译/UI 矩阵验证的通过结论。',
+    description: 'WisdomDesign 跨端页面 Skill：38 组件语义、Page Spec 校验，附 iOS（79 张）与 Android（17 张）API 卡与黄金模板。用于双端设计与代码生成；不宣称未经编译/UI 矩阵验证的通过结论。',
   },
 };
 
@@ -245,6 +245,8 @@ function test() {
   const tests = [
     ['contract-selftest.js', path.join(TOOL_ROOT, 'tests', 'contract-selftest.js')],
     ['core-catalog.test.js', path.join(TOOL_ROOT, 'tests', 'core-catalog.test.js')],
+    ['manifest-catalog.test.js', path.join(TOOL_ROOT, 'tests', 'manifest-catalog.test.js')],
+    ['provenance-hash.test.js', path.join(TOOL_ROOT, 'tests', 'provenance-hash.test.js')],
     ['runtime.test.js', path.join(TOOL_ROOT, 'tests', 'runtime.test.js')],
     ['build.test.js', path.join(TOOL_ROOT, 'tests', 'build.test.js')],
     // The gallery is the only place a reader can see the tokens rendered, so a stale palette

@@ -1,6 +1,6 @@
 {
-  "$description": "图标语义名契约（44 条）：跨端同名 id + 每端实现符号 + RTL 镜像标记。真源 = 设计仓 docs/08-icons.md §4。",
-  "$version": "1.0.0",
+  "$description": "图标语义名契约（47 条）：跨端同名 id + 每端实现符号 + RTL 镜像标记。真源 = 设计仓 docs/08-icons.md §4。",
+  "$version": "1.1.0",
   "groups": [
     {
       "id": "navigation",
@@ -336,6 +336,33 @@
           "semantic": "照片",
           "ios": "photo",
           "android": "photo",
+          "mirrorsInRTL": false
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "label": "状态",
+      "icons": [
+        {
+          "id": "statusAvailable",
+          "semantic": "充足 / 可用",
+          "ios": "checkmark.circle.fill",
+          "android": "check_circle",
+          "mirrorsInRTL": false
+        },
+        {
+          "id": "statusLimited",
+          "semantic": "少量 / 受限",
+          "ios": "exclamationmark.circle.fill",
+          "android": "error",
+          "mirrorsInRTL": false
+        },
+        {
+          "id": "statusUnavailable",
+          "semantic": "没了 / 不可用",
+          "ios": "slash.circle.fill",
+          "android": "block",
           "mirrorsInRTL": false
         }
       ]

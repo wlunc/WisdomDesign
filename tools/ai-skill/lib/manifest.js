@@ -20,6 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { validateDocument } = require('./schema-lite.js');
+const { parseYaml } = require('./simple-yaml.js');
 
 const TOOL_ROOT = path.resolve(__dirname, '..');
 const DESIGN_ROOT = path.resolve(TOOL_ROOT, '..', '..');
@@ -47,7 +48,31 @@ const REPOSITORIES = {
     scopes: ['ai/skill', 'tools/ai-skill', 'contracts', 'tokens', 'docs/specs'],
     exclude: ['tools/ai-skill/eval/results', 'tools/ai-skill/eval/run-manifest.json', 'tools/ai-skill/reports']
   },
-  ios: { name: 'iOS', path: 'iOS', scopes: ['ai/skill-provider'], exclude: [] },
+  // Provider metadata is excluded from the tracked-content hash (option B, 2026-11-29).
+  //
+  // Why: the provider is released with two commits.
+  //   A = source content: component sources, the api/WisdomUI.api.json baseline, api-cards/*,
+  //       capabilities, templates, scaffolder, tools — everything that moves when the API moves.
+  //   B = metadata: provider.json (declares source.commit = A and contentHash), verification.json,
+  //       api-cards/SOURCES.json, SNAPSHOT.md, plus the libraryVersion/tag alignment.
+  // Hashing A+B together makes the value self-referential: provider.json records the hash of the
+  // tree that contains provider.json, so "declared == baseline" could only hold for a tree that no
+  // longer exists (incident: iOS declared e4397bba for ce8f39d, whose tree hashed 2b9f59d once the
+  // declaration was written). Excluding the metadata means (a) contentHash covers exactly the
+  // content that commit A carries and commit B leaves untouched, so R1 (source.commit == baseline
+  // commit) and R4 (contentHash == baseline trackedContentHash) can hold at the same time, and
+  // (b) a pure re-baseline edit touches only commit B and cannot invalidate the hash it records.
+  ios: {
+    name: 'iOS',
+    path: 'iOS',
+    scopes: ['ai/skill-provider'],
+    exclude: [
+      'ai/skill-provider/provider.json',
+      'ai/skill-provider/verification.json',
+      'ai/skill-provider/api-cards/SOURCES.json',
+      'ai/skill-provider/SNAPSHOT.md'
+    ]
+  },
   android: { name: 'android', path: 'android', scopes: ['ai/skill-provider'], exclude: [] }
 };
 // Platform checkouts are optional for a Core-only build. Resolution order:
@@ -260,10 +285,25 @@ function providerState(platform, repoRoots = {}) {
 // Canonical component set comes from the design truth (contracts/WD*.yaml), not from a
 // previously generated catalog. This keeps `cli.js build` bootstrap-able in a clean
 // checkout where ai/skill/core/catalog does not exist yet.
+//
+// A contract with a non-empty top-level `family` is a *variant* of another component, not a
+// component of its own (18-A `WDListRowWithAccessory` declares `family: WDListRow`). The
+// extractor already skips those (lib/extract-design.js#loadContracts); catalogIds must apply
+// the same rule or the count silently becomes contracts+1 (N1: coverage.components.specOnly
+// reported 39 while the catalog has 38 components). Keep the two implementations aligned.
 function catalogIds() {
   const contractsDir = path.join(DESIGN_ROOT, 'contracts');
   if (!fs.existsSync(contractsDir)) throw new Error('design contracts directory missing: ' + contractsDir);
-  const ids = fs.readdirSync(contractsDir).filter(name => /^WD.*[.]yaml$/.test(name)).map(name => name.replace(/[.]yaml$/, '')).sort();
+  const files = fs.readdirSync(contractsDir).filter(name => /^WD.*[.]yaml$/.test(name)).sort();
+  const ids = [];
+  for (const filename of files) {
+    const document = parseYaml(fs.readFileSync(path.join(contractsDir, filename), 'utf8'));
+    if (!document || typeof document !== 'object' || Array.isArray(document)) {
+      throw new Error('contracts/' + filename + ': top level must be a mapping');
+    }
+    if (typeof document.family === 'string' && document.family.trim() !== '') continue;
+    ids.push(filename.replace(/[.]yaml$/, ''));
+  }
   if (!ids.length) throw new Error('no contracts/WD*.yaml found; cannot determine the canonical component set');
   return ids;
 }
@@ -479,6 +519,9 @@ module.exports = {
   BUILD_INFO_FILE,
   BUILDER_VERSION,
   DESIGN_ROOT,
+  // The tracked-content-hash recipe (scopes + exclusions) is part of the provenance contract:
+  // tests recompute baseline hashes with it, so it must be observable, not copied.
+  REPOSITORIES,
   FILES_INDEX_FILE,
   MANIFEST_FILE,
   RESIDENT_BUDGET_BYTES,

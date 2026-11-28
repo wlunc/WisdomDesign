@@ -107,6 +107,9 @@
 | 进行中 | `clock` | `schedule` |
 | 已同步 | `arrow.triangle.2.circlepath` | `sync` |
 | 离线 | `wifi.slash` | `wifi_off` |
+| 充足 / 可用 | `checkmark.circle.fill` | `check_circle` |
+| 少量 / 受限 | `exclamationmark.circle.fill` | `error` |
+| 没了 / 不可用 | `slash.circle.fill` | `block` |
 
 ### 表单
 

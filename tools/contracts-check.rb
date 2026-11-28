@@ -25,7 +25,7 @@ require "yaml"
 
 CONTRACTS_DIR = File.expand_path("../contracts", __dir__)
 
-# 37 个组件基线（来源：contracts/*.yaml 的 component 实际值，按字母序固化）。
+# 39 个契约文件基线（38 个语义组件 + WDListRow 的 18-A 变体；按字母序固化）。
 EXPECTED_COMPONENTS = %w[
   WDActionSheet
   WDAlert
@@ -47,6 +47,7 @@ EXPECTED_COMPONENTS = %w[
   WDIcon
   WDIconButton
   WDListRow
+  WDListRowWithAccessory
   WDListSection
   WDNavigationBar
   WDPicker
@@ -58,6 +59,7 @@ EXPECTED_COMPONENTS = %w[
   WDSegmentedControl
   WDSkeleton
   WDSlider
+  WDStatusSelector
   WDStepper
   WDSwitch
   WDTabBar

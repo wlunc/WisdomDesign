@@ -1430,7 +1430,7 @@ function manifestContent(ctx, allFiles) {
 // 它的 version/sha12 语义 = 令牌版本，混用会让溯源链假成立）。
 const CONTRACTS_ICONS = path.join(ROOT, "contracts/icons.json");
 const CONTRACTS_MANIFEST_OUT = path.join(ROOT, "dist/contracts.manifest.json");
-const ICON_COUNT = 44;
+const ICON_COUNT = 47;
 
 function readContractFile(file) {
   const raw = fs.readFileSync(file);

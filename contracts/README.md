@@ -1,6 +1,6 @@
 # 契约真源（`contracts/*.yaml`）
 
-> 状态：**M0-5 补齐**（2026-11-15 落库）。本目录 37 个 yaml 是三键契约（`params` / `slots` / `default`）+ `enums` 的唯一真源；本文件说明 schema、重载语义、注册表、槽位词表、变更流程与校验方式。
+> 状态：**M0-5 补齐**（2026-11-15 落库；2026-11-28 追加 38 StatusSelector + 18-A 行变体）。本目录 **39 个 yaml**（38 个语义组件 + 1 个行变体）是三键契约（`params` / `slots` / `default`）+ `enums` 的唯一真源；本文件说明 schema、重载语义、注册表、槽位词表、变更流程与校验方式。
 > 适用：设计仓 WisdomDesign；iOS / Android 仓按只读副本执行。
 
 ## 1. 目的与效力
@@ -8,9 +8,9 @@
 - **真源**：每个组件一个 YAML，登记参数并集、槽位、既有 `init` 的语义默认与枚举全量 case。机器可读，供两端生成、比对与冻结。
 - **效力**：`contracts/*.yaml` **高于** `iOS/docs/**`、`android/docs/**` 中的副本与冻结文档。副本只读；发现冲突时**先改 yaml，再同步副本**，不得在副本中先改。
 - **与 C-15 的关系**：`params[].name` = C-15 canonical 名（受控值不带 is）；`params[].ios` = iOS 形参名。iOS 侧仅 #06 `WDCheckbox` 一处名词改名：契约 `checked` ↔ iOS `isChecked`；其余 36 行一致。C-15 权威副本见 iOS `DEV-PLAN.md` §5.3。
-- **iOS 副本位置**：`iOS/docs/SPEC.md` §2.10（37 组件矩阵）与 §2.11；`DEV-PLAN.md` §5.3（C-15）、§8.1（槽位 vs 参数边界）；各 `M*-SIGNATURE-FREEZE.md`、`B*-CONTRACT-CHANGE-REQUEST.md` 记录当时签名与增量。
+- **iOS 副本位置**：`iOS/docs/SPEC.md` §2.10（37 组件矩阵，38 待同步）与 §2.11；`DEV-PLAN.md` §5.3（C-15）、§8.1（槽位 vs 参数边界）；各 `M*-SIGNATURE-FREEZE.md`、`B*-CONTRACT-CHANGE-REQUEST.md` 记录当时签名与增量。
 - **Android 副本位置**：`android/docs/SPEC.md` §2.10。
-- **同目录非契约文件**：`icons.json`（44 条图标语义名）、`contrast.json`（对比度门槛/样本）以及审计报告 `CROSS-END-SYNC.md` 不属于本 schema，本文件不描述其字段。
+- **同目录非契约文件**：`icons.json`（47 条图标语义名）、`contrast.json`（对比度门槛/样本）以及审计报告 `CROSS-END-SYNC.md` 不属于本 schema，本文件不描述其字段。
 - **不负责**：令牌值（tokens/）、视觉实现细节、组件内部状态机；这些以令牌真源与规格为准。
 
 ## 2. 文件格式（schema）
@@ -80,9 +80,9 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 
 实现者读取顺序：① 看 `params` 并集；② 用注释/冻结文档切分重载；③ 用 `default` 判断既有 `init` 的等价默认；④ **不要仅凭 `default` 推断调用点可省略**。
 
-## 4. 组件注册表（37）
+## 4. 组件注册表（38 语义 + 1 变体 = 39 文件）
 
-共 **37** 个组件 / 37 个 YAML（1:1，文件名 = 组件名）；`params` 合计 **191** 条（B8 的 188 + A-11/A-13/A-14 的 3 条），槽位引用 69 处，无槽位组件 2 个（`WDDivider`、`WDSkeleton`）。排序 = 批次 + 字母。
+共 **38 个语义组件 / 39 个 YAML**：37 个既有组件 + `WDStatusSelector`（38），加 `WDListRowWithAccessory`（18-A 行变体，文件名 = component，但按变体登记，不另计语义组件）。`params` 合计 **204** 条（191 + selector 5 + 变体 8），槽位引用 75 处，无槽位组件 2 个（`WDDivider`、`WDSkeleton`）。排序 = 批次 + 字母。
 
 | 批次 | 组件 | 契约文件 | `params` 数 | 槽位 | 枚举数 |
 | --- | --- | --- | --- | --- | --- |
@@ -95,6 +95,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | M2 | `WDIcon` | [`WDIcon.yaml`](WDIcon.yaml) | 2 | `icon` | 1 |
 | M2 | `WDIconButton` | [`WDIconButton.yaml`](WDIconButton.yaml) | 7 | `icon` | 3 |
 | M2 | `WDListRow` | [`WDListRow.yaml`](WDListRow.yaml) | 8 | `title`、`subtitle`、`leading`、`trailing` | 3 |
+| 18-A | `WDListRowWithAccessory` | [`WDListRowWithAccessory.yaml`](WDListRowWithAccessory.yaml) | 8 | `title`、`subtitle`、`leading`、`accessory` | 0 |
 | M2 | `WDSwitch` | [`WDSwitch.yaml`](WDSwitch.yaml) | 4 | `label` | 1 |
 | M2 | `WDTextField` | [`WDTextField.yaml`](WDTextField.yaml) | 6 | `label`、`prefix`、`accessory`、`helper` | 4 |
 | M3 | `WDListSection` | [`WDListSection.yaml`](WDListSection.yaml) | 6 | `header`、`items`、`footer` | 0 |
@@ -123,13 +124,14 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | M5 | `WDTabBar` | [`WDTabBar.yaml`](WDTabBar.yaml) | 2 | `items` | 0 |
 | M5 | `WDToolbar` | [`WDToolbar.yaml`](WDToolbar.yaml) | 4 | `items` | 0 |
 | M6 | `WDAssigneePicker` | [`WDAssigneePicker.yaml`](WDAssigneePicker.yaml) | 8 | `items`、`label` | 1 |
+| 38 | `WDStatusSelector` | [`WDStatusSelector.yaml`](WDStatusSelector.yaml) | 5 | `options`、`label` | 1 |
 
-> 类型名清单即上表 37 条；呈现家族另含 `WDBottomSheetDetent` / `WDBottomSheetDetents`（见 §5 枚举表）。**不得出现 `WDSheet*`**——`WDBottomSheet` / `WDActionSheet` 是唯一名。
+> 类型名清单即上表 38 个语义组件 + 1 个 18-A 变体；呈现家族另含 `WDBottomSheetDetent` / `WDBottomSheetDetents`（见 §5 枚举表）。**不得出现 `WDSheet*`**——`WDBottomSheet` / `WDActionSheet` 是唯一名。
 > `params` 数是重载并集，不等于任一 `init` 的参数个数。
 
-## 5. 枚举注册表（38）
+## 5. 枚举注册表（41）
 
-由 Ruby `YAML.load_file` 读取全部 37 个 YAML 的 `enums` 段生成（2026-11-21 复跑）。共 **40 个唯一枚举名 / 41 次定义 / 127 条 case 行**（`WDButtonSize` 定义两次，去重后 124 条 case）。`enums` 段出现 37 次是因为 `WDButtonSize` 在 `WDButton.yaml` 与 `WDIconButton.yaml` 各登记一次，case 与顺序完全一致。
+由 Ruby `YAML.load_file` 读取全部 39 个 YAML 的 `enums` 段生成（2026-11-28 复跑）。共 **41 个唯一枚举名 / 42 次定义 / 130 条 case 行**（`WDButtonSize` 定义两次，去重后 127 条 case）。`enums` 段出现 39 次是因为 `WDButtonSize` 在 `WDButton.yaml` 与 `WDIconButton.yaml` 各登记一次，case 与顺序完全一致。
 
 | 枚举名 | 全量 case | 所属组件 |
 | --- | --- | --- |
@@ -166,6 +168,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | `WDRadioSize` | `standard`、`compact` | `WDRadio` |
 | `WDSegmentedControlStyle` | `glass`、`solid` | `WDSegmentedControl` |
 | `WDSkeletonVariant` | `text`、`list`、`card` | `WDSkeleton` |
+| `WDStatusTone` | `success`、`warning`、`danger` | `WDStatusSelector` |
 | `WDStepperSize` | `standard`、`compact` | `WDStepper` |
 | `WDSwitchSize` | `standard`、`compact` | `WDSwitch` |
 | `WDTextFieldAccessory` | `none`、`unit(Text)`、`clear(accessibilityLabel:)`、`reveal(hiddenAccessibilityLabel:shownAccessibilityLabel:)`、`count(current:limit:)` | `WDTextField` |
@@ -201,7 +204,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | label | 槽位 | Text 或 `@ViewBuilder`（`WDButton<Label>`） |
 | icon | 槽位 | 值参数 `WDIconName` |
 | prefix | 槽位 | 值参数 `WDTextFieldPrefix` |
-| accessory | 槽位 | 值参数 `WDTextFieldAccessory` |
+| accessory | 槽位 | 值参数 `WDTextFieldAccessory`；行变体里为 `@ViewBuilder`（18-A） |
 | helper | 槽位 | 值参数 `WDTextFieldHelper` |
 | control | 槽位 | `@ViewBuilder`（`WDFormRow`） |
 | subtitle | 值参数 | 值参数 `Text?`（`WDListRow`） |
@@ -211,7 +214,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 
 约定：
 
-- 逐组件映射看上表"槽位"列（即 SPEC §2.10 要求的 {组件 → 槽位名 | 无} 37 行表；与 21 名同源校验）。
+- 逐组件映射看上表"槽位"列（即 SPEC §2.10 要求的 {组件 → 槽位名 | 无} 38 行表 + 18-A 变体；与 21 名同源校验）。
 - **无槽位显式写 `无`**：目前为 `WDDivider`、`WDSkeleton`。脚本应把 `无` 归一为空集合，不得当成名为"无"的槽位。
 - `slots` 是语义名，允许与参数名不同：`WDBanner` / `WDEmptyState` / `WDToast` 的 `actions` 对应单数参数 `action`；`WDFAB` 的 `label` 对应 `accessibilityLabel`；`WDSearchField` 的 `label` 对应 `cancelLabel`；`WDAvatar` 的 `icon` / `label` 由 `WDAvatarValue` 承载。
 - 新增槽位名 = 改 U3（需 android-lead + 架构师），先改 contracts，再同步两端。
@@ -241,13 +244,13 @@ B1–B6 已落库记录（六份 B 文档均在 `iOS/docs/`，状态"已落库"�
 ## 8. 校验
 
 - 全量校验（已落库，2026-11-15）：在 `wisdomdesign/` 下执行 `ruby tools/contracts-check.rb`；在仓库根执行 `ruby wisdomdesign/tools/contracts-check.rb`。脚本仅依赖 Ruby 标准库，只读 YAML，不修改文件。
-- 脚本检查范围：YAML 可解析且顶层为 Hash；`component` 非空、全局唯一，并与内置 37 个组件基线完全相等；`params` 每项含非空 `name`/`ios`/`type` 且文件内唯一；`slots` ∈ 21 名冻结词表或 `无`；`default` 为 Hash；`enums` 合法，同名共享枚举的 case 必须完全一致；最后输出文件/组件/枚举计数。当前输出：
+- 脚本检查范围：YAML 可解析且顶层为 Hash；`component` 非空、全局唯一，并与内置 39 个契约文件基线完全相等；`params` 每项含非空 `name`/`ios`/`type` 且文件内唯一；`slots` ∈ 21 名冻结词表或 `无`；`default` 为 Hash；`enums` 合法，同名共享枚举的 case 必须完全一致；最后输出文件/组件/枚举计数。当前输出：
 
 ```text
-文件数: 37
-组件数: 37
-枚举数: 39
-枚举定义处数: 37
+文件数: 39
+组件数: 39
+枚举数: 41
+枚举定义处数: 42
 共享枚举数: 1（WDButtonSize）
 检查通过：全部字段校验成功。
 ```
@@ -259,7 +262,7 @@ B1–B6 已落库记录（六份 B 文档均在 `iOS/docs/`，状态"已落库"�
 # 在 wisdomdesign/ 下运行
 require "yaml"
 fs = Dir["contracts/*.yaml"]
-abort "期望 37 个 yaml，实得 #{fs.size}" unless fs.size == 37
+abort "期望 39 个 yaml，实得 #{fs.size}" unless fs.size == 39
 names = fs.map do |f|
   d = YAML.load_file(f)
   abort "#{f}: component 与文件名不一致" unless d["component"] == File.basename(f, ".yaml")
@@ -269,11 +272,11 @@ names = fs.map do |f|
   (d["enums"] || {}).each { |k, v| abort "#{f}: #{k} 非数组" unless v.is_a?(Array) }
   d["component"]
 end
-abort "组件名重复" unless names.uniq.size == 37
+abort "组件名重复" unless names.uniq.size == 39
 puts "OK: #{names.size} components"
 ```
 
-- 手工核计数：组件 **37**、唯一枚举 **39**、槽位名 **21**。
+- 手工核计数：语义组件 **38** / 契约文件 **39**、唯一枚举 **41**、槽位名 **21**。
 
 ### 8.1 已知偏差与读取注意（2026-11-15 审计）
 
@@ -297,6 +300,7 @@ puts "OK: #{names.size} components"
 | 2026-11-15 | **B1–B6 落库** | `WDBadge`、`WDAvatar`、`WDCard`/`WDDivider`、`WDIconButton`、`WDSwitch`、`WDDatePicker` | `iOS/docs/B1`–`B6` 六份 `*-CONTRACT-CHANGE-REQUEST.md`（均已落库） |
 | 2026-11-15 | 本 README 落库（M0-5 补齐） | schema / 注册表 / 21 名 / 流程 / 校验 | 本文件 |
 | 2026-11-21 | **A-11 / A-13 / A-14 落库** | `WDAvatar`（tone + `WDMemberTone`）、`WDCard`（`WDCardStyle.media` + media 参数）、`WDToolbar`（showsTooltips） | 设计交付 = `docs/14-member-tones-media-tooltip.md`；令牌 = `tokens` v1.1.0 |
+| 2026-11-28 | **38 + 18-A 落库候选** | `WDStatusSelector`（5 params / `options`、`label` slots / `WDStatusTone`）、`WDListRowWithAccessory`（8 params / `title`、`subtitle`、`leading`、`accessory` slots）；图标 44 → 47 | 设计签发 = `SkillFeedback/wd-status-selector-spec.md`；C1 = `SkillFeedback/wd-c1-contract-freeze.md` |
 
 ---
 

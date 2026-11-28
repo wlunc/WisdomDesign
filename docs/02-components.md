@@ -30,6 +30,7 @@
 | B10 | Picker | 菜单 / 滚轮 / 内联 | P1 |
 | B11 | DateTimePicker | 日期 / 时间 / 范围 | P1 |
 | B12 | OTPInput | 4–6 位 | P2 |
+| B13 | StatusSelector | 2–4 态，soft 选中；行内/详情 | P0 |
 
 ## C. 展示 Display
 
@@ -100,7 +101,7 @@
 | --- | --- |
 | [`specs/README.md`](specs/README.md) | 规格模板、编写规则、组件索引 |
 | [`specs/01-basic.md`](specs/01-basic.md) | 01–20 基础组件 |
-| [`specs/02-advanced.md`](specs/02-advanced.md) | 21–36 高级组件 |
+| [`specs/02-advanced.md`](specs/02-advanced.md) | 21–36、38 高级组件 |
 | `specs/03-patterns.md` | 37–43 场景组件（待写） |
 
 可视化画廊：
@@ -108,5 +109,5 @@
 | 文件 | 范围 |
 | --- | --- |
 | [`design/gallery/wisdom-components.html`](../design/gallery/wisdom-components.html) | 01–20 基础组件 |
-| [`design/gallery/wisdom-advanced.html`](../design/gallery/wisdom-advanced.html) | 21–36 高级组件 |
+| [`design/gallery/wisdom-advanced.html`](../design/gallery/wisdom-advanced.html) | 21–36 高级组件（38 待补画廊） |
 | [`design/gallery/wisdom-patterns.html`](../design/gallery/wisdom-patterns.html) | 37 + R1–R5 场景配方 |

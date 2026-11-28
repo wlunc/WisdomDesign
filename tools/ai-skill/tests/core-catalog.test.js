@@ -14,14 +14,20 @@ const EXTRACTOR = path.join(TOOL_ROOT, 'lib', 'extract-design.js');
 const GENERATOR = path.join(TOOL_ROOT, 'lib', 'generate-core-catalog.js');
 const CONTRACT_GLOB = path.join(DESIGN_ROOT, 'contracts', 'WD*.yaml');
 
+// The extractor prints the full 38-card extract (>1.3 MB), which exceeds spawnSync's 1 MiB
+// default maxBuffer; without this the child is killed and every assertion sees truncated JSON.
+const RUN_MAX_BUFFER = 64 * 1024 * 1024;
 function run(command, args, options = {}) {
-  return spawnSync(command, args, { encoding: 'utf8', ...options });
+  return spawnSync(command, args, { encoding: 'utf8', maxBuffer: RUN_MAX_BUFFER, ...options });
 }
 
-function extract() {
+function extractData() {
   const result = run('node', [EXTRACTOR]);
   assert.strictEqual(result.status, 0, `extractor failed: ${result.stderr}`);
   return JSON.parse(result.stdout);
+}
+function extract() {
+  return extractData();
 }
 
 function generate(outDir, extractJson, allowOutside = true) {
@@ -90,20 +96,20 @@ function replaceComponentBlock(text, component, replacement) {
 const tests = [];
 function test(name, fn) { tests.push({ name, fn }); }
 
-test('extracts 37 components with traceable purposes and no gallery source', () => {
+test('extracts 38 components with traceable purposes and no gallery source', () => {
   const data = extract();
-  assert.strictEqual(data.counts.components, 37);
-  assert.strictEqual(data.counts.contracts, 37);
-  assert.strictEqual(data.counts.formalSpecs, 37);
+  assert.strictEqual(data.counts.components, 38);
+  assert.strictEqual(data.counts.contracts, 38);
+  assert.strictEqual(data.counts.formalSpecs, 38);
   assert.strictEqual(data.counts.formalRecipes, 5);
   assert.strictEqual(data.tokens.version, '1.1.0');
   assert.deepStrictEqual(data.policy.excluded, ['design/gallery/**', 'docs/02-components.md']);
 
-  const yamlIds = fs.readdirSync(path.join(DESIGN_ROOT, 'contracts'))
-    .filter((file) => file.startsWith('WD') && file.endsWith('.yaml'))
-    .map((file) => path.basename(file, '.yaml'))
-    .sort();
-  assert.deepStrictEqual(data.components.map((component) => component.id).sort(), yamlIds);
+  // N1: the extractor and manifest.catalogIds must agree on the semantic component set.
+  // contracts/*.yaml also registers family variants (18-A WDListRowWithAccessory), which are
+  // deliberately not components; comparing against the raw file list would count them again.
+  const { catalogIds } = require('../lib/manifest.js');
+  assert.deepStrictEqual(data.components.map((component) => component.id).sort(), catalogIds());
 
   for (const component of data.components) {
     assert.ok(component.purpose.summary.length > 0, `${component.id} missing purpose summary`);
@@ -122,7 +128,7 @@ test('extracts 37 components with traceable purposes and no gallery source', () 
 // P0-1 regression: the card used to carry purpose + state/content/a11y prose and nothing else,
 // which is why a designer could not draw the component without reverse-engineering the gallery.
 test('every card carries anatomy, size and variants with a designer summary', () => {
-  const extract = JSON.parse(spawnSync('node', [EXTRACTOR], { encoding: 'utf8' }).stdout);
+  const extract = extractData();
   const missing = extract.components.filter(component => {
     const visual = component.visual || {};
     return !visual.anatomy || !visual.size || !visual.variants;
@@ -135,7 +141,7 @@ test('every card carries anatomy, size and variants with a designer summary', ()
   }
 });
 test('every token a visual section names resolves to a real value', () => {
-  const extract = JSON.parse(spawnSync('node', [EXTRACTOR], { encoding: 'utf8' }).stdout);
+  const extract = extractData();
   const tokens = JSON.parse(fs.readFileSync(path.join(DESIGN_ROOT, 'tokens', 'wisdom.tokens.json'), 'utf8'));
   const tokenIndex = require(path.join(TOOL_ROOT, 'lib', 'token-index.js'));
   const unresolved = [];
@@ -191,7 +197,7 @@ test('F4: every purpose/conclusion sourceRef points at the exact source line', (
       }
     }
   }
-  assert.ok(checked >= 37 * 5, 'expected at least 5 checked sourceRefs per component, got ' + checked);
+  assert.ok(checked >= 38 * 5, 'expected at least 5 checked sourceRefs per component, got ' + checked);
 });
 
 test('fails on duplicate component id', () => {
@@ -242,7 +248,7 @@ test('fails on unknown overlay component and unknown combination reference', () 
   fs.rmSync(temp.root, { recursive: true, force: true });
 });
 
-test('generates deterministic 37-card catalog with traceable cards', () => {
+test('generates deterministic 38-card catalog with traceable cards', () => {
   const data = extract();
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-skill-catalog-'));
   const first = generate(path.join(temp, 'first'), data);
@@ -262,8 +268,8 @@ test('generates deterministic 37-card catalog with traceable cards', () => {
   const firstTree = digestTree(path.join(temp, 'first', 'catalog'));
   const secondTree = digestTree(path.join(temp, 'second', 'catalog'));
   assert.deepStrictEqual(firstTree, secondTree, 'catalog generation must be deterministic');
-  // 37 cards + catalog.md + manifest.json + contracts-digest.json
-  assert.strictEqual(Object.keys(firstTree).length, 40);
+  // 38 cards + catalog.md + manifest.json + contracts-digest.json
+  assert.strictEqual(Object.keys(firstTree).length, 41);
   assert.ok(firstTree['components/WDButton.md']);
   assert.ok(firstTree['catalog.md']);
   assert.ok(firstTree['manifest.json']);

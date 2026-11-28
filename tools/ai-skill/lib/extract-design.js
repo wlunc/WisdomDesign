@@ -9,7 +9,7 @@ const { parseYaml } = require('./simple-yaml');
 const tokenIndex = require('./token-index');
 
 const VERSION = '1.0';
-const EXPECTED_COMPONENT_COUNT = 37;
+const EXPECTED_COMPONENT_COUNT = 38;
 const DESIGN_ROOT = path.resolve(__dirname, '..', '..', '..');
 const AI_ROOT = path.join(DESIGN_ROOT, 'ai', 'skill');
 const OVERLAY_ROOT = path.join(AI_ROOT, 'component-overlays');
@@ -116,9 +116,11 @@ function extractConclusions(section, file, number, options) {
   const headingEntry = section.lines[start - 1];
   const items = [];
   let headerCells = null;
+  let inFence = false;
   for (const [absoluteIndex, line] of body) {
     const stripped = line.trim();
     if (stripped === '') continue;
+    if (/^(```|~~~)/.test(stripped)) { inFence = !inFence; continue; }
     if (skipBlockquotes && stripped.startsWith('>')) continue;
     let text;
     if (stripped.startsWith('|')) {
@@ -171,18 +173,32 @@ function loadSpecs(issues) {
         size: extractConclusions(section, file, 3, visualOptions),
         variants: extractConclusions(section, file, 4, visualOptions),
       };
+      // §6/§8/§9/§11 carry behavior a consumer needs before using a component; the cards used to
+      // drop them (the WDTabBar collapse bug was invisible downstream because of this).
+      // §11 (platforms) is extracted but intentionally NOT shipped in Core cards: its text names
+      // concrete SwiftUI/Compose APIs, and Core is design-only. Platform providers consume
+      // behavior.platforms from this extract; generate-core-catalog.js omits the card block.
+      const behavior = {
+        layout: extractConclusions(section, file, 6, visualOptions),
+        interaction: extractConclusions(section, file, 8),
+        motion: extractConclusions(section, file, 9),
+        platforms: extractConclusions(section, file, 11),
+      };
       for (const [key, block] of Object.entries(visual)) {
         if (!block) issues.push(rel(file) + ': ' + componentId + ' 缺少视觉结论（§' + { anatomy: 2, size: 3, variants: 4 }[key] + '）');
       }
       for (const [key, block] of Object.entries(conclusions)) {
         if (!block) issues.push(rel(file) + ': ' + componentId + ' 缺少' + key + '结论（§' + { states: 5, content: 7, accessibility: 10 }[key] + '）');
       }
+      for (const [key, block] of Object.entries(behavior)) {
+        if (!block) issues.push(rel(file) + ': ' + componentId + ' 缺少行为结论（§' + { layout: 6, interaction: 8, motion: 9, platforms: 11 }[key] + '）');
+      }
       const sectionLines = {};
       for (const n of FORMAL_SECTIONS) {
         const range = subsectionRange(section.lines, n);
         sectionLines[String(n)] = range ? [section.headerLine + range[0], section.headerLine + range[1]] : null;
       }
-      specs[componentId] = { component: componentId, specNumber: Number(section.id), specName: name, path: rel(file), headingLine: section.headerLine, purpose, conclusions, visual, sectionLines };
+      specs[componentId] = { component: componentId, specNumber: Number(section.id), specName: name, path: rel(file), headingLine: section.headerLine, purpose, conclusions, visual, behavior, sectionLines };
     }
     const recipes = splitSections(lines, /^# (R[1-5]) · (.+)$/);
     if (recipes.length === 0) continue;
@@ -206,6 +222,8 @@ function loadContracts(componentIds, issues) {
     if (!document || typeof document !== 'object' || Array.isArray(document)) { issues.push(filename + ': YAML 顶层必须是 Hash'); continue; }
     const component = document.component;
     if (typeof component !== 'string' || component.trim() === '') { issues.push(filename + ': component 必须是非空字符串'); continue; }
+    // 18-A 行变体：不是独立语义组件，不进 38 组件目录；由行组件卡/规格承载。
+    if (typeof document.family === 'string' && document.family.trim() !== '') continue;
     if (component !== path.basename(filename, '.yaml')) issues.push(filename + ': component ' + component + ' 与文件名不一致');
     if (Object.prototype.hasOwnProperty.call(contracts, component)) { issues.push(filename + ': 重复 component ' + component); continue; }
     for (const key of ['params', 'slots', 'default', 'enums']) if (!Object.prototype.hasOwnProperty.call(document, key)) issues.push(filename + ': 缺少 ' + key);
@@ -220,7 +238,7 @@ function loadContracts(componentIds, issues) {
     const enumNames = document.enums && typeof document.enums === 'object' && !Array.isArray(document.enums) ? Object.keys(document.enums) : [];
     contracts[component] = { component, path: rel(file), sha256: sha256File(file), params: Array.isArray(params) ? params : [], slots, default: document.default, enums: document.enums, enumNames };
   }
-  if (files.length !== EXPECTED_COMPONENT_COUNT) issues.push('contracts: 期望 ' + EXPECTED_COMPONENT_COUNT + ' 个 WD*.yaml，实际 ' + files.length);
+  if (Object.keys(contracts).length !== EXPECTED_COMPONENT_COUNT) issues.push('contracts: 期望 ' + EXPECTED_COMPONENT_COUNT + ' 个正式组件，实际 ' + Object.keys(contracts).length);
   const missingSpecs = Object.keys(contracts).filter((c) => !componentIds.includes(c));
   if (missingSpecs.length) issues.push('contracts: YAML 组件缺少正式规格 ' + missingSpecs.join(','));
   const missingYaml = componentIds.filter((c) => !Object.prototype.hasOwnProperty.call(contracts, c));
@@ -331,10 +349,11 @@ function build() {
       sourceRef(path.join(DESIGN_ROOT, contract.path), 1),
       ...spec.purpose.sourceRefs,
       ...['states', 'content', 'accessibility'].flatMap((key) => ((spec.conclusions[key] || {}).sourceRefs || [])),
+      ...['layout', 'interaction', 'motion', 'platforms'].flatMap((key) => ((spec.behavior[key] || {}).sourceRefs || [])),
       ...visualRefs,
     ];
     return {
-      id: componentId, specNumber: spec.specNumber, specName: spec.specName, purpose: spec.purpose, conclusions: spec.conclusions, visual,
+      id: componentId, specNumber: spec.specNumber, specName: spec.specName, purpose: spec.purpose, conclusions: spec.conclusions, visual, behavior: spec.behavior,
       contract: { path: contract.path, sha256: contract.sha256, params: contract.params, slots: contract.slots, default: contract.default, enums: contract.enums },
       overlay: {
         path: Object.prototype.hasOwnProperty.call(overlays, componentId) ? rel(path.join(OVERLAY_ROOT, componentId + '.json')) : null,
@@ -349,7 +368,7 @@ function build() {
   return {
     schemaVersion: '1.0', extractorVersion: VERSION,
     policy: {
-      specs: '用途、反例、状态、内容与无障碍结论唯一来自 docs/specs/01-basic.md、02-advanced.md、03-patterns.md。',
+      specs: '用途、反例、状态、布局、交互、动效、内容、无障碍与平台差异结论唯一来自 docs/specs/01-basic.md、02-advanced.md、03-patterns.md。',
       contracts: '参数、槽位、默认值与枚举唯一来自 contracts/WD*.yaml。',
       tokens: '视觉数值唯一来自 tokens/wisdom.tokens.json；本提取器只记录版本与摘要。',
       overlay: 'overlay 只补检索关键词、组合关系和页面区域，不覆盖真源。',

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "component": "WDStatusSelector",
+  "searchAliases": [
+    "状态选择",
+    "库存状态",
+    "状态切换",
+    "status selector"
+  ],
+  "combinesWith": [
+    "WDListRow"
+  ],
+  "pageRegions": [
+    "collection",
+    "list-row",
+    "collection-header"
+  ]
+}
