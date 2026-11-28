@@ -1,23 +1,23 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-11-29T00:15:00+08:00",
+  "capturedAt": "2026-11-29T00:30:00+08:00",
   "captureMethod": "git rev-parse HEAD; git status --short; SHA-256 over NUL-separated relative path and file digest lines",
   "repositories": {
     "wisdomdesign": {
       "path": "wisdomdesign",
-      "commit": "0129ac0699aa3df47f65d4928fd2577195cfa038",
+      "commit": "0c127d0fa7c28da74161c43d5c035589f1626706",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "ce086db0a9b21ca0e6e990908ccaf372ebb3bc801dde6f6a30659fc53dc8e131"
+      "trackedContentHash": "2928724db4acb2e865bf759f0fd60bb9769d239d598a7717415df60dc8982a91"
     },
     "ios": {
       "path": "iOS",
-      "commit": "201d2d35e3b0ea1a9f62e71f80eece259e779543",
+      "commit": "d33fc832a52e4f5cfd30a7988e4a1e1b48d59f2c",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "2cc8d83f0c654a0e5cdfa7c30cb99cd8953984cabdcf4409a6bbc36b072daa0d",
+      "trackedContentHash": "b37be91ee04ca0e7c6fbca271fd2763c82ac0a73dfe02f831c0476adf20d9a54",
       "apiSnapshotSha256": "5bdd7cffc3dd20f39c3a62b797909a83f1eec2c0c3d1e480d1f6c604a3357100",
       "toolchain": {
         "xcode": "27.2",
@@ -49,5 +49,5 @@
     "Android M3 is paused by user decision; its provider remains experimental."
   ],
   "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js.",
-  "rebaselineNote": "Re-pinned on 2026-11-29 for the 0.1.0 provider release: iOS source commit A=201d2d3, design D=0129ac0, Android A=3ec95c4. Provider metadata (provider.json / verification.json / SOURCES.json / SNAPSHOT.md) is excluded from trackedContentHash; see trackedContentHashRecipe."
+  "rebaselineNote": "Re-pinned on 2026-11-29 for 0.1.0: iOS content commit A=d33fc83 (provider cards + generator pins + capabilities), design source D=0c127d0 (catalog 38), Android A=3ec95c4. Metadata excluded from trackedContentHash; provider.json source.commit points at A; tag 0.1.0 follows on metadata commit B."
 }
