@@ -57,7 +57,7 @@ const repos={wisdomdesign:repo,ios:{...repo,dirty:true,dirtyFiles:['Sources/Wisd
 const manifest={
   schemaVersion:'1.0',package:'wisdom-page-all',version:{skill:'0.1.0',pageSpecSchema:'1.0',providerSchema:'1.0',manifestSchema:'1.0'},
   contents:{kind:'directory',platforms:['ios','android'],entry:'SKILL.md',contentHash:hash},
-  sources:{repositories:repos,design:{tokenVersion:'1.1.0',tokenHash:hash,contractCount:37,contractTreeHash:hash}},
+  sources:{repositories:repos,design:{tokenVersion:'1.1.0',tokenHash:hash,contractCount:38,contractTreeHash:hash}},
   versions:{tokens:'1.1.0',contracts:'2026-11-21',providers:{ios:'0.1.0',android:'0.1.0'},templates:{ios:'0.1.0',android:'0.1.0'}},
   status:{releaseKind:'workspace-snapshot',overall:'experimental',platforms:{ios:'experimental',android:'experimental'}},
   coverage:{components:{specOnly:10,experimental:5,verified:0,unsupported:0},verification:{structure:true,nativeCompile:false,runtimeMatrix:false,designReview:false,hostLoad:false},a11yStates:['default','light','dark']},

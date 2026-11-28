@@ -65,7 +65,7 @@ function baseManifest() {
     contents: { kind: 'directory', platforms: ['ios', 'android'], entry: 'SKILL.md', contentHash: HASH },
     sources: {
       repositories: { wisdomdesign: clone(repo), ios: clone(repo), android: clone(repo) },
-      design: { tokenVersion: baseline.designSources.tokenVersion, tokenHash: HASH, contractCount: 37, contractTreeHash: HASH }
+      design: { tokenVersion: baseline.designSources.tokenVersion, tokenHash: HASH, contractCount: 38, contractTreeHash: HASH }
     },
     versions: { tokens: baseline.designSources.tokenVersion, contracts: '2026-11-21', providers: { ios: '0.1.0', android: '0.1.0' }, templates: { ios: '0.1.0', android: '0.1.0' } },
     status: { releaseKind: 'workspace-snapshot', overall: 'experimental', platforms: { ios: 'experimental', android: 'experimental' } },

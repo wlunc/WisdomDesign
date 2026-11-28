@@ -1,24 +1,24 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-11-27T20:00:00+08:00",
+  "capturedAt": "2026-11-29T00:15:00+08:00",
   "captureMethod": "git rev-parse HEAD; git status --short; SHA-256 over NUL-separated relative path and file digest lines",
   "repositories": {
     "wisdomdesign": {
       "path": "wisdomdesign",
-      "commit": "0a675853621ebae5a3bf52b4fc816baf365fd7d9",
+      "commit": "0129ac0699aa3df47f65d4928fd2577195cfa038",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "29a9de24e6ea14befd3073c30ed99099097d37c12f8cae5ad9c5867829746773"
+      "trackedContentHash": "ce086db0a9b21ca0e6e990908ccaf372ebb3bc801dde6f6a30659fc53dc8e131"
     },
     "ios": {
       "path": "iOS",
-      "commit": "ce8f39dce51b4d53c9ed870f29f1c68efd15ed8f",
+      "commit": "201d2d35e3b0ea1a9f62e71f80eece259e779543",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "9fe3459ebb3e47021d86e4d00cf24166bcd1916cfd4f91bfa80da3dfa50e4376",
-      "apiSnapshotSha256": "58fb3291f1180552994c9c0ae81331d81adcdea50b0572e8a5837628164c4ce1",
+      "trackedContentHash": "2cc8d83f0c654a0e5cdfa7c30cb99cd8953984cabdcf4409a6bbc36b072daa0d",
+      "apiSnapshotSha256": "5bdd7cffc3dd20f39c3a62b797909a83f1eec2c0c3d1e480d1f6c604a3357100",
       "toolchain": {
         "xcode": "27.2",
         "build": "27B52",
@@ -28,7 +28,7 @@
     },
     "android": {
       "path": "android",
-      "commit": "43248cbc90dd82d07f6ef2c4517fda34ad621a97",
+      "commit": "3ec95c498e8c46057795bb3f686aa1e4c74405ba",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
@@ -39,9 +39,9 @@
     "tokenVersion": "1.1.0",
     "tokenFile": "tokens/wisdom.tokens.json",
     "tokenHash": "953044a85a8ea93894a6d76d22b8c632466e3a9c830219ba682769d43e7f6f24",
-    "contractFiles": 37,
-    "contractTreeHash": "cb06e63fd950310d61bfb753d712ad7865e68c533ec447a3bbbc79dc4db4b005",
-    "specTreeHash": "f13f74a3c8e714e8290fe2f3574710ff4fb509b57ad9198c1ee117d5ac9d52da"
+    "contractFiles": 39,
+    "contractTreeHash": "d04efd4026dd966bee487eccb1e2b8f453f23299292c8631f475dd2224946687",
+    "specTreeHash": "407fc2c892c1362c7e7b4771e9c4abfb5f89178d4a8b4e5c32df9addde0d42e4"
   },
   "limitations": [
     "No native compile, snapshot, UI, or device verification is executed by the contract task itself.",
@@ -49,5 +49,5 @@
     "Android M3 is paused by user decision; its provider remains experimental."
   ],
   "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js.",
-  "rebaselineNote": "Re-pinned on 2026-11-27 after Xcode 27.2 upgraded the toolchain and the previous baseline commit (c3c32f3) was superseded. The old dirty files no longer exist; the worktree was committed clean first."
+  "rebaselineNote": "Re-pinned on 2026-11-29 for the 0.1.0 provider release: iOS source commit A=201d2d3, design D=0129ac0, Android A=3ec95c4. Provider metadata (provider.json / verification.json / SOURCES.json / SNAPSHOT.md) is excluded from trackedContentHash; see trackedContentHashRecipe."
 }
