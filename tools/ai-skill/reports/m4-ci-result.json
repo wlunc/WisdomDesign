@@ -4,7 +4,7 @@
   "generatedBy": "tools/ai-skill/tests/m4-ci.test.js",
   "note": "Contract/static gate layer only. Not a cli.js build, native compile, host load, or release.",
   "totals": {
-    "pass": 63,
+    "pass": 69,
     "fail": 0
   },
   "results": [
@@ -52,6 +52,36 @@
       "id": "provider-declared-version-incompatible",
       "status": "passed",
       "detail": "provider.schemaVersion!=1.0 rejected"
+    },
+    {
+      "id": "provider-tag-aligned",
+      "status": "passed",
+      "detail": "tag 0.0.1 == libraryVersion 0.0.1"
+    },
+    {
+      "id": "provider-tag-v-prefix",
+      "status": "passed",
+      "detail": "optional v prefix normalized"
+    },
+    {
+      "id": "provider-tag-mismatch",
+      "status": "passed",
+      "detail": "android provider libraryVersion 0.0.2 != git tag 0.0.1 at HEAD; bump libraryVersion and the release tag together"
+    },
+    {
+      "id": "provider-tag-untagged",
+      "status": "passed",
+      "detail": "untagged HEAD allows a pre-release version"
+    },
+    {
+      "id": "provider-tag-stable-untagged",
+      "status": "passed",
+      "detail": "ios provider libraryVersion 1.0.0 is a release version but HEAD has no version tag; tag HEAD 1.0.0 or declare a pre-release version"
+    },
+    {
+      "id": "provider-tag-ambiguous",
+      "status": "passed",
+      "detail": "ios HEAD carries multiple version tags (0.0.1, 0.0.2); keep exactly one release tag"
     },
     {
       "id": "template-incompatible",
@@ -321,10 +351,10 @@
     {
       "id": "check-no-mutation",
       "status": "passed",
-      "detail": "truth fingerprint unchanged 67fa2830ef8c == 67fa2830ef8c"
+      "detail": "truth fingerprint unchanged 6bdf38a414e3 == 6bdf38a414e3"
     }
   ],
-  "truthFingerprint": "67fa2830ef8ca2eeebd9dc65392d2d4a92bb1a0e9f6e9fb5407c79d45e2b7851",
+  "truthFingerprint": "6bdf38a414e350e1b63fcd4e8700970c142d244db66fa9925cb8adbecf7409bd",
   "internalLinkCount": 77,
   "externalLinkCount": 0,
   "markdownFilesAudited": 275

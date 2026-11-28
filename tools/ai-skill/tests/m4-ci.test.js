@@ -5,9 +5,12 @@
 // Contract/static gate layer only: NOT a cli.js build, native compile, host load or release.
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 const { validateDocument } = require('../lib/schema-lite.js');
+const { assertProviderTagAlignment } = require('../lib/manifest.js');
 const { planFor, collectChangedPaths } = require('../ci/route-changes.js');
 
 const ROOT = path.resolve(__dirname, '../../..'); // wisdomdesign/
@@ -100,6 +103,43 @@ for (const item of compat) {
 }
 const badProvider = clone(provider); badProvider.schemaVersion = '9.9';
 check('provider-declared-version-incompatible', invalid(badProvider, providerSchema), 'provider.schemaVersion!=1.0 rejected');
+
+// 2b. Release tag vs provider.json libraryVersion. The tag is Git metadata, the
+// version is JSON; package.js must refuse a tagged HEAD whose declarations disagree.
+function taggedRepo(tags) {
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'wd-tag-alignment-'));
+  execFileSync('git', ['init', '-q', repo]);
+  execFileSync('git', ['-C', repo, '-c', 'user.email=ci@example.com', '-c', 'user.name=ci',
+    'commit', '--allow-empty', '-qm', 'fixture']);
+  for (const tag of tags) execFileSync('git', ['-C', repo, 'tag', tag]);
+  return repo;
+}
+function alignmentError(platform, repo, version) {
+  try { assertProviderTagAlignment(platform, repo, version); return null; }
+  catch (error) { return error.message; }
+}
+const tagRepos = [];
+const alignedRepo = taggedRepo(['0.0.1']); tagRepos.push(alignedRepo);
+check('provider-tag-aligned', alignmentError('ios', alignedRepo, '0.0.1') === null,
+  'tag 0.0.1 == libraryVersion 0.0.1');
+const vTagRepo = taggedRepo(['v0.0.2']); tagRepos.push(vTagRepo);
+check('provider-tag-v-prefix', alignmentError('ios', vTagRepo, '0.0.2') === null,
+  'optional v prefix normalized');
+const mismatchRepo = taggedRepo(['0.0.1']); tagRepos.push(mismatchRepo);
+const mismatch = alignmentError('android', mismatchRepo, '0.0.2');
+check('provider-tag-mismatch', mismatch !== null && mismatch.includes('0.0.2') && mismatch.includes('0.0.1'),
+  mismatch || 'expected a mismatch failure');
+const untaggedRepo = taggedRepo([]); tagRepos.push(untaggedRepo);
+check('provider-tag-untagged', alignmentError('android', untaggedRepo, '1.0.0-SNAPSHOT') === null,
+  'untagged HEAD allows a pre-release version');
+const stableUntagged = alignmentError('ios', untaggedRepo, '1.0.0');
+check('provider-tag-stable-untagged', stableUntagged !== null && /no version tag/.test(stableUntagged),
+  stableUntagged || 'expected a missing-tag failure');
+const multiRepo = taggedRepo(['0.0.1', '0.0.2']); tagRepos.push(multiRepo);
+const multi = alignmentError('ios', multiRepo, '0.0.1');
+check('provider-tag-ambiguous', multi !== null && /multiple version tags/.test(multi),
+  multi || 'expected an ambiguity failure');
+for (const repo of tagRepos) fs.rmSync(repo, { recursive: true, force: true });
 
 function compatibilityGuard(tpl, overall, platforms) {
   const errors = [];

@@ -146,6 +146,53 @@ function repoState(repoName, repoRoots = {}) {
   };
 }
 
+// A platform release carries one version in two places: the Git tag a consumer can
+// resolve, and provider.json's libraryVersion that the Skill package declares. They
+// live in different files (and the tag is not part of the JSON), so nothing keeps
+// them equal unless the packager checks. Untagged HEAD has no release version yet
+// (Android is currently tagless), so it is allowed; once tagged, exactly one version
+// must match. The check is per process and cached: providerState runs many times.
+const VERSION_TAG_CACHE = new Map();
+function versionTagsAtHead(repoRoot) {
+  if (VERSION_TAG_CACHE.has(repoRoot)) return VERSION_TAG_CACHE.get(repoRoot);
+  const tags = git(repoRoot, ['tag', '--points-at', 'HEAD'])
+    .split('\n').map(tag => tag.trim()).filter(Boolean);
+  const versions = [];
+  for (const tag of tags) {
+    const match = /^v?([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$/.exec(tag);
+    if (match && !versions.includes(match[1])) versions.push(match[1]);
+  }
+  versions.sort();
+  const result = { tags, versions };
+  VERSION_TAG_CACHE.set(repoRoot, result);
+  return result;
+}
+
+/**
+ * Fail packaging when a tagged platform HEAD and its provider declaration disagree.
+ * @param {string} platform - platform id (ios / android)
+ * @param {string} repoRoot - platform checkout root
+ * @param {string} providerVersion - semver from provider.json libraryVersion
+ */
+function assertProviderTagAlignment(platform, repoRoot, providerVersion) {
+  const { tags, versions } = versionTagsAtHead(repoRoot);
+  if (versions.length === 0) {
+    // A stable version claims a release, so it must be resolvable as a Git tag.
+    // Pre-release versions (e.g. Android's 1.0.0-SNAPSHOT) are explicitly allowed
+    // to exist before their tag.
+    if (!/-/.test(providerVersion)) {
+      throw new Error(platform + ' provider libraryVersion ' + providerVersion + ' is a release version but HEAD has no version tag; tag HEAD ' + providerVersion + ' or declare a pre-release version');
+    }
+    return;
+  }
+  if (versions.length > 1) {
+    throw new Error(platform + ' HEAD carries multiple version tags (' + tags.join(', ') + '); keep exactly one release tag');
+  }
+  if (versions[0] !== providerVersion) {
+    throw new Error(platform + ' provider libraryVersion ' + providerVersion + ' != git tag ' + versions[0] + ' at HEAD; bump libraryVersion and the release tag together');
+  }
+}
+
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (error) { return fallback; }
 }
@@ -198,12 +245,14 @@ function providerState(platform, repoRoots = {}) {
   }
   const provider = readJson(path.join(root, 'provider.json'), {});
   const verification = readJson(path.join(root, 'verification.json'), {});
+  const providerVersion = firstSemver(provider.libraryVersion) || '1.0.0';
+  assertProviderTagAlignment(platform, repoRoot, providerVersion);
   return {
     root,
     provider,
     verification,
     effective: provider.status && provider.status.effective ? provider.status.effective : 'spec-only',
-    providerVersion: firstSemver(provider.libraryVersion) || '1.0.0',
+    providerVersion,
     templateVersion: templateVersion(platform, repoRoots)
   };
 }
@@ -435,6 +484,7 @@ module.exports = {
   RESIDENT_BUDGET_BYTES,
   RESIDENT_ENTRY,
   SKILL_VERSION,
+  assertProviderTagAlignment,
   buildManifest,
   catalogIds,
   designSources,
