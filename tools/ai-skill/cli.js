@@ -86,7 +86,7 @@ const SKILL_IDENTITY = {
   core: {
     name: 'wisdom-page-design',
     scope: 'design semantics only. No platform API, no native template, no code generation.',
-    description: 'WisdomDesign 页面设计 Skill（仅设计语义）：37 组件用途与反例检索、Page Spec 编写与结构校验、跨端页面交接。适合设计与需求评审；不包含任何 SwiftUI/Compose API，需要写代码时请改用 wisdom-page-ios。',
+    description: 'WisdomDesign 页面设计 Skill（仅设计语义）：37 组件用途与反例检索、Page Spec 编写与结构校验、跨端页面交接。适合设计与需求评审；不手写 UI 组件，组件取自对应平台组件库；需要写代码时请改用 wisdom-page-ios。',
   },
   ios: {
     name: 'wisdom-page-ios',

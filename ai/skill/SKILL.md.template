@@ -15,7 +15,7 @@ description: {{SKILL_DESCRIPTION}}
 ## 1. Trigger scope and exclusions
 
 Use for: design analysis, component selection, Page Spec authoring and structural validation, cross-platform handoff, spec-only platform statements.
-Do not use for: generating SwiftUI / Compose code directly, claiming a platform is compiled or verified, rendering UI in the App runtime, modifying platform APIs / ABI or consumer project configuration.
+Do not use for: generating SwiftUI / Compose code directly, claiming a platform is compiled or verified, rendering UI in the App runtime, modifying platform APIs / ABI or consumer config.
 
 ## 2. Three-mode routing
 
@@ -25,7 +25,7 @@ Do not use for: generating SwiftUI / Compose code directly, claiming a platform 
 | Single Platform | request to page pattern to target Provider to exact API to native template to business differences to platform verification | switch to the matching platform Provider package; Core provides semantics only |
 | Cross Platform | one Page Spec to iOS Provider / Android Provider mapped separately, each verified separately | Core semantics + both Providers; never mechanically translate one platform into another |
 
-The Core package has no Provider, API card, or native template. Any code-generation request must first identify the target platform and switch to the corresponding Provider; if absent, stop per section 8.
+The Core package has no Provider, API card, or native template. **Never hand-write UI components**; load and compose them from the component library (iOS `WisdomUI`, Android `wisdom-ui`), never copy or restyle them. Any code-generation request must first identify the target platform and switch to the corresponding Provider; if absent, stop per section 8.
 
 ## 3. Entry points and forbidden reads
 
@@ -51,7 +51,7 @@ Write a Page Brief first: user intent, navigation skeleton, content pattern, pri
 
 ## 6. Scaffold and business modification boundary
 
-Platform packages ship a scaffolder: `platforms/<id>/tools/scaffold.js --list`, then `--page <id> --workspace <dir> --as <FileName>.swift`. Run it before editing so the model never retypes the skeleton (it refuses overwrite and path escape). The model changes only business data, state, copy, actions and composition; never auto-modify dependencies, signing, navigation, build scripts or library source.
+Platform packages ship a scaffolder: `platforms/<id>/tools/scaffold.js --list`, then `--page <id> --workspace <dir> --as <FileName>.swift`. Run it before editing so the model never retypes the skeleton (it refuses overwrite and path escape). The model changes only business data, state, copy, actions and composition; never modify dependencies, signing, navigation, build scripts or library source.
 
 ## 7. Verification loop
 
@@ -68,4 +68,4 @@ Stop immediately and explain when any of these occurs; do not fabricate or paper
 
 ## 9. Resident entry budget
 
-This SKILL.md is the only resident entry; budget cap is {{BUDGET_BYTES}} bytes. The builder checks the actual size automatically and records residentBytes / residentBudgetBytes in build-info.json (the manifest records the package content hash). Exceeding the cap fails the build; never compress by deleting stop conditions or source priority.
+This SKILL.md is the only resident entry; cap is {{BUDGET_BYTES}} bytes. The builder records residentBytes / residentBudgetBytes in build-info.json and fails over budget. Never compress by deleting stop conditions or source priority.
