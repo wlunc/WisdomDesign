@@ -205,6 +205,38 @@ test('render_spec is deterministic and honours --scheme', () => {
   const dark = run('node', [RENDERER, '--file', file, '--scheme', 'dark']).stdout;
   assert.notStrictEqual(first, dark, 'dark scheme must differ from light');
 });
+test('render_spec preview reads as a page: phone screens, no region labels unless annotated', () => {
+  const file = path.join(SKILL_ROOT, VALID_SPECS[0]);
+  const preview = run('node', [RENDERER, '--file', file]).stdout;
+  assert.match(preview, /class="wd-phone"/, 'a human-facing preview must render a phone screen');
+  assert.match(preview, /wd-theme-light/, 'the default preview renders light and dark');
+  assert.match(preview, /wd-theme-dark/, 'the default preview renders light and dark');
+  assert.match(preview, /家庭任务/, 'the page title comes from accessibility.title, not a region id');
+  assert.doesNotMatch(preview, /class="wd-annot[ "]/, 'region labels are the --annotate view, not the default preview');
+  assert.match(preview, /占位文案/, 'the page must say placeholder copy is not final content');
+  const annotated = run('node', [RENDERER, '--file', file, '--annotate']).stdout;
+  assert.match(annotated, /class="wd-annot[ "]/, '--annotate must expose component/kind tags for review');
+  assert.match(annotated, /kind:collection/, 'the annotate tag carries the region kind');
+  const light = run('node', [RENDERER, '--file', file, '--scheme', 'light']).stdout;
+  const dark = run('node', [RENDERER, '--file', file, '--scheme', 'dark']).stdout;
+  assert.doesNotMatch(light, /wd-theme-dark/, '--scheme light must not render a dark screen');
+  assert.doesNotMatch(dark, /wd-theme-light/, '--scheme dark must not render a light screen');
+});
+test('render_spec --png rasterises the same HTML when a local browser exists', () => {
+  const out = path.join(os.tmpdir(), 'preview-shot.html');
+  const png = path.join(os.tmpdir(), 'preview-shot.png');
+  fs.rmSync(png, { force: true });
+  const result = run('node', [RENDERER, '--file', path.join(SKILL_ROOT, VALID_SPECS[0]), '--out', out, '--png', png], { timeout: 90000 });
+  if (result.status !== 0 && /local Chrome/.test(result.stderr)) {
+    console.log('  (skipped: no headless Chrome on this host)');
+    fs.rmSync(out, { force: true });
+    return;
+  }
+  assert.strictEqual(result.status, 0, result.stderr);
+  assert.ok(fs.statSync(png).size > 5000, '--png must write a real raster, not an empty file');
+  fs.rmSync(out, { force: true });
+  fs.rmSync(png, { force: true });
+});
 test('render_spec maps every canonical component instead of silently skipping it', () => {
   const schema = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, 'page-spec', 'schema.json'), 'utf8'));
   const ids = schema.properties.regions.items.properties.component.enum;

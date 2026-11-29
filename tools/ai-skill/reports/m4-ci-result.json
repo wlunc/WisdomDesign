@@ -351,10 +351,10 @@
     {
       "id": "check-no-mutation",
       "status": "passed",
-      "detail": "truth fingerprint unchanged 0eec466bca39 == 0eec466bca39"
+      "detail": "truth fingerprint unchanged 155ce27a43bb == 155ce27a43bb"
     }
   ],
-  "truthFingerprint": "0eec466bca39be139af9588bd4d73648808db4aa4ef9e0af538ed3f55aa5db89",
+  "truthFingerprint": "155ce27a43bbae364133d52bb0aafdf731ad57e25c95c1edba76e48fbf2ee784",
   "internalLinkCount": 77,
   "externalLinkCount": 0,
   "markdownFilesAudited": 281

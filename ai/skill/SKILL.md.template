@@ -21,7 +21,7 @@ Do not use for: generating SwiftUI / Compose code directly, claiming a platform 
 
 | Mode | Flow | Loaded content |
 | --- | --- | --- |
-| Design | request to Page Brief to Page Spec to structural validation to preview (optional) to design review | SKILL.md + page-spec + catalog short lines + tokens; never platform API |
+| Design | request to Page Brief to Page Spec to validation to preview to design review | SKILL.md + page-spec + catalog short lines + tokens; never platform API |
 | Single Platform | request to page pattern to target Provider to exact API to native template to business differences to platform verification | switch to the matching platform Provider package; Core provides semantics only |
 | Cross Platform | one Page Spec to iOS Provider / Android Provider mapped separately, each verified separately | Core semantics + both Providers; never mechanically translate one platform into another |
 
@@ -55,7 +55,7 @@ Platform packages ship a scaffolder: `platforms/<id>/tools/scaffold.js --list`, 
 
 ## 7. Verification loop
 
-Structure: Page Spec validation + component existence + catalog anti-drift. Preview: runtime/render-spec.js = layout evidence only, never visual sign-off. Native: compile / snapshot / UI / device run through platform repo commands, results in reports. Design: information architecture, primary-action hierarchy, state completeness confirmed by an independent design review. Passing one layer never substitutes the next; unexecuted layers are marked not-verified / not-evaluated.
+Structure: Page Spec validation + component existence + catalog anti-drift. Preview: always run node runtime/render-spec.js --file <spec> --out <spec>.preview.html; report the path; layout evidence only, never sign-off. Native: compile / snapshot / UI / device run through platform repo commands, results in reports. Design: information architecture, primary-action hierarchy, state completeness confirmed by an independent design review. Passing one layer never substitutes the next; unexecuted layers are marked not-verified / not-evaluated.
 
 ## 8. Stop conditions
 

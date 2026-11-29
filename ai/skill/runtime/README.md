@@ -43,14 +43,18 @@ node runtime/resolve-token.js --path text.on-fill --scheme dark --json
 ## render_spec
 
 ```bash
-node runtime/render-spec.js --file page-spec/examples/task-list.valid.json --out preview.html
+node runtime/render-spec.js --file page-spec/examples/task-list.valid.json --out task-list.preview.html
 node runtime/render-spec.js --file my-spec.json --scheme dark --out preview-dark.html
+node runtime/render-spec.js --file my-spec.json --out preview.html --png preview.png
+node runtime/render-spec.js --file my-spec.json --annotate --out preview-annotated.html
 ```
 
-- 输出**单文件、无外部依赖、无脚本**的 HTML 结构预览：按 region 布局，标出 component / kind / variant / action，并列出 states。
-- **所有视觉数值在运行时从 `tokens/wisdom.tokens.json` 派生**（语义色槽、间距、圆角、字阶、阴影各生成一条 CSS 变量）。包内没有第二份配色，因此不存在「预览与令牌不一致」这种漂移。
-- 输出确定性：同一 spec 逐字节相同，无时间戳、无绝对路径，可直接进 CI diff。
-- 报表的 `gates` 与 `validate_spec` 口径一致：`structure=passed`，而 `nativeCompile / snapshotUi / visualDesignReview / hostLoad` 全部 `not-evaluated`。页面顶部横幅同样写明「结构预览，非最终视觉」。
-- 退出码：0 成功；2 用法 / IO / JSON 解析错误。
+- 默认输出**给人看的页面预览**：每个 scheme 一块手机屏幕，按 region 组合成页面（导航栏、列表、卡片、表单、FAB、Tab 栏等），浅 / 深色并排；占位文案取自 region 的 `intent`，不伪装成最终内容。人可以直接打开 HTML 读布局与层级。
+- `--annotate` 在同一页面上叠加 component / kind / variant / action 标签与页面事实表，供评审取证；默认预览不带这些调试标记。
+- 所有**应用内视觉数值在运行时从 `tokens/wisdom.tokens.json` 派生**（语义色槽、间距、圆角、字阶、阴影各生成一条 CSS 变量）。包内没有第二份配色，因此不存在「预览与令牌不一致」这种漂移。机身、屏幕圆角是呈现画布常量，不属于设计令牌。
+- 输出确定性：同一 spec 逐字节相同，无时间戳、无绝对路径、无脚本、无外链，可直接进 CI diff。
+- `--png <file>` 可选：用本机 headless Chrome/Chromium 把同一份 HTML 栅格化，方便在聊天 / 工单里直接看；找不到浏览器时 HTML 仍然写出，命令以 2 退出并提示 `CHROME_PATH`。HTML 是正式产物，PNG 只是渲染。
+- 报表的 `gates` 与 `validate_spec` 口径一致：`structure=passed`，而 `nativeCompile / snapshotUi / visualDesignReview / hostLoad` 全部 `not-evaluated`。页面顶部同样写明「结构预览，非最终视觉」。
+- 退出码：0 成功；2 用法 / IO / JSON 解析 / PNG 渲染错误。
 
 测试（仅源码仓，不在包内）：`node tools/ai-skill/tests/runtime.test.js`。
