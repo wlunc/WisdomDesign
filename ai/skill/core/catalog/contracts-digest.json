@@ -1471,7 +1471,8 @@
     },
     "WDTabBar": {
       "slots": [
-        "items"
+        "items",
+        "accessory"
       ],
       "params": [
         {
@@ -1481,12 +1482,16 @@
         {
           "name": "selection",
           "default": null
+        },
+        {
+          "name": "accessory",
+          "default": null
         }
       ],
       "enums": {},
       "defaults": {},
       "source": "contracts/WDTabBar.yaml",
-      "sourceSha256": "33ab6fbe23b55293c755168a9863f8b3e1b5988bbf2e614c19407e912ee63f43"
+      "sourceSha256": "705fbb65bdd9f8114ead8e8d2d5bb050c6a0d19ee491769d7934671e2a3d5446"
     },
     "WDTextField": {
       "slots": [

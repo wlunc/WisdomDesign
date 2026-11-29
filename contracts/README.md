@@ -54,6 +54,7 @@ enums:
 - 空数组写 `[]`，空映射写 `{}`；数值/区间原样（`0...1`、`3000`）。
 - 默认值为对象时允许点路径（现有特例：`WDTextField` 的 `appearance.variant` 等）。
 - `slots` 是**语义名**，不要求等于参数名（见 §6）。
+- **值类型**（如 `WDStatusOption`、`WDTabBarAccessory`）只出现在 `params[].type`，**不单独设 YAML、不进组件基线**；字段与语义写在所属组件 YAML 的注释里（2026-11-29 起）。
 - 注释用 #；增量与重载说明必须写行内注释（见 §3）。
 
 ## 3. 重载约定（B1–B6 的模型限制）
@@ -76,13 +77,14 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | `WDSwitch` | `description` / `size` | `null` / `.standard` | 既有 `init(isOn:label:)` 等价于 size = `.standard`、description = nil |
 | `WDAlert` | content | 无 | 仅第二个重载提供；无默认（overload） |
 | `WDListSection` | footer | 注解 | Footer == EmptyView 的重载 |
+| `WDTabBar` | accessory | 无（overload） | 仅新增重载 `init(items:selection:accessory:)`；`nil` = 未配置动作位，旧 `init(items:selection:)` 路径不变（2026-11-29，D-2） |
 | `WDAssigneePicker` | selection | — | 单选/多选两个重载同名不同型 |
 
 实现者读取顺序：① 看 `params` 并集；② 用注释/冻结文档切分重载；③ 用 `default` 判断既有 `init` 的等价默认；④ **不要仅凭 `default` 推断调用点可省略**。
 
 ## 4. 组件注册表（38 语义 + 1 变体 = 39 文件）
 
-共 **38 个语义组件 / 39 个 YAML**：37 个既有组件 + `WDStatusSelector`（38），加 `WDListRowWithAccessory`（18-A 行变体，文件名 = component，但按变体登记，不另计语义组件）。`params` 合计 **204** 条（191 + selector 5 + 变体 8），槽位引用 75 处，无槽位组件 2 个（`WDDivider`、`WDSkeleton`）。排序 = 批次 + 字母。
+共 **38 个语义组件 / 39 个 YAML**：37 个既有组件 + `WDStatusSelector`（38），加 `WDListRowWithAccessory`（18-A 行变体，文件名 = component，但按变体登记，不另计语义组件）。`params` 合计 **205** 条（191 + selector 5 + 变体 8 + TabBar accessory 1），槽位引用 **76** 处，无槽位组件 2 个（`WDDivider`、`WDSkeleton`）。排序 = 批次 + 字母。
 
 | 批次 | 组件 | 契约文件 | `params` 数 | 槽位 | 枚举数 |
 | --- | --- | --- | --- | --- | --- |
@@ -121,12 +123,13 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | M5 | `WDSegmentedControl` | [`WDSegmentedControl.yaml`](WDSegmentedControl.yaml) | 3 | `items` | 1 |
 | M5 | `WDSlider` | [`WDSlider.yaml`](WDSlider.yaml) | 5 | `label` | 0 |
 | M5 | `WDStepper` | [`WDStepper.yaml`](WDStepper.yaml) | 6 | `label` | 1 |
-| M5 | `WDTabBar` | [`WDTabBar.yaml`](WDTabBar.yaml) | 2 | `items` | 0 |
+| M5 | `WDTabBar` | [`WDTabBar.yaml`](WDTabBar.yaml) | 3 | `items`、`accessory` | 0 |
 | M5 | `WDToolbar` | [`WDToolbar.yaml`](WDToolbar.yaml) | 4 | `items` | 0 |
 | M6 | `WDAssigneePicker` | [`WDAssigneePicker.yaml`](WDAssigneePicker.yaml) | 8 | `items`、`label` | 1 |
 | 38 | `WDStatusSelector` | [`WDStatusSelector.yaml`](WDStatusSelector.yaml) | 5 | `options`、`label` | 1 |
 
 > 类型名清单即上表 38 个语义组件 + 1 个 18-A 变体；呈现家族另含 `WDBottomSheetDetent` / `WDBottomSheetDetents`（见 §5 枚举表）。**不得出现 `WDSheet*`**——`WDBottomSheet` / `WDActionSheet` 是唯一名。
+> **值类型**（非组件、不设 YAML、不计入 39 文件基线）：`WDStatusOption`（`WDStatusSelector`）、`WDTabBarAccessory`（`WDTabBar`，2026-11-29，D-2）——只出现在 `params[].type` 或 YAML 注释。**`WDTabBarAccessory.label` 必填（`Text`，非可选）**：读屏标签缺失即无名称按钮，API 不留 nil 兜底（F-08 / L-B）。
 > `params` 数是重载并集，不等于任一 `init` 的参数个数。
 
 ## 5. 枚举注册表（41）
@@ -204,7 +207,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 | label | 槽位 | Text 或 `@ViewBuilder`（`WDButton<Label>`） |
 | icon | 槽位 | 值参数 `WDIconName` |
 | prefix | 槽位 | 值参数 `WDTextFieldPrefix` |
-| accessory | 槽位 | 值参数 `WDTextFieldAccessory`；行变体里为 `@ViewBuilder`（18-A） |
+| accessory | 槽位 | 值参数 `WDTextFieldAccessory`；`WDTabBar` 用 `WDTabBarAccessory`（F48 同名不同型）；行变体里为 `@ViewBuilder`（18-A） |
 | helper | 槽位 | 值参数 `WDTextFieldHelper` |
 | control | 槽位 | `@ViewBuilder`（`WDFormRow`） |
 | subtitle | 值参数 | 值参数 `Text?`（`WDListRow`） |
@@ -225,6 +228,7 @@ Swift 的多个 `init` 在编译期分离，而 YAML 只有一份 `params`，因
 
 1. **改真源**：修改 `contracts/<Component>.yaml`；若涉及新增/改名/枚举增删，同步更新本 README 的注册表。
 2. **分类兼容性**：新增带默认值参数或新增重载 = 源码/二进制兼容；新增枚举 case = 源级 breaking（穷尽 switch）；改名或受控值类型变更 = breaking，必须走 C-15/ADR。
+   - **已登记的口径张力（2026-11-29，未裁决）**：本条对 Android 不总成立——给既有 public 函数**追加带默认值参数**会改变 `$default` 合成方法签名，老消费方 `NoSuchMethodError`（`android/AGENTS.md` §9.4）。`WDTabBar.accessory`（D-2）因此**只新增重载**、不改旧签名；两条口径的统一另案，仍由契约 owner 处理（同 `docs/15-tabbar-accessory.md` §15.4）。本条措辞**不因本次登记而改动**。
 3. **同步副本**：iOS `SPEC.md` §2.10、`DEV-PLAN.md` §5.3（受控值）、当批 `SIGNATURE-FREEZE.md` 或 B 文档；Android `android/docs/SPEC.md` §2.10。两端对设计仓只读——设计侧落库后通知两端同步。
 4. **更新记录**：iOS `CHANGELOG.md`（如仓内要求）+ 本文件 §9 历史表；API 符号计数同步（B1–B6 期间 1246 → 1276）。
 5. **跑校验**：`ruby tools/contracts-check.rb`（见 §8），并跑两端相关测试/快照。
@@ -301,6 +305,7 @@ puts "OK: #{names.size} components"
 | 2026-11-15 | 本 README 落库（M0-5 补齐） | schema / 注册表 / 21 名 / 流程 / 校验 | 本文件 |
 | 2026-11-21 | **A-11 / A-13 / A-14 落库** | `WDAvatar`（tone + `WDMemberTone`）、`WDCard`（`WDCardStyle.media` + media 参数）、`WDToolbar`（showsTooltips） | 设计交付 = `docs/14-member-tones-media-tooltip.md`；令牌 = `tokens` v1.1.0 |
 | 2026-11-28 | **38 + 18-A 落库候选** | `WDStatusSelector`（5 params / `options`、`label` slots / `WDStatusTone`）、`WDListRowWithAccessory`（8 params / `title`、`subtitle`、`leading`、`accessory` slots）；图标 44 → 47 | 设计签发 = `SkillFeedback/wd-status-selector-spec.md`；C1 = `SkillFeedback/wd-c1-contract-freeze.md` |
+| 2026-11-29 | **N1 附属动作位（A2）** | `WDTabBar`：+`accessory` 参数（`WDTabBarAccessory?`，无默认/overload；旧 `init(items:selection:)` 不动）、+`accessory` 槽位（21 名既有词，U3 不变）、登记 `WDTabBarAccessory` 值类型；不新增组件编号 | 裁决 = D-2（2026-11-29）；设计 = `docs/15-tabbar-accessory.md`；登记 = `ai/skill/page-spec/extensions.json`（`WDTabActionSlot` 仍 `proposed`） |
 
 ---
 

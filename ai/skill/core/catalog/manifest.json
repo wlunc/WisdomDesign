@@ -336,7 +336,7 @@
       "card": "components/WDFAB.md",
       "purposeSource": {
         "path": "docs/specs/02-advanced.md",
-        "line": 1578,
+        "line": 1601,
         "lineText": "### 1. 用途"
       },
       "contract": {
@@ -592,7 +592,7 @@
       "card": "components/WDStatusSelector.md",
       "purposeSource": {
         "path": "docs/specs/02-advanced.md",
-        "line": 1683,
+        "line": 1706,
         "lineText": "### 1. 用途"
       },
       "contract": {
@@ -645,7 +645,7 @@
       },
       "contract": {
         "path": "contracts/WDTabBar.yaml",
-        "sha256": "33ab6fbe23b55293c755168a9863f8b3e1b5988bbf2e614c19407e912ee63f43"
+        "sha256": "705fbb65bdd9f8114ead8e8d2d5bb050c6a0d19ee491769d7934671e2a3d5446"
       },
       "overlay": "ai/skill/component-overlays/WDTabBar.json"
     },
@@ -688,7 +688,7 @@
       "card": "components/WDToolbar.md",
       "purposeSource": {
         "path": "docs/specs/02-advanced.md",
-        "line": 1454,
+        "line": 1477,
         "lineText": "### 1. 用途"
       },
       "contract": {
@@ -709,7 +709,7 @@
     },
     {
       "path": "docs/specs/02-advanced.md",
-      "sha256": "7ce1c713848dc69b0d4ed6c65be9d231b4747f9ecffe205ed762725cc6e55d38"
+      "sha256": "cd0f0eadbbb32b16235a7ed530f3e33685191731f76ef0b30fade25330cb7c8d"
     },
     {
       "path": "docs/specs/03-patterns.md",
@@ -729,11 +729,11 @@
     },
     {
       "path": "contracts/README.md",
-      "sha256": "aa7497f56bf3534f009b88ed44f75492de805cbbefc86221844b7355428d3c3d"
+      "sha256": "678ee80a2f968f38d6d7a956077ec33a5a07ed851240441079bf9a20a0f3023b"
     },
     {
       "path": "ai/skill/page-spec/extensions.json",
-      "sha256": "858ae45ab3fee1cd49685fcc3ba8a4cb790c35f70b12677428926910af4cddf9"
+      "sha256": "c0f7c07b9e08ee5b0c4c52bc0162d9729e4b7663826c73f64eedb19f99832959"
     },
     {
       "path": "contracts/WDActionSheet.yaml",
@@ -873,7 +873,7 @@
     },
     {
       "path": "contracts/WDTabBar.yaml",
-      "sha256": "33ab6fbe23b55293c755168a9863f8b3e1b5988bbf2e614c19407e912ee63f43"
+      "sha256": "705fbb65bdd9f8114ead8e8d2d5bb050c6a0d19ee491769d7934671e2a3d5446"
     },
     {
       "path": "contracts/WDTextField.yaml",

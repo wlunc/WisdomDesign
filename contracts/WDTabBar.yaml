@@ -3,6 +3,19 @@
 # 回填：2026-11-13（M5 批前冻结；按 docs/M5-SIGNATURE-FREEZE.md 誊录，不改签名/默认值/槽位/枚举）
 # 说明：M0-5 的 contracts/README.md 尚未落库；本文件按三键登记（params / slots / default）+ 枚举全量 case。
 # 高度 = 令牌 56（Q3）；角标 badge = WDBadgeValue?（Q7）。
+#
+# 2026-11-29 · N1 附属动作位（裁决 D-2：值类型 + 新增重载，目标 0.2.0）
+#   - 旧 init(items:selection:) 一字不改；新增重载 init(items:selection:accessory:)，只多一个 accessory。
+#   - accessory 无默认（overload）：新重载必须显式传参；nil = 未配置动作位，像素与行为逐帧不变。
+#   - 不给既有 init 追加默认参数（Android $default 二进制不兼容，android/AGENTS.md §9.4），不做独立 composite。
+#   - 动作位视觉/位置/语义规格：docs/15-tabbar-accessory.md §5/§6/§11/§12。
+#
+#   WDTabBarAccessory（值类型；C-15 不新增行；accessory = 21 名槽位词之一（非受控值）；不是组件、不另设 YAML、不进组件基线）字段：
+#     icon: WDIconName         必填；语义为“创建 / 记录 / 捕捉”类，不与栏内任何 Tab 图标重复。
+#     label: Text              必填（F-08 / L-B）：读屏标签由调用方给（库内零文案）；缺失即无名称按钮，**不在 API 上给 nil 兜底**；禁用时标签不变，读「<label>，不可用」。
+#     slotIndex: Int?          动作位左侧的 Tab 数，0…n；缺省 floor(n/2)；越界由组件夹取到 0…n。
+#     isEnabled: Bool          禁用通道；缺省 true；禁用不隐藏（保留在无障碍树，读「<label>，不可用」）。
+#     action: () -> Void       单一动作；不得改变 selection。闭包不入 Equatable / Sendable 值语义。
 
 component: WDTabBar
 params:
@@ -12,8 +25,12 @@ params:
   - name: selection
     ios: selection
     type: "Binding<String>"
+  - name: accessory
+    ios: accessory
+    type: "WDTabBarAccessory?"
+    # 仅 init(items:selection:accessory:)：无默认（overload）；nil = 未配置动作位。
 
-slots: [items]
+slots: [items, accessory]
 
 default: {}
 

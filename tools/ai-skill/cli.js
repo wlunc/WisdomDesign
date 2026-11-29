@@ -91,7 +91,7 @@ const SKILL_IDENTITY = {
   ios: {
     name: 'wisdom-page-ios',
     scope: 'design semantics + iOS SwiftUI public API cards, golden template and scaffolder. Android is not included.',
-    description: 'WisdomDesign iOS 开发 Skill：38 组件设计语义 + 83 张真实 SwiftUI API 卡（签名/调用形态）+ 黄金页面模板与脚手架 + iOS 能力画像。用于 SwiftUI 页面实现；编译与 UI 验证仍需在 Xcode 工程内执行。',
+    description: 'WisdomDesign iOS 开发 Skill：38 组件设计语义 + 85 张真实 SwiftUI API 卡（签名/调用形态）+ 黄金页面模板与脚手架 + iOS 能力画像。用于 SwiftUI 页面实现；编译与 UI 验证仍需在 Xcode 工程内执行。',
   },
   android: {
     name: 'wisdom-page-android',
@@ -101,7 +101,7 @@ const SKILL_IDENTITY = {
   all: {
     name: 'wisdom-page',
     scope: 'design semantics + iOS and Android payloads. Route by task; never mix platform APIs.',
-    description: 'WisdomDesign 跨端页面 Skill：38 组件语义、Page Spec 校验，附 iOS（83 张）与 Android（18 张）API 卡与黄金模板。用于双端设计与代码生成；不宣称未经编译/UI 矩阵验证的通过结论。',
+    description: 'WisdomDesign 跨端页面 Skill：38 组件语义、Page Spec 校验，附 iOS（85 张）与 Android（18 张）API 卡与黄金模板。用于双端设计与代码生成；不宣称未经编译/UI 矩阵验证的通过结论。',
   },
 };
 

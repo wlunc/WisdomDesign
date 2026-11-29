@@ -65,6 +65,13 @@ SKILL.md 只放路由；本文件放需要时才加载的路径清单与裁决�
 - 扩展登记的唯一真源仍是源仓 `ai/skill/page-spec/extensions.json`；本节的锚点供登记条目的 `reviewRef` 使用。
 - `WDGridPicker`（图标网格）**从未登记**，按「暂不做组件」处理；需求记录为 `docs/specs/03-patterns.md` 的候选配方 C1（观察中），不是扩展。
 
+### Page Spec 表达（C3，2026-11-29 裁定：0.2.0 不做正式表达）
+
+动作位**不进 Page Spec schema**：`regions[]` 只有 `component`（38 闭集）/ `variant` / `action` / `extension`（`id` / `basedOn` / `status` / `note`）/ `itemPattern`，没有组件参数位。0.2.0 仍只经 `regions[].extension`（`id: WDTabActionSlot`，`status: proposed`）登记 —— 校验器给 `VALID` + `PROPOSED_EXTENSION` warning；写 `accessory` / `slotIndex` 会 `UNKNOWN_FIELD`，`kind: "custom"` 在 1.1 已删除。
+
+- **怎么写**：图标 / 文案 / 第 k 格 / 语义容器 / B15 的交接写进页面交接正文（`source-repo: docs/15-tabbar-accessory.md` §5 / §6 / §11 / §12），可判定性放 `acceptance` 文案。
+- **重开条件（四条同时满足才动 schema）**：① 动作位过转正门（登记不再是 `proposed`）；② `contracts/WDTabBar.yaml` 已落 `accessory` 参数、digest 能给出参数形状（Page Spec 不得先于契约）；③ 至少一个页面/宿主工单需要 spec 级表达（不是「想知道怎么做」）；④ 按 Page Spec minor（1.2）走 `schemaVersion` + examples/invalid-cases/tests + 重生成包，与 `CHANGELOG` / `UPGRADING` 同批。
+
 ## 实现超前于契约（截至 2026-11-29）
 
 `contracts/*.yaml` 还没有跟上 B10–B17 / A-11 的公开增量（`source-repo: iOS/docs/DEBT-LEDGER.md` B-1）。**按 `contracts-digest.json` 判断「库里有没有这个能力」会误判**；下列组件以源码与平台 API 卡为准，契约落库前不要把 digest 当完整能力清单：
