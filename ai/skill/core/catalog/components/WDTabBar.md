@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDTabBar` (source `contracts/WDTabBar.yaml`, sh
 
 ## 扩展状态（来自登记）
 
-- `WDTabActionSlot` · **proposed**：Tab 栏中间的动作位（0.2.0 候选）：点击不切页，语义是 button 不是 tab。设计规格已签发（源仓 docs/15-tabbar-accessory.md，不随包发布）；API 形态已定（WDTabBarAccessory 值类型 + WDTabBar 新增重载，D-2）；工作树已实现并通过两端门禁（iOS 412 / Android 248），**未随 0.1.1 发布**；真机读屏 / 视觉矩阵仍【未验证】；转正前不要自建。
+- `WDTabActionSlot` · **proposed**：Tab 栏中间的动作位（0.2.0 已交付）：点击不切页，语义是 button 不是 tab。API = WDTabBarAccessory 值类型 + WDTabBar 新增重载（D-2）；iOS 412 / Android 250 测试与两端门禁通过。设计规格见源仓 docs/15-tabbar-accessory.md（不随包发布）。登记仍 proposed（未转正），**不要自建**；真机读屏/视觉矩阵仍【未验证】。
 
 登记见 `page-spec/extensions.json`；裁定见 `REFERENCES.md`「UI 扩展提案裁定」。**未实现前不要自建**，也不要把它当作已有能力。
 

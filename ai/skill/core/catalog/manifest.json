@@ -733,7 +733,7 @@
     },
     {
       "path": "ai/skill/page-spec/extensions.json",
-      "sha256": "c0f7c07b9e08ee5b0c4c52bc0162d9729e4b7663826c73f64eedb19f99832959"
+      "sha256": "d3a8aa619a09921cbd97ef2ef03efe16732cb69d875e60942dc71eba922eb8c7"
     },
     {
       "path": "contracts/WDActionSheet.yaml",
