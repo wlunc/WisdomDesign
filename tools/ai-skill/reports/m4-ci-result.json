@@ -241,7 +241,7 @@
     {
       "id": "dead-link-audit",
       "status": "passed",
-      "detail": "275 md files audited, 77 internal links, 6 cross-repo links (0 not verifiable in this checkout), 0 external links"
+      "detail": "281 md files audited, 77 internal links, 6 cross-repo links (0 not verifiable in this checkout), 0 external links"
     },
     {
       "id": "dead-link-cross-repo-classification",
@@ -256,7 +256,7 @@
     {
       "id": "dead-link-audit-not-empty",
       "status": "passed",
-      "detail": "link audit saw 77 internal links across 275 md files"
+      "detail": "link audit saw 77 internal links across 281 md files"
     },
     {
       "id": "route-doc-only",
@@ -351,11 +351,11 @@
     {
       "id": "check-no-mutation",
       "status": "passed",
-      "detail": "truth fingerprint unchanged 6bdf38a414e3 == 6bdf38a414e3"
+      "detail": "truth fingerprint unchanged 0eec466bca39 == 0eec466bca39"
     }
   ],
-  "truthFingerprint": "6bdf38a414e350e1b63fcd4e8700970c142d244db66fa9925cb8adbecf7409bd",
+  "truthFingerprint": "0eec466bca39be139af9588bd4d73648808db4aa4ef9e0af538ed3f55aa5db89",
   "internalLinkCount": 77,
   "externalLinkCount": 0,
-  "markdownFilesAudited": 275
+  "markdownFilesAudited": 281
 }

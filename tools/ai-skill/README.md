@@ -9,9 +9,9 @@
 
 ## M1-1/M1-2 设计真源提取与组件语义目录
 
-- `node tools/ai-skill/lib/extract-design.js`：只读提取 Token 摘要、37 份 YAML、正式 specs §1（用途/反例）、§5 状态、§7 内容、§10 无障碍结论、布局/无障碍/内容规则摘要和 overlay；YAML 由零依赖 JS 子集解析器 `lib/simple-yaml.js` 解析（覆盖 contracts 的映射/序列/内联数组语法）。每条 bullet / note / 状态行 / 内容行 / 无障碍行都带 `sourceRef`（文件 + 绝对行号）与 `lineText`（该行原文），供逐行审计。
-- `node tools/ai-skill/lib/generate-core-catalog.js --out ai/skill/core/catalog`：生成短行组件目录、37 张独立语义卡和来源 manifest。卡片内不出现 markdown 链接（规格中的仓库相对链接会退化为文本标签），来源一律以 `path:line` 锚点表达。
-- `node tools/ai-skill/tests/core-catalog.test.js`：37 组件集合、用途/反例来源、行号逐条回读、缺章节、重复 ID、未知引用、路径逃逸和确定性输出的正反例。
+- `node tools/ai-skill/lib/extract-design.js`：只读提取 Token 摘要、38 份语义 YAML（18-A 行变体不单独计数）、正式 specs §1（用途/反例）、§5 状态、§7 内容、§10 无障碍结论、布局/无障碍/内容规则摘要和 overlay；YAML 由零依赖 JS 子集解析器 `lib/simple-yaml.js` 解析（覆盖 contracts 的映射/序列/内联数组语法）。每条 bullet / note / 状态行 / 内容行 / 无障碍行都带 `sourceRef`（文件 + 绝对行号）与 `lineText`（该行原文），供逐行审计。
+- `node tools/ai-skill/lib/generate-core-catalog.js --out ai/skill/core/catalog`：生成短行组件目录、38 张独立语义卡和来源 manifest（R1–R6 配方只校验计数，不生成组件卡）。卡片内不出现 markdown 链接（规格中的仓库相对链接会退化为文本标签），来源一律以 `path:line` 锚点表达。
+- `node tools/ai-skill/tests/core-catalog.test.js`：38 组件集合与 R1–R6 配方集合、用途/反例来源、行号逐条回读、缺章节、重复 ID、未知引用、路径逃逸和确定性输出的正反例。
 
 ## M1-3/M1-4 校验器与查询运行时
 

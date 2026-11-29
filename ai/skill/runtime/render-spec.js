@@ -346,6 +346,14 @@ function renderSegmented(region) {
   return '<div class="wd-seg">' + parts.join('') + '</div>';
 }
 
+// WDStatusSelector (38) is a row of status pills, not a segmented control: the selected pill takes
+// the soft tint fill while the status colour stays on its icon/text. This preview only shows
+// placement and the soft-selected shape; it does not claim the final status tones.
+function renderStatusSelector(region) {
+  const pills = ['充足', '少量', '没了'].map((label, index) => '<span class="wd-chip"' + (index === 0 ? ' style="background:var(--wd-surface-tint);color:var(--wd-text-primary)"' : '') + '>' + label + '</span>');
+  return '<div class="wd-actions">' + pills.join('') + '</div>';
+}
+
 function renderField(region) {
   return '<div class="wd-field">' + esc(intentOf(region)) + '</div>';
 }
@@ -376,6 +384,7 @@ function renderComponent(region) {
     case 'WDListRow': return renderListSection(region);
     case 'WDCard': return '<div class="wd-card">' + esc(intentOf(region)) + '</div>';
     case 'WDSegmentedControl': return renderSegmented(region);
+    case 'WDStatusSelector': return renderStatusSelector(region);
     case 'WDChip': return '<div class="wd-actions"><span class="wd-chip">' + esc(intentOf(region)) + '</span></div>';
     case 'WDTextField': case 'WDSearchField': case 'WDPicker': case 'WDDatePicker': return renderField(region);
     case 'WDSwitch': case 'WDCheckbox': return renderSwitch(region);

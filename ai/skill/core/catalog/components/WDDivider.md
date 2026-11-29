@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDDivider` (source `contracts/WDDivider.yaml`, 
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1304,1306,1308,1309,1311,1313,1315,1319,1320,1322,1324,1326,1328,1330,1332,1333,1334,1336,1338,1340,1342,1344,1346,1348,1350`
+- `docs/specs/01-basic.md:1306,1308,1310,1311,1313,1315,1317,1321,1322,1324,1326,1328,1330,1332,1334,1335,1336,1338,1340,1342,1344,1346,1348,1350,1352`
 
 ## 设计者摘要
 
@@ -26,42 +26,42 @@ Contract: `contracts-digest.json#WDDivider` (source `contracts/WDDivider.yaml`, 
 
 ## 解剖（来自正式规格 §2）
 
-- 一条 1pt 的线，无圆角。（`docs/specs/01-basic.md:1313`）
+- 一条 1pt 的线，无圆角。（`docs/specs/01-basic.md:1315`）
 
 ## 尺寸（来自正式规格 §3）
 
-- 变体=全宽; 起点=容器左边缘; 终点=容器右边缘（`docs/specs/01-basic.md:1319`）
-- 变体=内缩; 起点=文本区起始（16 + 34 + 12 = 62）; 终点=容器右边缘（`docs/specs/01-basic.md:1320`）
+- 变体=全宽; 起点=容器左边缘; 终点=容器右边缘（`docs/specs/01-basic.md:1321`）
+- 变体=内缩; 起点=文本区起始（16 + 34 + 12 = 62）; 终点=容器右边缘（`docs/specs/01-basic.md:1322`）
 
 ## 变体（来自正式规格 §4）
 
-- 全宽 / 内缩两种。列表行之间用内缩，卡片内部整体分区用全宽。（`docs/specs/01-basic.md:1324`）
+- 全宽 / 内缩两种。列表行之间用内缩，卡片内部整体分区用全宽。（`docs/specs/01-basic.md:1326`）
 
 ## 状态（来自正式规格 §5）
 
-- 无状态。颜色固定 `border.hairline`，不随选中或按下变化。（`docs/specs/01-basic.md:1328`）
+- 无状态。颜色固定 `border.hairline`，不随选中或按下变化。（`docs/specs/01-basic.md:1330`）
 
 ## 布局（来自正式规格 §6）
 
-- 列表内：行与行之间自动绘制，**末行不画**（`docs/specs/01-basic.md:1332`）
-- 卡片内：与上下内容各留 `space.4`（12）间距（`docs/specs/01-basic.md:1333`）
-- 不要连续画两条线（中间没有内容时说明分组设计有问题）（`docs/specs/01-basic.md:1334`）
+- 列表内：行与行之间自动绘制，**末行不画**（`docs/specs/01-basic.md:1334`）
+- 卡片内：与上下内容各留 `space.4`（12）间距（`docs/specs/01-basic.md:1335`）
+- 不要连续画两条线（中间没有内容时说明分组设计有问题）（`docs/specs/01-basic.md:1336`）
 
 ## 内容（来自正式规格 §7）
 
-- 分割线不带文字。需要标签的分隔请用分组标题（`WDListSection`）。（`docs/specs/01-basic.md:1338`）
+- 分割线不带文字。需要标签的分隔请用分组标题（`WDListSection`）。（`docs/specs/01-basic.md:1340`）
 
 ## 交互（来自正式规格 §8）
 
-- 不可交互，不进入无障碍树。（`docs/specs/01-basic.md:1342`）
+- 不可交互，不进入无障碍树。（`docs/specs/01-basic.md:1344`）
 
 ## 动效（来自正式规格 §9）
 
-- 无。（`docs/specs/01-basic.md:1346`）
+- 无。（`docs/specs/01-basic.md:1348`）
 
 ## 无障碍（来自正式规格 §10）
 
-- 不进入无障碍树；分组语义由 `WDListSection` 的标题承担，不由分割线承担。（`docs/specs/01-basic.md:1350`）
+- 不进入无障碍树；分组语义由 `WDListSection` 的标题承担，不由分割线承担。（`docs/specs/01-basic.md:1352`）
 
 ## 契约摘要（来自 YAML）
 

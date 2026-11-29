@@ -16,7 +16,7 @@ if(docs.length===files.length){
   const expected=['L1-design-semantics','L2-platform-api-discovery','L3-minimal-compile','L4-template-verification','L5-snapshot-ui'];
   if(JSON.stringify(layerIds)!==JSON.stringify(expected)) fail('coverage layers must be L1-L5 in order'); else console.log('PASS coverage layer order');
   if(coverage.currentBaseline.designSemantic!==38 || coverage.currentBaseline.snapshotUi!==0) fail('current baseline must be 38 semantic / 0 snapshot UI'); else console.log('PASS current baseline is not overclaimed');
-  if(!coverage.reportingRules.some(r=>r.includes('R1'))) fail('R1-R5 must not count as components'); else console.log('PASS recipes excluded');
+  if(!coverage.reportingRules.some(r=>r.includes('R1'))) fail('R1-R6 must not count as components'); else console.log('PASS recipes excluded');
   if(extension.pagePatternOrder.length!==6) fail('page pattern order must contain six patterns'); else console.log('PASS page pattern order');
   if(!extension.newPlatformAccession.webStatus.includes('spec-only')) fail('web must remain spec-only'); else console.log('PASS web spec-only');
   if(governance.changeTriggers.length!==6) fail('six change trigger classes required'); else console.log('PASS change triggers');

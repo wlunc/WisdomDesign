@@ -101,7 +101,7 @@ test('extracts 38 components with traceable purposes and no gallery source', () 
   assert.strictEqual(data.counts.components, 38);
   assert.strictEqual(data.counts.contracts, 38);
   assert.strictEqual(data.counts.formalSpecs, 38);
-  assert.strictEqual(data.counts.formalRecipes, 5);
+  assert.strictEqual(data.counts.formalRecipes, 6);
   assert.strictEqual(data.tokens.version, '1.1.0');
   assert.deepStrictEqual(data.policy.excluded, ['design/gallery/**', 'docs/02-components.md']);
 
@@ -274,6 +274,13 @@ test('generates deterministic 38-card catalog with traceable cards', () => {
   assert.ok(firstTree['catalog.md']);
   assert.ok(firstTree['manifest.json']);
   assert.ok(firstTree['contracts-digest.json'], 'the contract digest ships so a variant can be validated');
+  // The catalog count line is derived from the extractor's recipe set. If R6 were parsed but this
+  // line kept saying R1-R5, the generated catalog would contradict its own manifest (formalRecipes).
+  assert.match(
+    fs.readFileSync(path.join(temp, 'first', 'catalog', 'catalog.md'), 'utf8'),
+    /R1-R6 recipes are excluded/,
+    'catalog.md must name the recipe range the extractor actually parsed'
+  );
 
   const card = fs.readFileSync(path.join(temp, 'first', 'catalog', 'components', 'WDButton.md'), 'utf8');
   assert.match(card, /用途（来自正式规格 §1）/);
@@ -302,6 +309,34 @@ test('rejects output path escape', () => {
   assert.notStrictEqual(result.status, 0, 'output outside design repo must fail');
   assert.match(result.stderr, /output path escapes design repo/);
   fs.rmSync(temp, { recursive: true, force: true });
+});
+
+// P0 (HOH v2 N1): a proposed extension must be visible on the card of every component it
+// affects, otherwise a reader concludes "the component has no such capability, so I may build
+// one" — exactly the deadlock the Tab accessory sat in. The registry is the only input; an entry
+// without affectedComponents is a registry bug, not a card bug.
+test('proposed extensions are stamped onto their affected component cards', () => {
+  const registryPath = path.join(DESIGN_ROOT, 'ai', 'skill', 'page-spec', 'extensions.json');
+  const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  const proposed = (registry.extensions || []).filter((entry) => entry.status === 'proposed');
+  assert.ok(proposed.length > 0, 'expected at least one proposed extension');
+  const data = extract();
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-skill-ext-'));
+  try {
+    const result = generate(temp, data);
+    assert.strictEqual(result.status, 0, result.stderr);
+    for (const entry of proposed) {
+      assert.ok(Array.isArray(entry.affectedComponents) && entry.affectedComponents.length > 0,
+        entry.id + ' must declare affectedComponents');
+      for (const componentId of entry.affectedComponents) {
+        const card = fs.readFileSync(path.join(temp, 'catalog', 'components', componentId + '.md'), 'utf8');
+        assert.match(card, /## 扩展状态（来自登记）/, componentId + ' missing extension block');
+        assert.ok(card.includes('\u0060' + entry.id + '\u0060'), componentId + ' missing ' + entry.id);
+      }
+    }
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
 });
 
 let failed = 0;

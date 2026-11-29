@@ -58,11 +58,12 @@ wisdomdesign/
 │   ├── 08-icons.md             图标规范与双端语义对照
 │   ├── 09-layout.md            布局与响应式规范
 │   ├── 10-pwa.md               手机预览 PWA（构建/部署/HTTPS 限制）
+│   ├── 15-tabbar-accessory.md  Tab 栏附属动作设计规格（提案 2，未实现）
 │   └── specs/                  组件详细规格（开发依据与验收标准）
 │       ├── README.md           模板、编写规则、组件索引
 │       ├── 01-basic.md         01–20 基础组件
 │       ├── 02-advanced.md      21–36 高级组件
-│       └── 03-patterns.md      37 组件 + R1–R5 场景配方
+│       └── 03-patterns.md      37 组件 + R1–R6 场景配方
 ├── tokens/
 │   └── wisdom.tokens.json      设计令牌唯一真源（DTCG 格式）
 ├── tools/
@@ -74,7 +75,7 @@ wisdomdesign/
     ├── gallery/
     │   ├── wisdom-components.html  01–20 基础组件规格画廊
     │   ├── wisdom-advanced.html    21–36 高级组件规格画廊
-    │   └── wisdom-patterns.html    37 + R1–R5 场景配方画廊
+    │   └── wisdom-patterns.html    37 + R1–R5 场景配方画廊（R6 暂无视觉稿）
     └── pwa/                    PWA 壳与生成产物（docs、sw、icons）
 ```
 

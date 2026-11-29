@@ -1,7 +1,7 @@
 # 最终验收清单与未验证项清单
 
-> 状态：M6 治理建议稿（判定口径），2026-11-22 按 R8 修复后的仓库事实刷新“当前状态”列。
-> 本清单是“最终可发布”的判定口径，不是当前已通过的声明。当前仓库已有：M0 契约（`frozen-for-review`，独立复核 verdict=needs_revision，修复已提交复评）、M1 37 张语义卡 + 校验器 + 查询运行时、M2/M3 Provider 与 API 卡（原生编译/UI 矩阵仍 blocked / not-run）、M4 四包与 ZIP/checksums（可自动校验，宿主加载未执行）、M5 harness 与 observation-only 报告（真实评测未执行）。没有原生编译/UI 通过结论、没有宿主加载报告、没有 M5 真实评测数据。
+> 状态：M6 治理建议稿（判定口径），2026-11-22 按 R8 修复后的仓库事实刷新“当前状态”列；2026-11-29 同步 38 组件与 R1–R6 口径。
+> 本清单是“最终可发布”的判定口径，不是当前已通过的声明。当前仓库已有：M0 契约（`frozen-for-review`，独立复核 verdict=needs_revision，修复已提交复评）、M1 38 张语义卡 + 校验器 + 查询运行时、M2/M3 Provider 与 API 卡（原生编译/UI 矩阵仍 blocked / not-run）、M4 四包与 ZIP/checksums（可自动校验，宿主加载未执行）、M5 harness 与 observation-only 报告（真实评测未执行）。没有原生编译/UI 通过结论、没有宿主加载报告、没有 M5 真实评测数据。
 
 ## 1. 阶段评审必须回答（12 问）
 
@@ -32,7 +32,7 @@
 
 ### Core
 
-- [ ] 37 组件与 R1–R5 边界正确；组件集合与 YAML 完全相等。
+- [ ] 38 组件与 R1–R6 边界正确；组件集合与 YAML 完全相等。
 - [ ] 用途、反例与来源可追溯；旧 `02-components.md` / 画廊不进入生成目录。
 - [ ] Page Spec 正反例通过；未知字段/组件、集合缺空态等反例按 code 失败。
 - [ ] 查询结果有界且不编造；不存在组件返回可操作建议。
@@ -65,7 +65,7 @@
 
 ## 3. 覆盖分层统计建议
 
-按 `coverage-model.json` 的 L1–L5 独立统计：设计语义 → 平台 API 发现 → 最小编译 → 模板验证 → 快照/UI。每层分母按该层适用集合与平台实际实现统计，不预设全平台 37；R1–R5 不混入组件数。禁止以上一层通过代替下一层。每次报告附输入 commit/dirty/hash、报告引用与统计口径。
+按 `coverage-model.json` 的 L1–L5 独立统计：设计语义 → 平台 API 发现 → 最小编译 → 模板验证 → 快照/UI。每层分母按该层适用集合与平台实际实现统计，不预设全平台 38；R1–R6 不混入组件数。禁止以上一层通过代替下一层。每次报告附输入 commit/dirty/hash、报告引用与统计口径。
 
 ## 4. 后续扩展顺序建议
 
@@ -83,14 +83,14 @@
 | 项 | 当前状态 | 原因 / 责任 |
 | --- | --- | --- |
 | M0 契约独立评审 | `frozen-for-review` → 独立复核 verdict=needs_revision，修复后待复评 | R1 复核报告 `AIOptimize/review/01-contract-core.md`；F1–F11 由 R8 修复（运行时布局、manifest 契约、证据条件约束等）；`CONTRACT-STATUS.md` 仍是评审稿，不由实现者自行批准 |
-| M1 Core 生成器 / 37 语义卡 / 正式校验器 | 已实施并通过复跑（用途/反例/状态/内容/无障碍结论 + 逐行 sourceRefs；`node tools/ai-skill/cli.js test` 全绿） | 语义卡不再只覆盖 §1；行号由 `tests/core-catalog.test.js` 逐条回读断言；死引用与预算依据见 `tools/ai-skill/README.md` |
-| M2 iOS Provider / API 卡 / 黄金页面 | Provider 与 33 张 API 卡已建立（10/37 组件 + 5 Foundation 入口）；原生编译通过；快照/UI 矩阵 blocked | 未跑通 `xcodebuild test`（PTY 沙箱 exit 65），无 UI 矩阵通过结论；证据见 `iOS/ai/skill-provider/verification.json` |
+| M1 Core 生成器 / 38 语义卡 / 正式校验器 | 已实施并通过复跑（用途/反例/状态/内容/无障碍结论 + 逐行 sourceRefs）；单仓 checkout 的 `node tools/ai-skill/cli.js test` 全绿，本机多仓工作区因 iOS provider 0.1.1 未在 HEAD 打 tag 而失败（发布流程问题，不是语义链回归） | 语义卡不再只覆盖 §1；行号由 `tests/core-catalog.test.js` 逐条回读断言；死引用与预算依据见 `tools/ai-skill/README.md` |
+| M2 iOS Provider / API 卡 / 黄金页面 | Provider 与 33 张 API 卡已建立（10/38 组件 + 5 Foundation 入口）；原生编译通过；快照/UI 矩阵 blocked | 未跑通 `xcodebuild test`（PTY 沙箱 exit 65），无 UI 矩阵通过结论；证据见 `iOS/ai/skill-provider/verification.json` |
 | M3 Android Provider / API 卡 / 黄金页面 | Provider 与 17 张 API 卡已建立（11 组件 + 6 Foundation 入口）；模板静态检查通过；原生编译 blocked | 缺 `:demo` consumer 模块与 `activity-compose` 依赖；Gradle/ABI/截图均未执行；证据见 `android/ai/skill-provider/verification.json` |
 | M4 四类目录包 / ZIP / checksums / 宿主加载 | 四包 + ZIP + checksums 已生成，manifest schema 0 错、逐文件哈希/ZIP/包内 runtime 可自动校验；宿主加载未执行 | `package.js` + `tests/dist-package.test.js`；无干净环境加载报告（D3 仍只声明通用目录包） |
 | M5 AI 对照评测 / 设计评审 | harness 完成，真实评测未开始（observation-only） | readiness 5 个 blocker（模型/宿主/工具未 pin、两端原生命令未 pin）；无 results、无 Token/diff/设计评分数据 |
 | 真机 / 设备矩阵 | 未验证 | 各端负责人未执行；不得省略不写 |
 | iOS 既有 5 个 dirty 文件 | 保持隔离 | 基线 `m0/baseline.json` 已记录；不覆盖、不混入构建输入 |
-| M6 分层覆盖数值 | 部分采集 | L1 designSemantic=37；L2 discovered：iOS 10 / Android 11（catalog 组件口径）；L3–L5 计数为 0，不得写普遍百分比结论 |
+| M6 分层覆盖数值 | 部分采集 | L1 designSemantic=38；L2 discovered：iOS 10 / Android 11（catalog 组件口径）；L3–L5 计数为 0，不得写普遍百分比结论 |
 | 阈值 / 回归基线 | 未建立 | 需先跑 M5 基线；M4 后按证据设置并说明原因 |
 | 发布动作 | 未批准 | L3 release-gate 只校验候选包；发布不是默认命令隐式步骤，需显式批准 |
 

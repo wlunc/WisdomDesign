@@ -16,6 +16,12 @@ Contract: `contracts-digest.json#WDTabBar` (source `contracts/WDTabBar.yaml`, sh
 - **用**：2–5 个平级的主区域
 - **不要用**：超过 5 个（需要重新做信息架构）；二级页面（用 `WDNavigationBar`）；页面内的视图切换（用 `WDSegmentedControl`）
 
+## 扩展状态（来自登记）
+
+- `WDTabActionSlot` · **proposed**：Tab 栏中间的动作位：点击不切页，语义是 button 不是 tab。设计规格已签发（源仓 docs/15-tabbar-accessory.md，不随包发布），但未实现、未进契约、未改公开 API；等 WDTabBarAccessory 契约。
+
+登记见 `page-spec/extensions.json`；裁定见 `REFERENCES.md`「UI 扩展提案裁定」。**未实现前不要自建**，也不要把它当作已有能力。
+
 ## 来源追溯
 
 - `docs/specs/02-advanced.md:1356,1358,1360,1361,1363,1365,1367,1371,1372,1373,1374,1375,1376,1377,1379,1383,1384,1386,1390,1391,1392,1393,1395,1397,1398,1399,1401,1403,1404,1405,1407,1411,1412,1413,1414,1416,1418,1419,1421,1423,1424,1425,1426`

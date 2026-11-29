@@ -18,7 +18,7 @@ Contract: `contracts-digest.json#WDProgressRing` (source `contracts/WDProgressRi
 
 ## 来源追溯
 
-- `docs/specs/01-basic.md:1465,1467,1469,1470,1472,1474,1476,1480,1481,1482,1483,1485,1489,1490,1491,1493,1497,1498,1499,1501,1503,1504,1505,1506,1508,1510,1511,1512,1514,1516,1518,1522,1523,1524,1526,1528,1530,1531,1532,1533`
+- `docs/specs/01-basic.md:1467,1469,1471,1472,1474,1476,1478,1482,1483,1484,1485,1487,1491,1492,1493,1495,1499,1500,1501,1503,1505,1506,1507,1508,1510,1512,1513,1514,1516,1518,1520,1524,1525,1526,1528,1530,1532,1533,1534,1535`
 
 ## 设计者摘要
 
@@ -26,57 +26,57 @@ Contract: `contracts-digest.json#WDProgressRing` (source `contracts/WDProgressRi
 
 ## 解剖（来自正式规格 §2）
 
-- 轨道环 + 进度弧 + 环内内容（数值或图标）。（`docs/specs/01-basic.md:1474`）
+- 轨道环 + 进度弧 + 环内内容（数值或图标）。（`docs/specs/01-basic.md:1476`）
 
 ## 尺寸（来自正式规格 §3）
 
-- 项=直径; 值=60（标准）/ 44（紧凑）（`docs/specs/01-basic.md:1480`）
-- 项=线宽; 值=6（标准）/ 5（紧凑）（`docs/specs/01-basic.md:1481`）
-- 项=起点; 值=12 点方向，顺时针（`docs/specs/01-basic.md:1482`）
-- 项=环内留白; 值=直径 − 2 × 线宽（`docs/specs/01-basic.md:1483`）
+- 项=直径; 值=60（标准）/ 44（紧凑）（`docs/specs/01-basic.md:1482`）
+- 项=线宽; 值=6（标准）/ 5（紧凑）（`docs/specs/01-basic.md:1483`）
+- 项=起点; 值=12 点方向，顺时针（`docs/specs/01-basic.md:1484`）
+- 项=环内留白; 值=直径 − 2 × 线宽（`docs/specs/01-basic.md:1485`）
 
 ## 变体（来自正式规格 §4）
 
-- 变体=百分比; 说明=环内显示"60%"（`docs/specs/01-basic.md:1489`）
-- 变体=计数; 说明=环内显示"3/5"，用于离散总量（`docs/specs/01-basic.md:1490`）
-- 变体=完成; 说明=环色换 `status.success`，环内显示对勾（`status.success` = 浅 #2A7F5C / 深 #7FD3B4）（`docs/specs/01-basic.md:1491`）
+- 变体=百分比; 说明=环内显示"60%"（`docs/specs/01-basic.md:1491`）
+- 变体=计数; 说明=环内显示"3/5"，用于离散总量（`docs/specs/01-basic.md:1492`）
+- 变体=完成; 说明=环色换 `status.success`，环内显示对勾（`status.success` = 浅 #2A7F5C / 深 #7FD3B4）（`docs/specs/01-basic.md:1493`）
 
 ## 状态（来自正式规格 §5）
 
-- 状态=增长; 视觉=弧从 0 长到目标值; 动效=3200ms 缓出，数字同步递增（`docs/specs/01-basic.md:1497`）
-- 状态=完成; 视觉=环色转 `status.success`; 动效=弹一下 + 成功触觉，只播一次（`docs/specs/01-basic.md:1498`）
-- 状态=停滞; 视觉=环色降饱和到 70%; 动效=无（`docs/specs/01-basic.md:1499`）
+- 状态=增长; 视觉=弧从 0 长到目标值; 动效=3200ms 缓出，数字同步递增（`docs/specs/01-basic.md:1499`）
+- 状态=完成; 视觉=环色转 `status.success`; 动效=弹一下 + 成功触觉，只播一次（`docs/specs/01-basic.md:1500`）
+- 状态=停滞; 视觉=环色降饱和到 70%; 动效=无（`docs/specs/01-basic.md:1501`）
 
 ## 布局（来自正式规格 §6）
 
-- 环内数字用 `type.title2` 等宽（`docs/specs/01-basic.md:1503`）
-- 与右侧文字间距 `space.5`（16）（`docs/specs/01-basic.md:1504`）
-- 一张卡最多一个环（`docs/specs/01-basic.md:1505`）
-- 环与文字垂直居中对齐（`docs/specs/01-basic.md:1506`）
+- 环内数字用 `type.title2` 等宽（`docs/specs/01-basic.md:1505`）
+- 与右侧文字间距 `space.5`（16）（`docs/specs/01-basic.md:1506`）
+- 一张卡最多一个环（`docs/specs/01-basic.md:1507`）
+- 环与文字垂直居中对齐（`docs/specs/01-basic.md:1508`）
 
 ## 内容（来自正式规格 §7）
 
-- 环内数字不超过 4 个字符（"60%"、"3/5"、"完成"）（`docs/specs/01-basic.md:1510`）
-- 环外必须有说明文字，环本身不解释自己代表什么（`docs/specs/01-basic.md:1511`）
-- 计数模式的分子不超过分母（`docs/specs/01-basic.md:1512`）
+- 环内数字不超过 4 个字符（"60%"、"3/5"、"完成"）（`docs/specs/01-basic.md:1512`）
+- 环外必须有说明文字，环本身不解释自己代表什么（`docs/specs/01-basic.md:1513`）
+- 计数模式的分子不超过分母（`docs/specs/01-basic.md:1514`）
 
 ## 交互（来自正式规格 §8）
 
-- 默认不可交互。需要点击时整块（环 + 文字）作为热区，不要只让环可点。（`docs/specs/01-basic.md:1516`）
+- 默认不可交互。需要点击时整块（环 + 文字）作为热区，不要只让环可点。（`docs/specs/01-basic.md:1518`）
 
 ## 动效（来自正式规格 §9）
 
-- 过渡=首次增长; 令牌=`motion.component.progress-easeout` 3200ms 缓出（`docs/specs/01-basic.md:1522`）
-- 过渡=完成反馈; 令牌=`motion.spring.bouncy` 一次，配合成功触觉（`docs/specs/01-basic.md:1523`）
-- 过渡=数值更新; 令牌=数字 240ms 过渡，与弧同步（`docs/specs/01-basic.md:1524`）
-- **不用线性**：线性增长在接近结束时看起来像卡住。（`docs/specs/01-basic.md:1526`）
+- 过渡=首次增长; 令牌=`motion.component.progress-easeout` 3200ms 缓出（`docs/specs/01-basic.md:1524`）
+- 过渡=完成反馈; 令牌=`motion.spring.bouncy` 一次，配合成功触觉（`docs/specs/01-basic.md:1525`）
+- 过渡=数值更新; 令牌=数字 240ms 过渡，与弧同步（`docs/specs/01-basic.md:1526`）
+- **不用线性**：线性增长在接近结束时看起来像卡住。（`docs/specs/01-basic.md:1528`）
 
 ## 无障碍（来自正式规格 §10）
 
-- 作为整体朗读"本周家务，已完成 3 项，共 5 项，60%"（`docs/specs/01-basic.md:1530`）
-- 环本身标记为装饰，信息由文字承担（`docs/specs/01-basic.md:1531`）
-- 旋转的进度弧不触发持续播报，只在完成时播报一次（`docs/specs/01-basic.md:1532`）
-- 环与轨道对比度 ≥ 3:1；环内数字与环内底色对比度 ≥ 4.5:1（`docs/specs/01-basic.md:1533`）
+- 作为整体朗读"本周家务，已完成 3 项，共 5 项，60%"（`docs/specs/01-basic.md:1532`）
+- 环本身标记为装饰，信息由文字承担（`docs/specs/01-basic.md:1533`）
+- 旋转的进度弧不触发持续播报，只在完成时播报一次（`docs/specs/01-basic.md:1534`）
+- 环与轨道对比度 ≥ 3:1；环内数字与环内底色对比度 ≥ 4.5:1（`docs/specs/01-basic.md:1535`）
 
 ## 契约摘要（来自 YAML）
 

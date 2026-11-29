@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generatedBy": "tools/ai-skill/lib/generate-core-catalog.js",
-  "note": "与 contracts/WD*.yaml 同源派生：只保留参数名、槽位、枚举与默认值，不含任何平台签名。",
+  "note": "与 contracts/WD*.yaml 同源派生：只保留参数名、槽位、枚举与默认值，不含任何平台签名。契约滞后于实现的组件见 REFERENCES.md「实现超前于契约（截至 2026-11-29）」——按本 digest 判断能力前先读那张表。",
   "components": {
     "WDActionSheet": {
       "slots": [

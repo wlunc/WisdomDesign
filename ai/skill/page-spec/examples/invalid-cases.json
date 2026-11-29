@@ -601,7 +601,7 @@
           "可验证"
         ]
       },
-      "note": "itemPattern 改为 canonical 枚举（R1–R5）；原正则只要求首字母大写，什么都放得进去。"
+      "note": "itemPattern 改为 canonical 枚举（R1–R6）；原正则只要求首字母大写，什么都放得进去。"
     }
   ]
 }

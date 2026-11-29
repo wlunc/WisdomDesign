@@ -13,7 +13,7 @@
 
 ## 当前状态
 
-- `skill/` 下已有 Page Schema、Provider SPI/API 卡 schema、包 manifest schema、37 语义卡、校验器与查询运行时、SKILL.md 模板与治理 JSON；
+- `skill/` 下已有 Page Schema、Provider SPI/API 卡 schema、包 manifest schema、38 语义卡、校验器与查询运行时、SKILL.md 模板与治理 JSON；
 - `tools/ai-skill/` 提供提取/生成/构建/检查/打包/CI 工具，`node tools/ai-skill/cli.js test` 与 `python3 tools/ai-skill/package.py` + `node tools/ai-skill/tests/dist-package.test.js` 可复跑；
 - `dist/ai-skill/v1.0.0` 下有 Core/iOS/Android/All 四包与 checksums（生成物，不作为提交证据）；
 - 未执行：宿主加载、iOS/Android 快照/UI 矩阵、真机、M5 真实评测；原生编译状态以平台仓 `ai/skill-provider/verification.json` 为准（iOS consumer build 通过、Android blocked）。

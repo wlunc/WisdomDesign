@@ -52,6 +52,33 @@ SKILL.md 只放路由；本文件放需要时才加载的路径清单与裁决�
 | `semantic.dark.text.on-fill` = `#DCEEF4` | 在 `gradient.fill` 起点 `#1677B3` 上 4.07:1，低于规格 §10 的 4.5 | 深色 filled 按钮的白色系文字；WCAG 大字 3:1 达标，内部 4.5 未达标。设计侧裁定前**不要**引用 gallery 的 `#FFFFFF` 当规范，也不要宣称已通过 |
 | `design/gallery/**` | 已与令牌对账（0 漂移，1 例外），但仍是**手写**副本 | 视觉参考可以看，规范值一律用 `runtime/resolve-token.js` |
 
+## UI 扩展提案裁定（截至 2026-11-29）
+
+四条 WisdomUI 扩展提案（提出方为外部仓 `HOH`）在本轮的处置。评审原文在提出方仓，不随包发布；这里只留包内可解析的结论与迁移路径。
+
+| 扩展 | 裁定 | 怎么用 / 不要怎么用 |
+| --- | --- | --- |
+| `WDStateSegment` | **已交付**为 canonical `WDStatusSelector`（38） | 用 `catalog/components/WDStatusSelector.md`；不要再把 `WDStateSegment` 当扩展使用 |
+| `WDTabActionSlot` | 设计规格已签发（`source-repo: docs/15-tabbar-accessory.md`），**未实现**，等 `WDTabBarAccessory` 契约 | 登记保持 `proposed`；**不要自建** Tab 动作位，也不要把它写成普通 tab（动作按钮是 tablist 的 sibling，不参与「第 n 项，共 m 项」） |
+| `WDTimeline` | 转为 R6 `Timeline` 配方（`source-repo: docs/specs/03-patterns.md`），**不新增组件** | 用 `WDListSection` + `WDListRow` + `WDToastAction` 的补充事件撤销；默认无连接线；不承诺行内撤销按钮 |
+
+- 扩展登记的唯一真源仍是源仓 `ai/skill/page-spec/extensions.json`；本节的锚点供登记条目的 `reviewRef` 使用。
+- `WDGridPicker`（图标网格）**从未登记**，按「暂不做组件」处理；需求记录为 `docs/specs/03-patterns.md` 的候选配方 C1（观察中），不是扩展。
+
+## 实现超前于契约（截至 2026-11-29）
+
+`contracts/*.yaml` 还没有跟上 B10–B17 / A-11 的公开增量（`source-repo: iOS/docs/DEBT-LEDGER.md` B-1）。**按 `contracts-digest.json` 判断「库里有没有这个能力」会误判**；下列组件以源码与平台 API 卡为准，契约落库前不要把 digest 当完整能力清单：
+
+| 组件 | 实现有、契约缺 | 证据 |
+| --- | --- | --- |
+| `WDPullRefresh` | `onRefreshError` | B-1 |
+| `WDSlider` | `showsValueLabel`、`rangeText` | B-1 |
+| `WDSearchField` | `resultCount` | B-1 |
+| `WDFAB` | `showsScrimWhenExpanded` | B-1 |
+| `WDNavigationBar` | `followsScroll` | B-1 |
+| `WDDatePicker` | `onClear` | B-1 |
+| `WDAvatar` | `hostColor`、`WDAvatarImage`、照片 `init(image:)` 签名 | `source-repo: iOS/CHANGELOG.md` A-11 条目 |
+
 ## 不要做的事
 
 - 不要重抄令牌数值到 spec 或代码里；用 `runtime/resolve-token.js --path <token>`。

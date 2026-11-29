@@ -15,7 +15,7 @@ const AI_ROOT = path.join(DESIGN_ROOT, 'ai', 'skill');
 const OVERLAY_ROOT = path.join(AI_ROOT, 'component-overlays');
 const SPEC_FILES = ['01-basic.md', '02-advanced.md', '03-patterns.md'];
 const FORMAL_SECTIONS = Array.from({ length: 12 }, (_, i) => i + 1);
-const RECIPE_IDS = ['R1', 'R2', 'R3', 'R4', 'R5'];
+const RECIPE_IDS = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6'];
 
 class ExtractError extends Error {
   constructor(issues) { super(issues.length === 1 ? issues[0] : issues.length + ' extraction errors'); this.issues = issues; }
@@ -200,7 +200,7 @@ function loadSpecs(issues) {
       }
       specs[componentId] = { component: componentId, specNumber: Number(section.id), specName: name, path: rel(file), headingLine: section.headerLine, purpose, conclusions, visual, behavior, sectionLines };
     }
-    const recipes = splitSections(lines, /^# (R[1-5]) · (.+)$/);
+    const recipes = splitSections(lines, /^# (R[1-6]) · (.+)$/);
     if (recipes.length === 0) continue;
     const recipeIds = recipes.map((r) => r.id);
     const unexpected = recipeIds.filter((id) => !RECIPE_IDS.includes(id));

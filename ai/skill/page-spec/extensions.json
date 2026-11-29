@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "note": "regions[].extension.id 必须在这里登记。未登记 → UNREGISTERED_EXTENSION 硬错；proposed → 通过 + warning；accepted → 通过无 warning；deprecated → 通过 + warning（引导迁移）。本文件是构建产物：随 cli.js build 从 wisdomdesign 源仓整目录拷贝并覆盖，请勿直接改包内副本；登记变更请提交至源仓 ai/skill/page-spec/extensions.json。已交付的扩展请标 deprecated，并用 shippedAs / migration 指到 canonical 组件。",
+  "note": "regions[].extension.id 必须在这里登记。未登记 → UNREGISTERED_EXTENSION 硬错；proposed → 通过 + warning；accepted → 通过无 warning；deprecated → 通过 + warning（引导迁移）。本文件是构建产物：随 cli.js build 从 wisdomdesign 源仓整目录拷贝并覆盖，请勿直接改包内副本；登记变更请提交至源仓 ai/skill/page-spec/extensions.json。已交付的扩展请标 deprecated，并用 shippedAs / migration 指到 canonical 组件（若由配方承载则写配方编号，如 R6）。",
   "reviewRefSemantics": {
     "reviewRef": "包内相对路径（相对 skill 包根，可带 #anchor）。构建时断言必须能在包内解析，解析不到即构建失败。不得写源仓或使用者仓的相对路径。",
     "reviewRefExternal": "true 时 reviewRef 是外部 URL（http/https），不参与包内解析断言。",
@@ -30,9 +30,13 @@
       "id": "WDTabActionSlot",
       "basedOn": "WDIconButton",
       "status": "proposed",
-      "summary": "Tab 栏中间的动作位：点击不切页，语义是 button 不是 tab。",
+      "affectedComponents": [
+        "WDTabBar"
+      ],
+      "cardNote": "Tab 栏中间的动作位：点击不切页，语义是 button 不是 tab。设计规格已签发（源仓 docs/15-tabbar-accessory.md，不随包发布），但未实现、未进契约、未改公开 API；等 WDTabBarAccessory 契约。",
+      "summary": "Tab 栏中间的动作位：点击不切页，语义是 button 不是 tab。设计规格见 wisdomdesign/docs/15-tabbar-accessory.md；未实现，勿自建；等 WDTabBarAccessory 契约。",
       "why": "WDTabBar 的每个 item 都是页面切换；用 WDFAB 会压住列表行尾的操作。",
-      "reviewRef": "REFERENCES.md#已知未裁定项截至-2026-11-28",
+      "reviewRef": "REFERENCES.md#ui-扩展提案裁定截至-2026-11-29",
       "proposalSource": {
         "repo": "HOH",
         "path": "WisdomRedesign/02-design-gap.md",
@@ -44,17 +48,20 @@
     {
       "id": "WDTimeline",
       "basedOn": "WDListSection",
-      "status": "proposed",
-      "summary": "操作时间线：按时间排列的不可变事件流，行间有连接线。",
-      "why": "37 个组件里没有时间线；用 WDListRow 会丢掉「时间连续」这一语义。",
-      "reviewRef": "REFERENCES.md#已知未裁定项截至-2026-11-28",
+      "status": "deprecated",
+      "summary": "按日期分组的不可变事件流；默认无连接线；撤销走 WDToastAction 追加补偿事件，不新增组件。",
+      "why": "38 个组件里没有时间线；用 WDListRow 会丢掉「时间连续」这一语义。",
+      "reviewRef": "REFERENCES.md#ui-扩展提案裁定截至-2026-11-29",
       "proposalSource": {
         "repo": "HOH",
         "path": "WisdomRedesign/02-design-gap.md",
         "anchors": [
           "§4.2"
         ]
-      }
+      },
+      "shippedAs": "R6",
+      "deprecatedAt": "2026-11-29",
+      "migration": "改用 R6 Timeline 配方：WDListSection + WDListRow + WDToastAction 补偿事件；不新增组件，不写行内撤销按钮，不画连接线。撤销是追加补偿事件，不修改或删除原事件。"
     }
   ]
 }

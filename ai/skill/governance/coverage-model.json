@@ -48,13 +48,13 @@
   "reportingRules": [
     "每层独立统计，禁止用上一层通过替代下一层。",
     "平台缺失组件保持 spec-only / unsupported，不提升状态。",
-    "覆盖率分母按平台实际组件集合与该层适用集合分别记录，不预设 37 全平台可用。",
+    "覆盖率分母按平台实际组件集合与该层适用集合分别记录，不预设 38 全平台可用。",
     "统计必须附 inputs commit/dirty/hash、报告引用和统计时间；本文件统计时间只记录生成时刻，发布包内不得写当前时间。",
-    "R1–R5 是配方，不计入组件数。"
+    "R1–R6 是配方，不计入组件数。"
   ],
   "currentBaseline": {
-    "note": "2026-11-22 R8 修复后刷新：M1 语义卡 37 张（含状态/内容/无障碍结论与逐行 sourceRefs）；M2/M3 Provider 已建立但 L3–L5 未执行；M4 四包与 checksums 已生成并可自动校验；M5 harness 完成、真实评测未执行。L2 按平台分别统计，不合并成单一口径。",
-    "designSemantic": 37,
+    "note": "2026-11-22 R8 修复后刷新，2026-11-29 同步 38 组件与 R6 配方：M1 语义卡 38 张（含状态/内容/无障碍结论与逐行 sourceRefs）；M2/M3 Provider 已建立但 L3–L5 未执行；M4 四包与 checksums 已生成并可自动校验；M5 harness 完成、真实评测未执行。L2 按平台分别统计，不合并成单一口径。",
+    "designSemantic": 38,
     "discovered": {
       "ios": 10,
       "android": 11,

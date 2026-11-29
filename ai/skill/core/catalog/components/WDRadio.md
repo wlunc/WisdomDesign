@@ -14,7 +14,7 @@ Contract: `contracts-digest.json#WDRadio` (source `contracts/WDRadio.yaml`, sha2
 在一组互斥选项里选一个，且**选中即生效**。
 
 - **用**：2–5 个并列选项，且用户需要看到全部选项才能决定（仅自己 / 共享给全家）
-- **不要用**：超过 5 个选项（改用 `WDPicker`）；需要点"保存"才生效（改用 `WDCheckbox`）；两个选项且语义相反（改用 `WDSwitch` 或 `WDSegmentedControl`）
+- **不要用**：超过 5 个选项（改用 `WDPicker`）；需要点"保存"才生效（改用 `WDCheckbox`）；两个选项且语义相反（改用 `WDSwitch` 或 `WDSegmentedControl`）；选择要写入数据、有副作用或需撤销（改用 `WDStatusSelector`）
 
 ## 来源追溯
 

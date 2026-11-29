@@ -15,8 +15,8 @@
     {
       "field": "componentIds",
       "authority": "contracts/WD*.yaml",
-      "count": 37,
-      "note": "文件名与 component 值一一对应；R1–R5 是配方，不计数。"
+      "count": 38,
+      "note": "文件名与 component 值一一对应；39 个 YAML = 38 个语义组件 + 18-A 行变体（family，不单独计数）；R1–R6 是配方，不计数。"
     },
     {
       "field": "component.params/slots/default/enums",
@@ -28,9 +28,9 @@
       "authority": "docs/specs/01-basic.md, docs/specs/02-advanced.md, docs/specs/03-patterns.md"
     },
     {
-      "field": "recipe.R1-R5",
+      "field": "recipe.R1-R6",
       "authority": "docs/specs/03-patterns.md",
-      "note": "只作配方，不混入 37 组件数。"
+      "note": "只作配方，不混入 38 组件数。"
     },
     {
       "field": "tokenVersionAndValues",

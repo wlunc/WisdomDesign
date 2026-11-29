@@ -17,7 +17,7 @@
     "NO_PRIMARY_ACTION": "page.primaryAction is required for the M0 golden-page profile; M1 validator assigns the code.",
     "PLATFORM_TYPE_LEAK": "regions[].component must be a canonical WD ID; platform-shaped strings are rejected by enum.",
     "COLLECTION_MISSING_EMPTY": "collection pages must include an empty state.",
-    "UNKNOWN_COMPONENT": "regions[].component enum is the 37 canonical IDs from contracts.",
+    "UNKNOWN_COMPONENT": "regions[].component enum is the 38 canonical IDs from contracts (the 18-A WDListRowWithAccessory family variant is not a separate component).",
     "UNKNOWN_FIELD": "additionalProperties is false at every object level.",
     "INVALID_SCHEMA_VERSION": "schemaVersion const is 1.0.",
     "MULTIPLE_PRIMARY_ACTIONS": "At most one region may resolve to primary emphasis. Emphasis is derived: a region is primary when its action equals page.primaryAction, or when its component is WDFAB, or when its resolved variant (regions[].variant, falling back to the contract default) is `filled`. Declaring the variant is therefore enough to mark a secondary action without touching kind.",
@@ -232,6 +232,7 @@
               "WDSegmentedControl",
               "WDSkeleton",
               "WDSlider",
+              "WDStatusSelector",
               "WDStepper",
               "WDSwitch",
               "WDTabBar",
@@ -242,13 +243,14 @@
           },
           "itemPattern": {
             "type": "string",
-            "description": "Canonical row pattern from docs/specs/03-patterns.md (R1-R5) or a registered extension id. Free text was accepted by a pattern regex that only proved the first letter was uppercase, so `TotallyMadeUp` validated.",
+            "description": "Canonical row pattern from docs/specs/03-patterns.md (R1-R6: TaskRow, SharedBadge, StreakRing, ReminderChip, FamilySpaceCard, Timeline). It is a closed enum of recipe names; a product-specific composition still goes through regions[].extension, not through this field. Free text was accepted by a pattern regex that only proved the first letter was uppercase, so `TotallyMadeUp` validated.",
             "enum": [
               "TaskRow",
               "SharedBadge",
               "StreakRing",
               "ReminderChip",
-              "FamilySpaceCard"
+              "FamilySpaceCard",
+              "Timeline"
             ]
           },
           "intent": {

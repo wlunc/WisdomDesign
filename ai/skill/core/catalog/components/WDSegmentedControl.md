@@ -14,7 +14,7 @@ Contract: `contracts-digest.json#WDSegmentedControl` (source `contracts/WDSegmen
 2–5 个互斥选项之间切换，**切换即时生效，内容在同一页面内替换**。
 
 - **用**：同一份数据的不同视图（今天 / 本周 / 全部）
-- **不要用**：超过 5 项（用 `WDPicker`）；需要点保存才生效（用 `WDRadio`）；跳转到不同页面（用 `WDTabBar`）
+- **不要用**：超过 5 项（用 `WDPicker`）；需要点保存才生效（用 `WDRadio`）；跳转到不同页面（用 `WDTabBar`）；点一下写入状态值、有副作用或需要撤销（用 `WDStatusSelector`）
 
 ## 来源追溯
 

@@ -75,7 +75,7 @@
 
 ## F. 场景模式 Patterns
 
-服务于"多人协作的家庭工具"。**这一组里只有 1 个是组件，其余 5 个是配方**：
+服务于"多人协作的家庭工具"。**这一组里只有 1 个是组件，其余 6 个是配方**：
 
 | # | 名称 | 类型 | 说明 | 优先级 |
 | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@
 | R3 | StreakRing | 配方 | 连续完成进度环 + 天数 | P1 |
 | R4 | ReminderChip | 配方 | 提醒时间选择胶囊 | P1 |
 | R5 | FamilySpaceCard | 配方 | 家庭空间入口卡 | P1 |
+| R6 | Timeline | 配方 | 按日期分组的不可变事件流；无连接线，撤销走 Toast 补偿事件 | P1 |
 | 37 | AssigneePicker | **组件** | 指派给谁（头像横排选择） | P1 |
 
 ~~F2 MemberAvatarStack~~ 已由组件 13 `WDAvatarStack` 覆盖，删除。
@@ -102,7 +103,7 @@
 | [`specs/README.md`](specs/README.md) | 规格模板、编写规则、组件索引 |
 | [`specs/01-basic.md`](specs/01-basic.md) | 01–20 基础组件 |
 | [`specs/02-advanced.md`](specs/02-advanced.md) | 21–36、38 高级组件 |
-| `specs/03-patterns.md` | 37–43 场景组件（待写） |
+| `specs/03-patterns.md` | 37 组件 + R1–R6 配方 |
 
 可视化画廊：
 
@@ -110,4 +111,4 @@
 | --- | --- |
 | [`design/gallery/wisdom-components.html`](../design/gallery/wisdom-components.html) | 01–20 基础组件 |
 | [`design/gallery/wisdom-advanced.html`](../design/gallery/wisdom-advanced.html) | 21–36 高级组件（38 待补画廊） |
-| [`design/gallery/wisdom-patterns.html`](../design/gallery/wisdom-patterns.html) | 37 + R1–R5 场景配方 |
+| [`design/gallery/wisdom-patterns.html`](../design/gallery/wisdom-patterns.html) | 37 + R1–R5 场景配方（R6 暂无视觉稿） |

@@ -240,7 +240,34 @@ function conclusionBlock(title, block) {
   return lines;
 }
 
-function card(component) {
+// Extension status: a component can exist on the shelf while a signed design spec for an
+// extension that changes how it is used is not implemented yet. Cards used to hide that (HOH read
+// "no accessory" as "we may build one"), so every proposed extension is stamped onto the cards of
+// the components it affects. The registry is the only source; the card never guesses.
+function loadExtensionNotes() {
+  const registryPath = path.join(DESIGN_ROOT, 'ai', 'skill', 'page-spec', 'extensions.json');
+  const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  const notes = {};
+  for (const entry of registry.extensions || []) {
+    if (entry.status !== 'proposed') continue;
+    for (const componentId of entry.affectedComponents || []) {
+      (notes[componentId] = notes[componentId] || []).push(entry);
+    }
+  }
+  return notes;
+}
+
+function extensionBlock(entries) {
+  if (!entries || entries.length === 0) return [];
+  const lines = ['## 扩展状态（来自登记）', ''];
+  for (const entry of entries) {
+    lines.push(`- \`${entry.id}\` · **${entry.status}**：${stripLinks(entry.cardNote || entry.summary)}`);
+  }
+  lines.push('', '登记见 `page-spec/extensions.json`；裁定见 `REFERENCES.md`「UI 扩展提案裁定」。**未实现前不要自建**，也不要把它当作已有能力。', '');
+  return lines;
+}
+
+function card(component, extensionEntries) {
   const lines = [
     `Component: \`${component.id}\``,
     `Spec: \`${component.purpose.sourceRefs[0]?.path ?? ""}\` (number ${component.specNumber})`,
@@ -255,6 +282,7 @@ function card(component) {
     ...component.purpose.bullets.map(bulletText),
     ...component.purpose.notes.map((note) => `- ${stripLinks(note.text)}`),
     '',
+    ...extensionBlock(extensionEntries),
     '## 来源追溯',
     '',
     // One line per source file with comma-separated line numbers. The previous
@@ -310,7 +338,7 @@ function catalog(data, manifest) {
       return `| \`${component.id}\` | ${summary} | ${aliases} | \`${ref.path}:${ref.line}\` |`;
     }),
     '',
-    `Count: ${manifest.counts.components} formal components; R1-R5 recipes are excluded.`,
+    `Count: ${manifest.counts.components} formal components; R1-R${manifest.counts.formalRecipes} recipes are excluded.`,
     ''
   ];
   return markdownDoc('Wisdom Design 组件目录', lines);
@@ -333,7 +361,7 @@ function buildContractDigest(components) {
   return {
     schemaVersion: '1.0',
     generatedBy: 'tools/ai-skill/lib/generate-core-catalog.js',
-    note: '与 contracts/WD*.yaml 同源派生：只保留参数名、槽位、枚举与默认值，不含任何平台签名。',
+    note: '与 contracts/WD*.yaml 同源派生：只保留参数名、槽位、枚举与默认值，不含任何平台签名。契约滞后于实现的组件见 REFERENCES.md「实现超前于契约（截至 2026-11-29）」——按本 digest 判断能力前先读那张表。',
     components: components.reduce((digest, component) => {
       const contract = component.contract;
       digest[component.id] = {
@@ -364,6 +392,7 @@ function main() {
   if (fs.existsSync(cardsDir) && !fs.statSync(cardsDir).isDirectory()) throw new Error(`component cards path is not a directory: ${cardsDir}`);
 
   const data = readExtract(args);
+  const extensionNotes = loadExtensionNotes();
   const sourcePaths = [
     'tokens/wisdom.tokens.json',
     'docs/specs/01-basic.md',
@@ -373,6 +402,7 @@ function main() {
     'docs/06-accessibility.md',
     'docs/07-content.md',
     'contracts/README.md',
+    'ai/skill/page-spec/extensions.json',
     ...data.components.map((component) => component.contract.path)
   ];
   const sources = sourcePaths.map((sourcePath) => sourceFile(sourcePath, fs.readFileSync(path.resolve(DESIGN_ROOT, sourcePath))));
@@ -406,7 +436,7 @@ function main() {
     }
   }
   for (const component of data.components) {
-    atomicWrite(path.join(cardsDir, `${component.id}.md`), card(component));
+    atomicWrite(path.join(cardsDir, `${component.id}.md`), card(component, extensionNotes[component.id]));
   }
   atomicWrite(path.join(out, 'catalog.md'), catalog(data, manifest));
   atomicWrite(path.join(out, 'contracts-digest.json'), json(buildContractDigest(data.components)));
