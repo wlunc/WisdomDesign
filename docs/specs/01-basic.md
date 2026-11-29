@@ -120,7 +120,7 @@
 | 项 | iOS | Android |
 | --- | --- | --- |
 | 实现 | 内部用系统 `Button` + `WDButtonStyle`，同时把 style 暴露出去 | `Surface(onClick)` 包 `Row`，用 `WDButtonVariant` 参数 |
-| 系统行为 | 保留 `.disabled`、键盘导航、VoiceOver 角色 | 保留 Ripple；`Modifier` 是必选参数后的第一个可选参数 |
+| 系统行为 | 保留 `.disabled`、键盘导航、无障碍角色 | 保留 Ripple；`Modifier` 是必选参数后的第一个可选参数 |
 | 按压反馈 | `.scaleEffect` + `WdPressStyle` | `indication = null` + `animateFloatAsState` |
 
 ### 12. 验收清单
