@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-11-29T00:30:00+08:00",
+  "capturedAt": "2026-11-29T10:40:00+08:00",
   "captureMethod": "git rev-parse HEAD; git status --short; SHA-256 over NUL-separated relative path and file digest lines",
   "repositories": {
     "wisdomdesign": {
@@ -13,7 +13,7 @@
     },
     "ios": {
       "path": "iOS",
-      "commit": "d33fc832a52e4f5cfd30a7988e4a1e1b48d59f2c",
+      "commit": "6c67b27761406d94503b6b21d428105b22369fdb",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
@@ -32,7 +32,7 @@
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "1b200547c48602d7888b644be1ef3bcf37c1d31e5f7907831ed5a4b347cf89ad"
+      "trackedContentHash": "4a1ce2e3ea32e5f52b75894a1a422cdee1ba9906fb5f21ae3b902e440dbf8f1c"
     }
   },
   "designSources": {
@@ -48,6 +48,6 @@
     "iOS UI matrix and library gate are recorded separately in iOS/ai/skill-provider/verification.json.",
     "Android M3 is paused by user decision; its provider remains experimental."
   ],
-  "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js.",
-  "rebaselineNote": "Re-pinned on 2026-11-29 for 0.1.0: iOS content commit A=d33fc83 (provider cards + generator pins + capabilities), design source D=0c127d0 (catalog 38), Android A=3ec95c4. Metadata excluded from trackedContentHash; provider.json source.commit points at A; tag 0.1.0 follows on metadata commit B."
+  "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js. Android applies the same rule with its two provenance files (ai/skill-provider/provider.json, ai/skill-provider/verification.json): its contentHash covers the provider payload as shipped (files on disk, untracked included), not the Kotlin platform tree. Single computation must agree between android/ai/skill-provider/tools/validate-provider.js and tools/ai-skill/lib/manifest.js#REPOSITORIES.android.exclude; recomputation: node android/ai/skill-provider/tools/test-content-hash.js.",
+  "rebaselineNote": "Re-pinned on 2026-11-29 for 0.1.1: iOS source C=6c67b27 (gate fixes), provider contentHash b37be91e; Android provider payload 4a1ce2e3 with source A=3ec95c4. Metadata excluded from provider contentHash."
 }

@@ -73,7 +73,17 @@ const REPOSITORIES = {
       'ai/skill-provider/SNAPSHOT.md'
     ]
   },
-  android: { name: 'android', path: 'android', scopes: ['ai/skill-provider'], exclude: [] }
+  // Same option-B rule as iOS: the hash describes the provider payload, not the metadata that
+  // records provenance. The Android provider has two such files (it has no SOURCES.json/SNAPSHOT.md):
+  // provider.json declares this very hash, verification.json is rewritten by every capture.
+  // Recipe mirrors android/ai/skill-provider/tools/validate-provider.js (single computation, two
+  // consumers must agree byte for byte).
+  android: {
+    name: 'android',
+    path: 'android',
+    scopes: ['ai/skill-provider'],
+    exclude: ['ai/skill-provider/provider.json', 'ai/skill-provider/verification.json']
+  }
 };
 // Platform checkouts are optional for a Core-only build. Resolution order:
 //   1. explicit options.repoRoots[platform] (--ios-root / --android-root)
