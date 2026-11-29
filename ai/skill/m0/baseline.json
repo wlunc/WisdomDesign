@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "capturedAt": "2026-11-29T10:40:00+08:00",
+  "capturedAt": "2026-11-29T23:10:00+08:00",
   "captureMethod": "git rev-parse HEAD; git status --short; SHA-256 over NUL-separated relative path and file digest lines",
   "repositories": {
     "wisdomdesign": {
@@ -13,12 +13,12 @@
     },
     "ios": {
       "path": "iOS",
-      "commit": "6c67b27761406d94503b6b21d428105b22369fdb",
+      "commit": "33a19369b3046656bc91188fcce2e35be74a0359",
       "branch": "main",
       "dirty": false,
       "dirtyFiles": [],
-      "trackedContentHash": "b37be91ee04ca0e7c6fbca271fd2763c82ac0a73dfe02f831c0476adf20d9a54",
-      "apiSnapshotSha256": "5bdd7cffc3dd20f39c3a62b797909a83f1eec2c0c3d1e480d1f6c604a3357100",
+      "trackedContentHash": "64cc7ace0c75311e3e03efc95843b81f8300e762d25c3000c96d84e368c1da4a",
+      "apiSnapshotSha256": "fabc9aa9dff3a90f1bf66bea94c322350a0eb99e9ff619cca7c2bf01f525e810",
       "toolchain": {
         "xcode": "27.2",
         "build": "27B52",
@@ -49,5 +49,5 @@
     "Android M3 is paused by user decision; its provider remains experimental."
   ],
   "trackedContentHashRecipe": "sha256 over sorted \"<path>\\0<file sha256>\" lines for the scoped subtree (captureMethod above). Platform providers are released with two commits: A = source content (component sources, api/WisdomUI.api.json baseline, api-cards/*, capabilities, templates, scaffolder, tools); B = metadata (provider.json, verification.json, api-cards/SOURCES.json, SNAPSHOT.md, libraryVersion + tag, with provider.source.commit = A). The tracked content hash covers A only: those four metadata files are excluded because they declare provenance (provider.json records this very hash), so hashing them made R1 (source.commit == baseline commit) and R4 (contentHash == baseline hash) unsatisfiable at the same time (incident: iOS declared e4397bba for ce8f39d whose tree hashed 2b9f59d). Recipe + exclusions: wisdomdesign/tools/ai-skill/lib/manifest.js#REPOSITORIES.ios.exclude; recomputation at the recorded commit: wisdomdesign/tools/ai-skill/tests/provenance-hash.test.js. Android applies the same rule with its two provenance files (ai/skill-provider/provider.json, ai/skill-provider/verification.json): its contentHash covers the provider payload as shipped (files on disk, untracked included), not the Kotlin platform tree. Single computation must agree between android/ai/skill-provider/tools/validate-provider.js and tools/ai-skill/lib/manifest.js#REPOSITORIES.android.exclude; recomputation: node android/ai/skill-provider/tools/test-content-hash.js.",
-  "rebaselineNote": "Re-pinned on 2026-11-29 for 0.1.1: iOS source C=6c67b27 (gate fixes), provider contentHash b37be91e; Android provider payload 4a1ce2e3 with source A=3ec95c4. Metadata excluded from provider contentHash."
+  "rebaselineNote": "2026-11-29: iOS provider re-pinned to the 0.2.0 content commit 33a1936 (N1 Tab accessory; api fabc9aa9dff3, 1463 symbols, 85 cards). Tag 0.2.0 points at the metadata commit B."
 }
