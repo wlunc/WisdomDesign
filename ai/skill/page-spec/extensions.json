@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "note": "regions[].extension.id 必须在这里登记。未登记 → UNREGISTERED_EXTENSION 硬错；proposed → 通过 + warning；accepted → 通过无 warning；deprecated → 通过 + warning（引导迁移）。本文件是构建产物：随 `cli.js build` 从 wisdomdesign 源仓整目录拷贝并覆盖，请勿直接改包内副本；登记变更请提交至源仓 `ai/skill/page-spec/extensions.json`。",
+  "note": "regions[].extension.id 必须在这里登记。未登记 → UNREGISTERED_EXTENSION 硬错；proposed → 通过 + warning；accepted → 通过无 warning；deprecated → 通过 + warning（引导迁移）。本文件是构建产物：随 cli.js build 从 wisdomdesign 源仓整目录拷贝并覆盖，请勿直接改包内副本；登记变更请提交至源仓 ai/skill/page-spec/extensions.json。已交付的扩展请标 deprecated，并用 shippedAs / migration 指到 canonical 组件。",
   "reviewRefSemantics": {
     "reviewRef": "包内相对路径（相对 skill 包根，可带 #anchor）。构建时断言必须能在包内解析，解析不到即构建失败。不得写源仓或使用者仓的相对路径。",
     "reviewRefExternal": "true 时 reviewRef 是外部 URL（http/https），不参与包内解析断言。",
@@ -10,10 +10,10 @@
     {
       "id": "WDStateSegment",
       "basedOn": "WDSegmentedControl",
-      "status": "proposed",
-      "summary": "三档状态控件（充足 / 少量 / 没了）：写库、有副作用、可撤销，选中态用状态色，不是视图切换。",
+      "status": "deprecated",
+      "summary": "已交付为 canonical WDStatusSelector（38）：三档状态、选中即写、有副作用；本登记仅用于迁移旧 spec。",
       "why": "WDSegmentedControl 的语义是「切视图，内容在同一页内替换」，语义不兼容；用 kind:'custom' 绕过会让语义规则失效（1.1 已删除该值）。",
-      "reviewRef": "REFERENCES.md#已知未裁定项截至-2026-11-28",
+      "reviewRef": "catalog/components/WDStatusSelector.md",
       "proposalSource": {
         "repo": "HOH",
         "path": "WisdomRedesign/02-design-gap.md",
@@ -21,7 +21,10 @@
           "§3.2"
         ],
         "assessment": "assessment-design.md §2"
-      }
+      },
+      "shippedAs": "WDStatusSelector",
+      "deprecatedAt": "2026-11-29",
+      "migration": "Page Spec 请改用 canonical component WDStatusSelector；行内组合使用 WDListRowWithAccessory + WDStatusSelector。不要再把 WDStateSegment 当扩展使用。"
     },
     {
       "id": "WDTabActionSlot",
