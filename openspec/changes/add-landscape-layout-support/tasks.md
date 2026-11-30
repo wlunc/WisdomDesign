@@ -2,12 +2,12 @@
 
 ## 1. P1 规范与 Schema
 
-- [ ] 1.1 在 `docs/09-layout.md` 增加横版设计语法与 pane 策略（手机横屏单列、平板两栏、≥840 阈值、pane 320–360/≥480、空详情、显式退化、Tab 栏/弹层/安全区边界），并更新 §9 验收清单；验证：`grep -n '^### 5.5' docs/09-layout.md` 命中且文档评审通过。
-- [ ] 1.2 在 `ai/skill/page-spec/schema.json` 增加 1.2 根级 `layout` 对象、`panes[]`、`adaptiveRules[]`、`regions[].pane`，并让 `schemaVersion` 同时接受 1.1/1.2；验证：schema 可被 JSON 解析，1.1 的三个 examples 全部 validate 通过。
-- [ ] 1.3 在 `ai/skill/runtime/validate-spec.js` 增加 5 条语义规则（pane 完整性、pane 引用、landscape+compact 禁分栏、宽度令牌引用、单向降级）；验证：每条规则各 1 正 1 反 fixture，`node ai/skill/runtime/validate-spec.js --file <fixture> --json` 的 valid/errors 符合预期。
+- [x] 1.1 在 `docs/09-layout.md` 增加横版设计语法与 pane 策略（手机横屏单列、平板两栏、≥840 阈值、pane 320–360/≥480、空详情、显式退化、Tab 栏/弹层/安全区边界），并更新 §9 验收清单；验证：`grep -n '^### 5.5' docs/09-layout.md` 命中且文档评审通过。
+- [x] 1.2 在 `ai/skill/page-spec/schema.json` 增加 1.2 根级 `layout` 对象、`panes[]`、`adaptiveRules[]`、`regions[].pane`，并让 `schemaVersion` 同时接受 1.1/1.2；验证：schema 可被 JSON 解析，1.1 的三个 examples 全部 validate 通过。
+- [x] 1.3 在 `ai/skill/runtime/validate-spec.js` 增加 5 条语义规则（pane 完整性、pane 引用、landscape+compact 禁分栏、宽度令牌引用、单向降级）；验证：每条规则各 1 正 1 反 fixture，`node ai/skill/runtime/validate-spec.js --file <fixture> --json` 的 valid/errors 符合预期。
 - [ ] 1.4 在 `tokens/wisdom.tokens.json` 增加 U 令牌（3 个断点、2 个内容最大宽、`pane.listWidth` 的 min/default/max），把 F 键写进 09-layout/平台文档而不进共享令牌；验证：`node tools/token-build/build.js --check` 通过，DTCG diff 只有新增键。
-- [ ] 1.5 新增 3 个 1.2 Page Spec 模板（横屏一级页、iPad 分栏、compact 显式退化）；验证：三个模板 `validate-spec` 均通过，1.1 模板输出与改动前一致。
-- [ ] 1.6 更新 AI skill 的 schema/validator/renderer 说明与 truth-source 引用，重新生成 core dist；验证：`node tools/ai-skill/cli.js build` 通过，生成物与源文件一致。
+- [x] 1.5 新增 3 个 1.2 Page Spec 模板（横屏一级页、iPad 分栏、compact 显式退化）；验证：三个模板 `validate-spec` 均通过，1.1 模板输出与改动前一致。
+- [x] 1.6 更新 AI skill 的 schema/validator/renderer 说明与 truth-source 引用，重新生成 core dist；验证：`node tools/ai-skill/cli.js build` 通过，生成物与源文件一致。
 
 ## 2. P2 预览与两端底座
 
