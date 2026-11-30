@@ -26,6 +26,8 @@
  *   ⑥ 对比度断言（最不利口径：正文 4.5:1、禁用态 3:1）
  *   ⑦ 玻璃配对（B22）与 tint 配方（13-tint）守卫（沿用）
  *   ⑧ 成员四色（A-11）：每套 4 档、明度严格递减（相邻 ΔL ≥ 0.05）、首字 ≥ 4.5:1（14-member-tones-media-tooltip）
+ *   ⑨ 横版布局 U 键（OpenSpec 1.7）：breakpoint.* / content.maxWidth.* / pane.listWidth.* 必须 emit
+ *      成 WDBreakpoint / WDContentMaxWidth / WDPaneListWidth；缺一个叶子即 exit 1（不再只靠 banner sha）
  *
  * 缺字段策略：**数值**缺字段/非法 → emit 0 并在 stderr 报警（不静默）；
  *   颜色是身份字段，缺/非法 → 直接失败（不置 0）。
@@ -674,6 +676,98 @@ function banner(comment) {
   ];
 }
 
+// ---------------------------------------------------------------- 横版布局 U 键（OpenSpec 1.7）
+//
+// breakpoint.* / content.maxWidth.* / pane.listWidth.* 是 U 键（两端必须一致，docs/09-layout.md
+// §5.5.5）。1.7 之前生成器不 emit 这三组：--check 只比 banner 的 sha，生成物里没有
+// 428/744/640/720/320/360，属于"假绿"。这里把三组显式列成一张表：emit 与 assertLayoutTokens()
+// 共用它，缺一个叶子即 exit 1，避免再次出现"banner 绿、常量不在"的产物。
+
+const LAYOUT_GROUPS = [
+  {
+    token: "breakpoint",
+    type: "WDBreakpoint",
+    doc: "横版布局断点（U 令牌；按容器实测宽，不按屏幕宽 / 设备型号）。docs/09-layout.md §5.5.5",
+    leaves: [
+      ["compact", "max", "compactMax", "Compact 上界 = 428 − 1；不是一个设计档位"],
+      ["regular", "min", "regularMin", "Regular 下界"],
+      ["expanded", "min", "expandedMin", "Expanded 下界"],
+    ],
+  },
+  {
+    token: "content",
+    type: "WDContentMaxWidth",
+    doc: "内容最大宽（U 令牌；Page Spec 只引符号名，不写数值）。",
+    leaves: [
+      ["maxWidth", "compact", "compact", "手机 / 横屏单列内容最大宽"],
+      ["maxWidth", "expanded", "expanded", "平板 / 宽容器内容最大宽"],
+    ],
+  },
+  {
+    token: "pane",
+    type: "WDPaneListWidth",
+    doc: "list pane 宽（U 令牌；detail 最小 480 是布局规则、不建令牌）。",
+    leaves: [
+      ["listWidth", "min", "min", "list pane 最小宽"],
+      ["listWidth", "default", "defaultWidth", "list pane 默认宽"],
+      ["listWidth", "max", "max", "list pane 最大宽"],
+    ],
+  },
+];
+
+/** 取一个横版布局叶子；缺失 / 非数值直接 exit 1（不是 emit 0 警告）。 */
+function layoutLeafValue(t, group, child, leaf) {
+  const pathStr = group.token + "." + child + "." + leaf;
+  const node = t[group.token] && t[group.token][child] ? t[group.token][child][leaf] : undefined;
+  if (!node || node.$value === undefined) {
+    fail("横版布局令牌缺失：" + pathStr + "（U 键；docs/09-layout.md §5.5.5）");
+  }
+  const value = Number(node.$value);
+  if (!Number.isFinite(value)) {
+    fail("横版布局令牌非法：" + pathStr + " = " + JSON.stringify(node.$value));
+  }
+  return value;
+}
+
+/** 守卫：三组 U 键逐个必须在位且为数值（生成物必须有常量，不能只靠 banner sha）。 */
+function assertLayoutTokens(t) {
+  for (const group of LAYOUT_GROUPS) {
+    for (const [child, leaf] of group.leaves) layoutLeafValue(t, group, child, leaf);
+  }
+}
+
+/** Swift 出口：breakpoint / content.maxWidth / pane.listWidth → WDBreakpoint / WDContentMaxWidth / WDPaneListWidth。 */
+function pushSwiftLayoutTokens(t, L) {
+  for (const group of LAYOUT_GROUPS) {
+    L.push("/// " + group.doc);
+    L.push("public enum " + group.type + " {");
+    for (const [child, leaf, name, note] of group.leaves) {
+      const pathStr = group.token + "." + child + "." + leaf;
+      const value = layoutLeafValue(t, group, child, leaf);
+      L.push("    /// " + pathStr + " = " + value + (note ? "（" + note + "）" : ""));
+      L.push("    public static let " + name + ": CGFloat = " + num(value));
+    }
+    L.push("}");
+    L.push("");
+  }
+}
+
+/** Kotlin 出口：同上三组 → WDBreakpoint / WDContentMaxWidth / WDPaneListWidth（Dp）。 */
+function pushKotlinLayoutTokens(t, L) {
+  for (const group of LAYOUT_GROUPS) {
+    L.push("/** " + group.doc + " */");
+    L.push("public object " + group.type + " {");
+    for (const [child, leaf, name, note] of group.leaves) {
+      const pathStr = group.token + "." + child + "." + leaf;
+      const value = layoutLeafValue(t, group, child, leaf);
+      L.push("    /** " + pathStr + " = " + value + (note ? "（" + note + "）" : "") + " */");
+      L.push("    public val " + name + ": Dp = " + num(value) + ".dp");
+    }
+    L.push("}");
+    L.push("");
+  }
+}
+
 /** 语义色叶子（排除 gradient 组）；顺序 = 令牌书写顺序，跨 scheme 一致（assertSlotCount 保证）。 */
 function colorSlots(t, schemeName) {
   const out = [];
@@ -882,6 +976,8 @@ function buildSwiftTokens(t, ctx) {
   }
   L.push("}");
   L.push("");
+
+  pushSwiftLayoutTokens(t, L);
 
   L.push("/// 字阶。size 与 lineHeight 分开给，行高比由设计决定，不交给系统默认。");
   L.push("/// WDTextStyle 由手写层提供（4 存储字段 + internal init，I-M0-h）；本文件只 emit 常量。");
@@ -1160,6 +1256,8 @@ function buildKotlinTokens(t, ctx) {
   }
   L.push("}");
   L.push("");
+
+  pushKotlinLayoutTokens(t, L);
 
   L.push("/** 字阶。size 与 lineHeight 分开给，行高比由设计决定，不交给系统默认。 */");
   L.push("@Immutable");
@@ -1551,6 +1649,8 @@ function main() {
   assertTintRecipe(t);
   assertSpringKeys(t);
   assertFrozenTokens(t);
+  // 横版布局 U 键（OpenSpec 1.7）：三组必须在位且为数值，否则生成物只有 banner 没有常量。
+  assertLayoutTokens(t);
   const slotPaths = assertSlotCount(t, allSchemes);
   assertContrast(t, allSchemes);
   assertMemberTones(t, allSchemes);

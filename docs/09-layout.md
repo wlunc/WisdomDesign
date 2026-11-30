@@ -194,6 +194,8 @@ U = 两端必须一致，进共享令牌 `tokens/wisdom.tokens.json`；Page Spec
 | `pane.listWidth.default` | 320 | list pane 默认宽 |
 | `pane.listWidth.max` | 360 | list pane 最大宽 |
 
+两端生成出口（OpenSpec 1.7，`tools/token-build/build.js` emit；缺键即生成失败）：`WDBreakpoint`（compactMax / regularMin / expandedMin）、`WDContentMaxWidth`（compact / expanded）、`WDPaneListWidth`（min / defaultWidth / max）。组件只读布局度量，不直接引用这些常量；平台侧手写镜像在生成物落地后删除。
+
 #### 5.5.6 各端自由项（F 键，只登记、不进共享令牌）
 
 材质、物理切边与系统字号缩放各端不同，以下键由**各端自行取值**并在本端文档登记，不写进共享令牌；验收按端各出一张图，不承诺像素一致（允许 2–4dp 观感差）。

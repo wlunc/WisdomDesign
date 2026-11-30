@@ -159,6 +159,9 @@ guard "schemes悬空" "schemes 与 semantic 的键集合不一致" 't["schemes"]
 guard "成员色对比度" "成员色首字对比度不足" 't["member"]["light"]["tone-3"]["ink"]["$value"] = "#0A1B24"'
 guard "成员色不可分" "成员四色不可分" 't["member"]["light"]["tone-2"]["fill"]["$value"] = "#B0D5DF"'
 guard "成员色键集合" "成员四色键集合必须是" 'del t["member"]["dark"]["tone-4"]'
+# OpenSpec 1.7：横版布局 U 键必须在生成物里（缺失即 exit 1，不允许只靠 banner sha 假绿）
+guard "布局U键缺失" "横版布局令牌缺失：pane.listWidth.default" 'del t["pane"]["listWidth"]["default"]'
+guard "布局U键非法" "横版布局令牌非法：breakpoint.regular.min" 't["breakpoint"]["regular"]["min"]["$value"] = "wide"'
 
 # ---- 14 未知参数
 D="$SANDBOX/cli"; fresh "$D"
