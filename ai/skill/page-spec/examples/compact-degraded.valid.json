@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.2",
+  "profile": "cross-platform",
+  "page": {
+    "id": "compact-degraded",
+    "intent": "平板分栏页在窄容器（分屏或手机横屏）显式退化为单列",
+    "navigation": "detail",
+    "contentPattern": "collection",
+    "primaryAction": "openTask",
+    "sourceRefs": [
+      "docs/09-layout.md#5.5.3"
+    ]
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "note": "detail 未选中时显示空状态"
+    }
+  ],
+  "regions": [
+    {
+      "id": "nav",
+      "kind": "navigation",
+      "component": "WDNavigationBar",
+      "intent": "返回上一级"
+    },
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list",
+      "intent": "窄容器下作为单列主列表"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDEmptyState",
+      "pane": "detail",
+      "intent": "宽容器下的空详情占位"
+    },
+    {
+      "id": "open",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "openTask",
+      "pane": "detail",
+      "intent": "打开选中任务"
+    }
+  ],
+  "accessibility": {
+    "title": "任务",
+    "readingOrder": "visual-order"
+  },
+  "acceptance": [
+    "基础布局为 listDetail（Expanded），compact 下由 adaptiveRules 显式降级为单列",
+    "降级只写在更窄或同档的 widthClass，没有把 single 升级为 listDetail",
+    "退化后列表回到单列、边距 20、内容最大宽 640"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ],
+    "adaptiveRules": [
+      {
+        "when": {
+          "widthClass": "compact"
+        },
+        "set": {
+          "layoutVariant": "single"
+        }
+      }
+    ]
+  }
+}

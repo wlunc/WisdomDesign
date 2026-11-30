@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "landscape-compact-degraded",
+    "intent": "规则 3 正例：横屏 compact 的 listDetail 由 adaptiveRules 显式降级为 single",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "detail"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection",
+      "pane": "detail"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 3 正例：横屏 compact 的 listDetail 由 adaptiveRules 显式降级为 single"
+  },
+  "acceptance": [
+    "规则 3 正例：横屏 compact 的 listDetail 由 adaptiveRules 显式降级为 single"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "compact",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.compact",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ],
+    "adaptiveRules": [
+      {
+        "when": {
+          "widthClass": "compact"
+        },
+        "set": {
+          "layoutVariant": "single"
+        }
+      }
+    ]
+  }
+}

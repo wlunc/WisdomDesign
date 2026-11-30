@@ -287,6 +287,7 @@ fun WdButton(
 | 触觉 | `UIImpactFeedbackGenerator` | `HapticFeedback` / `Vibrator` | 抽象成 `WdHaptic.light / success / warning` |
 | 日期选择 | 滚轮 / 图形日历 | M3 DatePicker | 保留各自原生控件，只统一触发入口样式 |
 | 图标 | SF Symbols | Material Symbols Rounded | 维护语义名称对照表，不逐像素对齐 |
+| 横版栏高 / 弹层 / 安全区（F 键） | 各端自定并登记 | 各端自定并登记 | `nav.bar.height.landscape`、`tabBar.height.landscape`、`sheet.maxWidth`、`alert.maxWidth`、`insets.strategy.*` 不进共享令牌；断点、pane 宽、内容最大宽是 U 令牌，两端必须一致（[09-layout §5.5](09-layout.md#55-横版设计语法与-pane-策略)） |
 
 ## 6. 常用图标对照（节选）
 

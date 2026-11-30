@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "pane-missing-detail",
+    "intent": "规则 1 反例：listDetail 只有 list pane，缺少 detail",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection",
+      "pane": "list"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 1 反例：listDetail 只有 list pane，缺少 detail"
+  },
+  "acceptance": [
+    "规则 1 反例：listDetail 只有 list pane，缺少 detail"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default"
+      }
+    ]
+  }
+}

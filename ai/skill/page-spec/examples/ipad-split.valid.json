@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.2",
+  "profile": "cross-platform",
+  "page": {
+    "id": "ipad-split",
+    "intent": "在平板横屏上用 list + detail 两栏浏览任务并编辑选中项",
+    "navigation": "detail",
+    "contentPattern": "collection",
+    "primaryAction": "editTask",
+    "sourceRefs": [
+      "docs/09-layout.md#5.5.2"
+    ]
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "note": "未选中或详情未加载时 detail pane 显示空状态"
+    },
+    {
+      "id": "loading",
+      "kind": "loading"
+    }
+  ],
+  "regions": [
+    {
+      "id": "nav",
+      "kind": "navigation",
+      "component": "WDNavigationBar",
+      "intent": "返回上一级"
+    },
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list",
+      "intent": "左侧任务列表，选中项受控"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "detail",
+      "intent": "右侧选中任务详情"
+    },
+    {
+      "id": "edit",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "editTask",
+      "pane": "detail",
+      "intent": "编辑选中任务"
+    }
+  ],
+  "accessibility": {
+    "title": "任务详情",
+    "readingOrder": "custom",
+    "announcements": [
+      "已选中任务，详情在右侧面板"
+    ]
+  },
+  "acceptance": [
+    "容器总宽 ≥ 840 时才出现两栏，不足 840 退化为单列",
+    "list pane 宽 320–360，detail pane 不小于 480",
+    "列表选中受控，返回时清空选中",
+    "detail 无选中时显示空状态，不留白",
+    "38 组件签名与符号快照不变，分栏容器单独建快照"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default",
+        "minWidth": "pane.listWidth.min"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ]
+  }
+}

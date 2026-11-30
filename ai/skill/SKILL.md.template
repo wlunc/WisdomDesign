@@ -39,7 +39,7 @@ Source priority, conflict order and the `source-repo:` list live in `package: RE
 
 ## 4. Page Brief and Page Spec
 
-Write a Page Brief first: user intent, navigation skeleton, content pattern, primary action, states, accessibility title, acceptance items. Then write the Page Spec; structural validation proves structure only, not compilation or visual quality.
+Write a Page Brief first: user intent, navigation skeleton, content pattern, primary action, states, accessibility title, acceptance items. Then write the Page Spec; structural validation proves structure only, not compilation or visual quality. Page Spec 1.2 may add an optional root layout (orientation, width class, panes, adaptiveRules); layout widths are token paths only.
 
 ## 5. On-demand loading rules
 

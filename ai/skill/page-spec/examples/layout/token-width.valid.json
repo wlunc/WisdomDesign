@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "token-width",
+    "intent": "规则 4 正例：所有布局宽度都是令牌路径",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "detail"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection",
+      "pane": "detail"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 4 正例：所有布局宽度都是令牌路径"
+  },
+  "acceptance": [
+    "规则 4 正例：所有布局宽度都是令牌路径"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default",
+        "minWidth": "pane.listWidth.min"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ]
+  }
+}

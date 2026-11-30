@@ -1,0 +1,40 @@
+{
+  "description": "Page Spec 1.2 layout rule fixtures. Each rule has one valid and one invalid spec; run runtime/validate-spec.js --file <spec> --json and compare with expected. The invalid spec must exit 1 and report the expected code at the expected jsonPath.",
+  "rules": [
+    {
+      "id": "pane-completeness",
+      "code": "LAYOUT_PANE_INCOMPLETE",
+      "jsonPath": "/layout/panes",
+      "valid": "pane-complete.valid.json",
+      "invalid": "pane-missing-detail.invalid.json"
+    },
+    {
+      "id": "pane-reference",
+      "code": "LAYOUT_PANE_REFERENCE",
+      "jsonPath": "/regions/0/pane",
+      "valid": "pane-reference.valid.json",
+      "invalid": "pane-dangling.invalid.json"
+    },
+    {
+      "id": "landscape-compact-split",
+      "code": "LAYOUT_LANDSCAPE_COMPACT_SPLIT",
+      "jsonPath": "/layout/layoutVariant",
+      "valid": "landscape-compact-degraded.valid.json",
+      "invalid": "landscape-compact-split.invalid.json"
+    },
+    {
+      "id": "token-width",
+      "code": "LAYOUT_WIDTH_NOT_TOKEN",
+      "jsonPath": "/layout/panes/0/width",
+      "valid": "token-width.valid.json",
+      "invalid": "literal-width.invalid.json"
+    },
+    {
+      "id": "oneway-degrade",
+      "code": "LAYOUT_ADAPTIVE_DIRECTION",
+      "jsonPath": "/layout/adaptiveRules/0/set/layoutVariant",
+      "valid": "oneway-degrade.valid.json",
+      "invalid": "upgrade.invalid.json"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 'use strict';
 // M1-3 Page Spec formal validator. Reads frozen schema and performs structure + semantic rules.
+// Page Spec 1.2 adds five judgeable layout rules (pane completeness, pane references,
+// landscape+compact split ban, token-only widths, one-way degradation); 1.1 documents keep
+// their exact previous verdict because every new field is optional.
 const fs = require('fs');
 const path = require('path');
 
@@ -134,7 +137,10 @@ function domainError(error) {
   const keyword = error.keyword;
   const jsonPath = error.path || '';
   const message = error.message;
-  if (jsonPath === '/schemaVersion') return { code: 'INVALID_SCHEMA_VERSION', message: 'schemaVersion must be 1.1.', suggestion: 'Set schemaVersion to "1.1" (the variant/action/extension revision).' };
+  if (jsonPath === '/schemaVersion') return { code: 'INVALID_SCHEMA_VERSION', message: 'schemaVersion must be 1.1 or 1.2.', suggestion: 'Use "1.1" for the frozen contract or "1.2" when the spec declares a layout object.' };
+  // layout is a 1.2-only field. It is rejected structurally on a 1.1 document so a spec cannot
+  // claim 1.1 while silently carrying 1.2 semantics (the version would stop meaning anything).
+  if (jsonPath === '/layout' && keyword === 'false-schema') return { code: 'LAYOUT_REQUIRES_SCHEMA_1_2', message: 'layout is a Page Spec 1.2 field; a 1.1 document must not carry it.', suggestion: 'Set schemaVersion to "1.2", or remove layout to keep 1.1 semantics.' };
   if (jsonPath === '/page/primaryAction' && keyword === 'required') return { code: 'NO_PRIMARY_ACTION', message: 'page.primaryAction is required.', suggestion: 'Add a stable business action ID such as createTask.' };
   if (keyword === 'additionalProperties') return { code: 'UNKNOWN_FIELD', message, suggestion: 'Remove the unknown field; Page Spec has no free-form extension fields.' };
   if (jsonPath === '/page/navigation') return { code: 'INVALID_NAVIGATION', message, suggestion: 'navigation must be tabRoot, stackRoot, detail, or modal.' };
@@ -194,6 +200,163 @@ function emphasisOf(region, page, digest) {
   if (region.component === 'WDFAB') return 'primary';
   const contract = digest && digest.components ? digest.components[region.component] : null;
   return resolveVariant(region, contract) === 'filled' ? 'primary' : 'secondary';
+}
+
+// ---- Page Spec 1.2 layout rules -------------------------------------------------------------
+// Five judgeable rules. They are semantic (not schema) because each one needs two parts of the
+// document at once (panes vs. regions, base layout vs. adaptive rules). Widths are judged as
+// token references: a numeric literal is a second source of truth, which is exactly what the
+// design repo forbids (docs/09-layout.md §5.5.4).
+const WIDTH_CLASS_ORDER = { compact: 0, regular: 1, expanded: 2 };
+const LAYOUT_WIDTH_HINTS = 'pane.listWidth.min, pane.listWidth.default, pane.listWidth.max, content.maxWidth.compact, content.maxWidth.expanded';
+function isTokenReference(value) {
+  return typeof value === 'string' && /^[a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9-]+)+$/.test(value);
+}
+function layoutSemanticErrors(spec) {
+  const errors = [];
+  const layout = spec && typeof spec.layout === 'object' && spec.layout !== null && !Array.isArray(spec.layout) ? spec.layout : null;
+  if (!layout) return errors;
+  const regions = Array.isArray(spec.regions) ? spec.regions : [];
+  const panes = Array.isArray(layout.panes) ? layout.panes : [];
+  const rules = Array.isArray(layout.adaptiveRules) ? layout.adaptiveRules : [];
+  const variant = layout.layoutVariant === undefined ? 'single' : layout.layoutVariant;
+  const widthClass = layout.viewport && typeof layout.viewport === 'object' ? layout.viewport.widthClass : undefined;
+  const paneIds = new Set(panes.filter(pane => pane && typeof pane.id === 'string').map(pane => pane.id));
+
+  // 1. pane completeness: listDetail is exactly one list pane plus one detail pane.
+  if (variant === 'listDetail') {
+    const roles = panes.filter(pane => pane && typeof pane.role === 'string').map(pane => pane.role);
+    const listCount = roles.filter(role => role === 'list').length;
+    const detailCount = roles.filter(role => role === 'detail').length;
+    if (listCount !== 1 || detailCount !== 1) {
+      errors.push({
+        code: 'LAYOUT_PANE_INCOMPLETE',
+        jsonPath: '/layout/panes',
+        message: 'layoutVariant=listDetail requires exactly one list pane and one detail pane; found list=' + listCount + ', detail=' + detailCount + '.',
+        suggestion: 'Declare panes: [{ "id": "list", "role": "list" }, { "id": "detail", "role": "detail" }].',
+      });
+    }
+  }
+
+  // 2. pane references: regions must point at a declared pane, and single must not use panes at all.
+  if (variant === 'single' && panes.length > 0) {
+    errors.push({
+      code: 'LAYOUT_PANE_REFERENCE',
+      jsonPath: '/layout/panes',
+      message: 'layoutVariant=single must not declare panes; a single-column layout has no split.',
+      suggestion: 'Remove layout.panes, or declare layoutVariant=listDetail with a list and a detail pane.',
+    });
+  }
+  regions.forEach((region, index) => {
+    if (!region || region.pane === undefined) return;
+    if (variant === 'single') {
+      errors.push({
+        code: 'LAYOUT_PANE_REFERENCE',
+        jsonPath: '/regions/' + index + '/pane',
+        message: 'layoutVariant=single must not assign regions[].pane; the container does not degrade implicitly.',
+        suggestion: 'Remove regions[].pane, or declare layoutVariant=listDetail with a matching panes[].id.',
+      });
+      return;
+    }
+    if (!paneIds.has(region.pane)) {
+      errors.push({
+        code: 'LAYOUT_PANE_REFERENCE',
+        jsonPath: '/regions/' + index + '/pane',
+        message: 'regions[].pane ' + JSON.stringify(region.pane) + ' does not match any layout.panes[].id (' + ([...paneIds].join(', ') || 'none declared') + ').',
+        suggestion: 'Reference one of the declared pane ids, or declare the pane in layout.panes.',
+      });
+    }
+  });
+
+  // 3. landscape + compact must not split unless adaptiveRules explicitly degrade to single.
+  if (layout.orientation === 'landscape' && widthClass === 'compact' && variant === 'listDetail') {
+    const explicitlyDegraded = rules.some(rule => {
+      if (!rule || !rule.set || rule.set.layoutVariant !== 'single') return false;
+      const when = rule.when && typeof rule.when === 'object' ? rule.when : {};
+      return when.widthClass === undefined || when.widthClass === 'compact';
+    });
+    if (!explicitlyDegraded) {
+      errors.push({
+        code: 'LAYOUT_LANDSCAPE_COMPACT_SPLIT',
+        jsonPath: '/layout/layoutVariant',
+        message: 'landscape + compact forbids layoutVariant=listDetail without an explicit degradation to single.',
+        suggestion: 'Add adaptiveRules: [{ "when": { "widthClass": "compact" }, "set": { "layoutVariant": "single" } }], or use layoutVariant=single.',
+      });
+    }
+  }
+
+  // 4. every layout width is a token reference, never a number.
+  const widthFields = [];
+  panes.forEach((pane, index) => {
+    if (!pane || typeof pane !== 'object') return;
+    for (const key of ['width', 'minWidth']) {
+      if (pane[key] !== undefined) widthFields.push({ jsonPath: '/layout/panes/' + index + '/' + key, value: pane[key] });
+    }
+  });
+  if (layout.maxContentWidth !== undefined) widthFields.push({ jsonPath: '/layout/maxContentWidth', value: layout.maxContentWidth });
+  for (const field of widthFields) {
+    if (isTokenReference(field.value)) continue;
+    errors.push({
+      code: 'LAYOUT_WIDTH_NOT_TOKEN',
+      jsonPath: field.jsonPath,
+      message: 'layout width must be a token reference, got ' + JSON.stringify(field.value) + '.',
+      suggestion: 'Use one of: ' + LAYOUT_WIDTH_HINTS + '.',
+    });
+  }
+
+  // 5. degradation is one-way and only at a width class not wider than the base layout.
+  rules.forEach((rule, index) => {
+    if (!rule || !rule.set) return;
+    const target = rule.set.layoutVariant;
+    const targetPath = '/layout/adaptiveRules/' + index + '/set/layoutVariant';
+    if (target !== 'single') {
+      errors.push({
+        code: 'LAYOUT_ADAPTIVE_DIRECTION',
+        jsonPath: targetPath,
+        message: 'adaptiveRules may only set layoutVariant=single (one-way degradation); got ' + JSON.stringify(target) + '.',
+        suggestion: 'Use "single": upgrading single to listDetail is not expressible in a Page Spec.',
+      });
+      return;
+    }
+    if (variant === 'single') {
+      errors.push({
+        code: 'LAYOUT_ADAPTIVE_DIRECTION',
+        jsonPath: targetPath,
+        message: 'base layoutVariant is already single; adaptiveRules may only degrade listDetail to single.',
+        suggestion: 'Declare layoutVariant=listDetail on the base layout, or remove the rule.',
+      });
+      return;
+    }
+    const when = rule.when && typeof rule.when === 'object' ? rule.when : {};
+    if (when.widthClass === undefined) {
+      errors.push({
+        code: 'LAYOUT_ADAPTIVE_DIRECTION',
+        jsonPath: '/layout/adaptiveRules/' + index + '/when',
+        message: 'a degradation rule must name the widthClass it applies to.',
+        suggestion: 'Add when.widthClass (compact, regular or expanded).',
+      });
+      return;
+    }
+    if (widthClass === undefined) {
+      errors.push({
+        code: 'LAYOUT_ADAPTIVE_DIRECTION',
+        jsonPath: '/layout/viewport/widthClass',
+        message: 'layout.viewport.widthClass is required to prove the degradation targets a widthClass not wider than the base layout.',
+        suggestion: 'Declare the base viewport.widthClass, or remove the rule.',
+      });
+      return;
+    }
+    if (WIDTH_CLASS_ORDER[when.widthClass] > WIDTH_CLASS_ORDER[widthClass]) {
+      errors.push({
+        code: 'LAYOUT_ADAPTIVE_DIRECTION',
+        jsonPath: '/layout/adaptiveRules/' + index + '/when/widthClass',
+        message: 'degradation targets a wider widthClass (' + when.widthClass + ') than the base layout (' + widthClass + '); only narrower or equal is allowed.',
+        suggestion: 'Move the rule to a narrower widthClass; a wider one would be an upgrade.',
+      });
+    }
+  });
+
+  return errors;
 }
 
 function semanticErrors(spec, schemaErrors) {
@@ -306,6 +469,10 @@ function semanticErrors(spec, schemaErrors) {
   for (const optional of ['loading', 'error']) {
     if (!kinds.has(optional)) warnings.push({ code: 'STATE_INCOMPLETE', jsonPath: '/states', message: 'no "' + optional + '" state declared.', suggestion: 'Add it if the page actually fetches data; otherwise say so in acceptance.' });
   }
+
+  // Page Spec 1.2 layout rules run last: each couples panes, regions and the base layout, so they
+  // need the whole document. A 1.1 spec has no layout and returns an empty result.
+  errors.push(...layoutSemanticErrors(spec));
 
   return { errors, warnings };
 }

@@ -14,7 +14,14 @@ const CLI = path.join(__dirname, '..', 'cli.js');
 const GENERATOR = path.join(__dirname, '..', 'lib', 'generate-core-catalog.js');
 const VALIDATOR = path.join(SKILL_ROOT, 'runtime', 'validate-spec.js');
 const QUERY = path.join(SKILL_ROOT, 'runtime', 'get-component.js');
-const VALID_SPECS = ['page-spec/examples/task-list.valid.json', 'page-spec/examples/settings-form.valid.json'];
+const VALID_SPECS = [
+  'page-spec/examples/task-list.valid.json',
+  'page-spec/examples/settings-form.valid.json',
+  // Page Spec 1.2 templates: landscape single column, iPad list+detail, explicit compact degradation.
+  'page-spec/examples/landscape-primary.valid.json',
+  'page-spec/examples/ipad-split.valid.json',
+  'page-spec/examples/compact-degraded.valid.json',
+];
 const NEGATIVE_FILE = 'page-spec/examples/invalid-cases.json';
 
 // The source-layout runtime reads ai/skill/core/catalog. That directory is a generated
@@ -156,6 +163,35 @@ test('kind "custom" is retired so semantic rules cannot be switched off', () => 
   assert.strictEqual(report.valid, false, 'kind custom must be rejected now');
   assert.ok(report.errors.some(error => error.code === 'INVALID_VALUE' && error.jsonPath === '/regions/0/kind'));
   fs.rmSync(temp, { force: true });
+});
+// Page Spec 1.2 layout rules: five judgeable rules, one valid and one invalid fixture each.
+test('Page Spec 1.2 layout rules: every rule has a passing and a failing fixture', () => {
+  const dir = path.join(SKILL_ROOT, 'page-spec', 'examples', 'layout');
+  const rules = JSON.parse(fs.readFileSync(path.join(dir, 'cases.json'), 'utf8')).rules;
+  assert.strictEqual(rules.length, 5, 'the five layout rules must all be covered by fixtures');
+  for (const rule of rules) {
+    const valid = jsonResult(validate(path.join(dir, rule.valid)));
+    assert.strictEqual(valid.valid, true, rule.id + ' valid fixture must pass: ' + JSON.stringify(valid.errors));
+    const invalidResult = validate(path.join(dir, rule.invalid));
+    assert.strictEqual(invalidResult.status, 1, rule.id + ' invalid fixture must fail validation, not IO');
+    const report = JSON.parse(invalidResult.stdout);
+    assert.strictEqual(report.valid, false, rule.id);
+    assert.ok(report.errors.some(error => error.code === rule.code && error.jsonPath === rule.jsonPath), rule.id + ' must report ' + rule.code + '@' + rule.jsonPath + ': ' + JSON.stringify(report.errors));
+  }
+});
+test('layout is a 1.2 field: a 1.1 document carrying it is rejected, 1.1 examples gain no layout errors', () => {
+  const legacy = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, 'page-spec', 'examples', 'layout', 'pane-complete.valid.json'), 'utf8'));
+  legacy.schemaVersion = '1.1';
+  const temp = path.join(os.tmpdir(), 'page-spec-layout-on-1.1.json');
+  fs.writeFileSync(temp, JSON.stringify(legacy));
+  const report = JSON.parse(validate(temp).stdout);
+  assert.strictEqual(report.valid, false, 'a 1.1 document must not carry layout');
+  assert.ok(report.errors.some(error => error.code === 'LAYOUT_REQUIRES_SCHEMA_1_2' && error.jsonPath === '/layout'), JSON.stringify(report.errors));
+  fs.rmSync(temp, { force: true });
+  for (const relative of VALID_SPECS.slice(0, 2)) {
+    const legacyReport = jsonResult(validate(path.join(SKILL_ROOT, relative)));
+    assert.ok(!legacyReport.errors.some(error => error.code.startsWith('LAYOUT_')), relative + ' must not report layout errors');
+  }
 });
 const RENDERER = path.join(SKILL_ROOT, 'runtime', 'render-spec.js');
 

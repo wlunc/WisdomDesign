@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wisdomdesign.local/ai-skill/page-spec/1.1/schema.json",
-  "title": "WisdomDesign Page Spec v1.1",
-  "description": "Platform-neutral page exchange contract. It excludes Swift/Kotlin/platform API types and is not a runtime UI VM.",
+  "$id": "https://wisdomdesign.local/ai-skill/page-spec/1.2/schema.json",
+  "title": "WisdomDesign Page Spec v1.2",
+  "description": "Platform-neutral page exchange contract. It excludes Swift/Kotlin/platform API types and is not a runtime UI VM. 1.2 adds an optional root-level `layout` object (orientation, viewport width class, list+detail panes, explicit adaptive degradation) plus `regions[].pane`; omitting `layout` keeps 1.1 semantics, and 1.1 documents remain valid because every 1.2 field is optional and `schemaVersion` accepts both 1.1 and 1.2.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,18 +19,35 @@
     "COLLECTION_MISSING_EMPTY": "collection pages must include an empty state.",
     "UNKNOWN_COMPONENT": "regions[].component enum is the 38 canonical IDs from contracts (the 18-A WDListRowWithAccessory family variant is not a separate component).",
     "UNKNOWN_FIELD": "additionalProperties is false at every object level.",
-    "INVALID_SCHEMA_VERSION": "schemaVersion const is 1.0.",
+    "INVALID_SCHEMA_VERSION": "schemaVersion must be 1.1 or 1.2. 1.1 documents must not carry layout; a layout on a 1.1 document is rejected as LAYOUT_REQUIRES_SCHEMA_1_2.",
     "MULTIPLE_PRIMARY_ACTIONS": "At most one region may resolve to primary emphasis. Emphasis is derived: a region is primary when its action equals page.primaryAction, or when its component is WDFAB, or when its resolved variant (regions[].variant, falling back to the contract default) is `filled`. Declaring the variant is therefore enough to mark a secondary action without touching kind.",
     "UNKNOWN_VARIANT": "regions[].variant must be a value the component contract declares in contracts-digest.json enums, or match its default. An unknown variant is a typo, not a design decision.",
     "PRIMARY_ACTION_NOT_CONNECTED": "page.primaryAction must be performed by some region (regions[].action). A declared primary action that no region carries is a dangling intent.",
     "NAVIGATION_CONFLICT": "A tabRoot page must not use WDNavigationBar: a top-level page has no back affordance, and the component spec says so explicitly.",
     "UNREGISTERED_EXTENSION": "regions[].extension.id must appear in page-spec/extensions.json. Proposed extensions pass with a warning so a product-specific composition has a legal home instead of an invented component ID.",
-    "STATE_INCOMPLETE": "collection pages need an empty state (hard error); missing loading/content/error states are reported as warnings because not every page owns all of them."
+    "STATE_INCOMPLETE": "collection pages need an empty state (hard error); missing loading/content/error states are reported as warnings because not every page owns all of them.",
+    "LAYOUT_PANE_INCOMPLETE": "layoutVariant=listDetail requires exactly one list pane and one detail pane in layout.panes; a one-pane split is not a split.",
+    "LAYOUT_PANE_REFERENCE": "regions[].pane must match a declared layout.panes[].id, and layoutVariant=single must not declare panes or region-level pane (the container never degrades implicitly).",
+    "LAYOUT_LANDSCAPE_COMPACT_SPLIT": "orientation=landscape plus viewport.widthClass=compact forbids listDetail unless adaptiveRules explicitly set layoutVariant=single for compact.",
+    "LAYOUT_WIDTH_NOT_TOKEN": "layout widths (panes[].width, panes[].minWidth, layout.maxContentWidth) must be token references such as pane.listWidth.default; numeric literals are rejected because a number in a spec is a second source of truth.",
+    "LAYOUT_ADAPTIVE_DIRECTION": "adaptiveRules may only set layoutVariant=single and only at a widthClass not wider than the base layout; upgrading single to listDetail is not expressible."
+  },
+  "$defs": {
+    "tokenReference": {
+      "type": "string",
+      "description": "Dotted path into tokens/wisdom.tokens.json (e.g. pane.listWidth.default, content.maxWidth.expanded). Page Spec states the symbol, never the number: a literal is rejected as LAYOUT_WIDTH_NOT_TOKEN.",
+      "minLength": 3,
+      "maxLength": 80,
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9-]+)+$"
+    }
   },
   "properties": {
     "schemaVersion": {
-      "const": "1.1",
-      "description": "Page Spec schema version, independent from Skill/Token/component-library versions."
+      "enum": [
+        "1.1",
+        "1.2"
+      ],
+      "description": "Page Spec schema version, independent from Skill/Token/component-library versions. 1.1 is frozen; 1.2 adds the optional root layout object. A 1.1 document must not carry layout."
     },
     "profile": {
       "type": "string",
@@ -253,6 +270,13 @@
               "Timeline"
             ]
           },
+          "pane": {
+            "type": "string",
+            "description": "Pane id this region renders into (must match layout.panes[].id). Only legal when layoutVariant=listDetail; a single-column layout must not assign regions to panes.",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
           "intent": {
             "type": "string",
             "maxLength": 240
@@ -368,6 +392,139 @@
           }
         }
       }
+    },
+    "layout": {
+      "type": "object",
+      "description": "Optional Page Spec 1.2 layout declaration: landscape orientation, viewport width class, list+detail panes and explicit degradation rules. Omitted means 1.1 semantics (single column, 390px portrait preview). orientation and viewport.widthClass are design-time metadata for validation and preview; the runtime still derives the width class from the measured container, so they are not a second source of truth.",
+      "additionalProperties": false,
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "description": "Design-time orientation. Runtime orientation still comes from the container metrics.",
+          "enum": [
+            "portrait",
+            "landscape"
+          ]
+        },
+        "viewport": {
+          "type": "object",
+          "description": "Design-time viewport the layout targets. breakpointSource is fixed to container: screen width, device model and a second window size-class lookup are not accepted.",
+          "additionalProperties": false,
+          "properties": {
+            "widthClass": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "regular",
+                "expanded"
+              ]
+            },
+            "breakpointSource": {
+              "type": "string",
+              "const": "container"
+            }
+          }
+        },
+        "layoutVariant": {
+          "type": "string",
+          "description": "single = one column; listDetail = list pane plus detail pane. Defaults to single when omitted.",
+          "enum": [
+            "single",
+            "listDetail"
+          ]
+        },
+        "maxContentWidth": {
+          "$ref": "#/$defs/tokenReference"
+        },
+        "panes": {
+          "type": "array",
+          "description": "list+detail panes. Only legal for layoutVariant=listDetail, where exactly one list and one detail pane are required. Roles are limited to list and detail: a reserved 'main' role is deliberately not accepted in 1.2.",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "list",
+                  "detail"
+                ]
+              },
+              "width": {
+                "$ref": "#/$defs/tokenReference"
+              },
+              "minWidth": {
+                "$ref": "#/$defs/tokenReference"
+              }
+            }
+          }
+        },
+        "adaptiveRules": {
+          "type": "array",
+          "description": "Explicit degradation only: set.layoutVariant may only be single, and only at a widthClass not wider than the base layout. The container never changes layout shape implicitly.",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "set"
+            ],
+            "properties": {
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "orientation": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "widthClass": {
+                    "type": "string",
+                    "enum": [
+                      "compact",
+                      "regular",
+                      "expanded"
+                    ]
+                  }
+                }
+              },
+              "set": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "layoutVariant"
+                ],
+                "properties": {
+                  "layoutVariant": {
+                    "type": "string",
+                    "description": "Only single is legal; the direction rule (LAYOUT_ADAPTIVE_DIRECTION) rejects anything else, including listDetail.",
+                    "minLength": 1,
+                    "maxLength": 20,
+                    "pattern": "^[a-z][A-Za-z0-9]*$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -400,6 +557,23 @@
               }
             }
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "schemaVersion"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "layout": false
         }
       }
     }

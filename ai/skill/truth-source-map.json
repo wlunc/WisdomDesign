@@ -39,7 +39,13 @@
     },
     {
       "field": "layoutRules",
-      "authority": "docs/09-layout.md"
+      "authority": "docs/09-layout.md",
+      "note": "§5.5 横版 MVP 两层：手机横屏单列、平板 list+detail；≥840 分栏阈值与 pane 320–360 / detail ≥480 是布局规则，不占断点令牌。"
+    },
+    {
+      "field": "layoutTokensU",
+      "authority": "tokens/wisdom.tokens.json",
+      "note": "U 键（两端一致）：breakpoint.compact.max=427、breakpoint.regular.min=428、breakpoint.expanded.min=744、content.maxWidth.compact=640、content.maxWidth.expanded=720、pane.listWidth.min/default/max=320/320/360。F 键（nav.bar.height.landscape / tabBar.height.landscape / sheet.maxWidth / alert.maxWidth / insets.strategy.*）只登记在各端文档，不进共享令牌。"
     },
     {
       "field": "accessibilityRules",
@@ -52,7 +58,7 @@
     {
       "field": "pageSpecStructure",
       "authority": "ai/skill/page-spec/schema.json",
-      "note": "派生契约，不是设计真源。"
+      "note": "派生契约，不是设计真源。1.1 冻结；1.2 只新增可选 layout 对象与 regions[].pane，schemaVersion 同时接受 1.1 / 1.2。"
     },
     {
       "field": "providerCapabilities",

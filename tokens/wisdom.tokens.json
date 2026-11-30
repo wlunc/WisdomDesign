@@ -331,6 +331,33 @@
     "navbar-standard": { "$value": "56" }
   },
 
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "U 令牌（横版 MVP，docs/09-layout.md §5.5）：容器宽断点，两端必须一致。Compact < 428、Regular 428–743、Expanded ≥ 744，全部按容器实测宽计算，不按屏幕宽 / 设备型号 / 第二次窗口 size class。427 是 Compact 的上界（= 428 − 1），供「≤ max」判断使用，不是一个设计档位。",
+    "compact":  { "max": { "$value": "427" } },
+    "regular":  { "min": { "$value": "428" } },
+    "expanded": { "min": { "$value": "744" } }
+  },
+
+  "content": {
+    "$type": "dimension",
+    "$description": "U 令牌（横版 MVP）：内容最大宽。宽容器下内容居中限宽，不拉满（docs/09-layout.md §2.1）。Page Spec 1.2 的布局宽度只引符号名，不写数值。",
+    "maxWidth": {
+      "compact":  { "$value": "640", "$description": "手机（含横屏）单列内容最大宽" },
+      "expanded": { "$value": "720", "$description": "平板 / 宽容器内容最大宽" }
+    }
+  },
+
+  "pane": {
+    "$type": "dimension",
+    "$description": "U 令牌（横版 MVP）：list+detail 分栏的 list pane 宽（docs/09-layout.md §5.5）。detail pane 最小 480 是布局规则约束、不建令牌；分栏阈值 840 同理写在 §5.5，不占用断点令牌。",
+    "listWidth": {
+      "min":     { "$value": "320" },
+      "default": { "$value": "320" },
+      "max":     { "$value": "360" }
+    }
+  },
+
   "elevation": {
     "$type": "shadow",
     "$description": "带品牌色的柔和阴影，不用纯黑。深色模式退化为黑阴影。M0-1 出口键（数值不变，仅明确出口）：生成物 WDElevation 档位 = 0/1/2/3/brand → iOS e0/e1/e2/e3/brand、Android level0/level1/level2/level3/brand（同名档位、两端命名差异已登记 DIR-1）；Android 为近似映射（映射表 5 行，登记 F43），iOS 双层 shadow 为精确映射；禁止为多层阴影引入离屏层。",

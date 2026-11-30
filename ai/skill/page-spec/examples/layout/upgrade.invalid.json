@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "upgrade",
+    "intent": "规则 5 反例：基础布局为 single，adaptiveRules 试图升级为 listDetail",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "detail",
+      "kind": "detail",
+      "component": "WDCard"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 5 反例：基础布局为 single，adaptiveRules 试图升级为 listDetail"
+  },
+  "acceptance": [
+    "规则 5 反例：基础布局为 single，adaptiveRules 试图升级为 listDetail"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "compact",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "single",
+    "maxContentWidth": "content.maxWidth.compact",
+    "adaptiveRules": [
+      {
+        "when": {
+          "widthClass": "compact"
+        },
+        "set": {
+          "layoutVariant": "listDetail"
+        }
+      }
+    ]
+  }
+}

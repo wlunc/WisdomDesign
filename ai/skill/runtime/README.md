@@ -9,7 +9,10 @@
 node runtime/validate-spec.js --file page-spec/examples/task-list.valid.json --json
 ```
 
-- 读取 `page-spec/schema.json` 执行结构校验，并补充语义规则（1.1）：emphasis 由 `variant` + 契约默认值推导（一屏最多一个 primary）、`variant` 必须存在于契约枚举、`primaryAction` 必须被某 region 的 `action` 承接、`tabRoot` 不得用 `WDNavigationBar`、`extension.id` 必须已登记。
+- 读取 `page-spec/schema.json` 执行结构校验（`schemaVersion` 接受 1.1 / 1.2），并补充语义规则：
+  - 1.1：emphasis 由 `variant` + 契约默认值推导（一屏最多一个 primary）、`variant` 必须存在于契约枚举、`primaryAction` 必须被某 region 的 `action` 承接、`tabRoot` 不得用 `WDNavigationBar`、`extension.id` 必须已登记。
+  - 1.2 布局（docs/09-layout.md §5.5）：`LAYOUT_PANE_INCOMPLETE`（listDetail 必须恰好一个 list + 一个 detail）、`LAYOUT_PANE_REFERENCE`（`regions[].pane` 必须命中 `panes[].id`；single 不得出现 panes / 组件级 pane）、`LAYOUT_LANDSCAPE_COMPACT_SPLIT`（横屏 compact 禁分栏，除非 `adaptiveRules` 显式降级为 single）、`LAYOUT_WIDTH_NOT_TOKEN`（布局宽度只能是令牌路径，数值字面量报错）、`LAYOUT_ADAPTIVE_DIRECTION`（只能 `listDetail → single` 单向降级，且只写在更窄或同档的 widthClass）。
+  - 结构层：`layout` 是 1.2 字段；1.1 文档携带 `layout` 会报 `LAYOUT_REQUIRES_SCHEMA_1_2`，省略 `layout` 的 1.1 规格行为与旧版逐字节一致。
 - 错误对象固定为 `{ code, jsonPath, message, suggestion }`；另有 `warnings` 通道（如 `PROPOSED_EXTENSION`、`STATE_INCOMPLETE`），**warning 不阻断**，但会打印出来供评审。
 - 报告分开给出 `structureValid` 与 `semanticValid`（以及 `gates.structure` / `gates.semantics`）：结构通过只代表结构，原生编译、快照/UI、设计评审与宿主加载均为 `not-evaluated`。
 - 退出码：0 通过；1 校验失败（结构或语义）；2 用法 / IO / JSON 解析错误。
@@ -50,6 +53,7 @@ node runtime/render-spec.js --file my-spec.json --annotate --out preview-annotat
 ```
 
 - 默认输出**给人看的页面预览**：每个 scheme 一块手机屏幕，按 region 组合成页面（导航栏、列表、卡片、表单、FAB、Tab 栏等），浅 / 深色并排；占位文案取自 region 的 `intent`，不伪装成最终内容。人可以直接打开 HTML 读布局与层级。
+- 设备框目前固定 390px 竖屏手机；Page Spec 1.2 `layout` 的横版 / 分栏 / 显式退化三档预览属后续 P2（`{orientation, widthClass, pane}` 参数化），**未实现**，不要按 `layout` 推断预览已经验证过横版。
 - `--annotate` 在同一页面上叠加 component / kind / variant / action 标签与页面事实表，供评审取证；默认预览不带这些调试标记。
 - 所有**应用内视觉数值在运行时从 `tokens/wisdom.tokens.json` 派生**（语义色槽、间距、圆角、字阶、阴影各生成一条 CSS 变量）。包内没有第二份配色，因此不存在「预览与令牌不一致」这种漂移。机身、屏幕圆角是呈现画布常量，不属于设计令牌。
 - 输出确定性：同一 spec 逐字节相同，无时间戳、无绝对路径、无脚本、无外链，可直接进 CI diff。

@@ -21,7 +21,8 @@ SKILL.md 只放路由；本文件放需要时才加载的路径清单与裁决�
 | 用途 / 反例 / 状态 / 内容 / 无障碍 | `source-repo: docs/specs/01-basic.md, 02-advanced.md, 03-patterns.md` | `package: catalog/components/WD*.md`（逐行 sourceRefs） |
 | 视觉数值 | `source-repo: tokens/wisdom.tokens.json` | `package: tokens/wisdom.tokens.json`（逐字节副本，哈希锁定）+ `runtime/resolve-token.js` |
 | 布局 / 无障碍 / 内容规则 | `source-repo: docs/09-layout.md, 06-accessibility.md, 07-content.md` | 摘要见各语义卡；规则原文仅在源码仓 |
-| 页面结构契约 | `source-repo: ai/skill/page-spec/schema.json` | `package: page-spec/schema.json` |
+| 页面结构契约 | `source-repo: ai/skill/page-spec/schema.json`（1.1 冻结 / 1.2 可选 `layout`） | `package: page-spec/schema.json` |
+| 横版布局规则 | `source-repo: docs/09-layout.md §5.5`（断点、pane 宽、显式退化、F 键登记） | 规则原文仅在源码仓；U 令牌随 `package: tokens/wisdom.tokens.json` 分发 |
 | 扩展登记 | `source-repo: ai/skill/page-spec/extensions.json` | `package: page-spec/extensions.json` |
 
 ## 冲突裁决顺序
@@ -71,6 +72,17 @@ SKILL.md 只放路由；本文件放需要时才加载的路径清单与裁决�
 
 - **怎么写**：图标 / 文案 / 第 k 格 / 语义容器 / B15 的交接写进页面交接正文（`source-repo: docs/15-tabbar-accessory.md` §5 / §6 / §11 / §12），可判定性放 `acceptance` 文案。
 - **重开条件（四条同时满足才动 schema）**：① 动作位过转正门（登记不再是 `proposed`）；② `contracts/WDTabBar.yaml` 已落 `accessory` 参数、digest 能给出参数形状（Page Spec 不得先于契约）；③ 至少一个页面/宿主工单需要 spec 级表达（不是「想知道怎么做」）；④ 按 Page Spec minor（1.2）走 `schemaVersion` + examples/invalid-cases/tests + 重生成包，与 `CHANGELOG` / `UPGRADING` 同批。
+
+### Page Spec 1.2 布局表达（2026-11-30）
+
+1.2 只为**横版布局**开了一次 minor：根级可选 `layout`（`orientation`、`viewport.widthClass`、`viewport.breakpointSource=container`、`layoutVariant`、`maxContentWidth`、`panes[]`、`adaptiveRules[]`）加 `regions[].pane`。
+
+- 真源：结构以 `source-repo: ai/skill/page-spec/schema.json` 为准，规则原文以 `source-repo: docs/09-layout.md §5.5` 为准；U 令牌（`breakpoint.*` / `content.maxWidth.*` / `pane.listWidth.*`）以 `source-repo: tokens/wisdom.tokens.json` 为准。
+- 布局宽度**只写令牌路径**（`panes[].width`、`panes[].minWidth`、`layout.maxContentWidth`）；数值字面量会被 `LAYOUT_WIDTH_NOT_TOKEN` 拒绝，不要用「先写数字再补令牌」的写法。
+- 退化必须显式：`adaptiveRules[].set.layoutVariant` 只能取 `single`，只能写在更窄或同档的 `widthClass`；`single` 不能升级为 `listDetail`。
+- `layout` 是 1.2 字段：1.1 文档携带它会报 `LAYOUT_REQUIRES_SCHEMA_1_2`；省略 `layout` 时 1.1 语义完全不变。
+- F 键（`nav.bar.height.landscape`、`tabBar.height.landscape`、`sheet.maxWidth`、`alert.maxWidth`、`insets.strategy.*`）**只登记在各端文档**，不进共享令牌；不要拿设计仓的 U 令牌去断言两端像素一致。
+- 1.2 **没有**组件参数位（如 Tab 动作位的 `accessory`）：上一节 C3 的四条重开条件仍未满足，布局字段不是打开组件参数位的先例。
 
 ## 实现超前于契约（截至 2026-11-29）
 

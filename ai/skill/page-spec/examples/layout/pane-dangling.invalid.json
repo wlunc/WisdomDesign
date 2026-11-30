@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "pane-dangling",
+    "intent": "规则 2 反例：region 引用不存在的 pane id",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "aside"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 2 反例：region 引用不存在的 pane id"
+  },
+  "acceptance": [
+    "规则 2 反例：region 引用不存在的 pane id"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default",
+        "minWidth": "pane.listWidth.min"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "pane-reference",
+    "intent": "规则 2 正例：regions[].pane 全部命中已声明 pane",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "detail"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection",
+      "pane": "detail"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 2 正例：regions[].pane 全部命中已声明 pane"
+  },
+  "acceptance": [
+    "规则 2 正例：regions[].pane 全部命中已声明 pane"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default",
+        "minWidth": "pane.listWidth.min"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ]
+  }
+}

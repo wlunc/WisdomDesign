@@ -1,16 +1,16 @@
 {
   "source": "contracts/icons.json",
-  "version": "1.0.0",
-  "sha256": "a4fcbf7d1113a2dc483a1e4b1d98f75bd74ac00e1ceb9f1f4d1317e0e6ccb04b",
-  "sha12": "a4fcbf7d1113",
+  "version": "1.1.0",
+  "sha256": "d403a955bd37a36219443e1ed4e7d9988d282f759cc869252fe312a9c71a359c",
+  "sha12": "d403a955bd37",
   "artifacts": [
     {
       "path": "iOS/Sources/WisdomUI/Foundation/generated/WDIconName.swift",
-      "sha256": "0b2761c4d73ba7e3f5086e7e948e8944c23b9888cc44b97369052f182a6ff761"
+      "sha256": "fc89ad39b8429e7c187c5ee1ce5941875af1d8ba6a5a5da91245701557a7b959"
     },
     {
       "path": "android/wisdom-ui/src/main/kotlin/io/github/wlunc/wisdom/foundation/generated/WDIconName.kt",
-      "sha256": "5edd1af1ac731e634380dd85686118660b3d11fed46ee55df29b62d889502151"
+      "sha256": "78c10fdb29f4a83624f62a7def13c9210c6c412596dbddbc0568150ca5743485"
     }
   ]
 }

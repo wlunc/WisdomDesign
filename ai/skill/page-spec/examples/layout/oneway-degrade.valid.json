@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.2",
+  "page": {
+    "id": "oneway-degrade",
+    "intent": "规则 5 正例：基础 listDetail 在 compact 单向降级为 single",
+    "navigation": "detail",
+    "contentPattern": "detail",
+    "primaryAction": "confirmSelection"
+  },
+  "states": [
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ],
+  "regions": [
+    {
+      "id": "task-list",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "pane": "list"
+    },
+    {
+      "id": "task-detail",
+      "kind": "detail",
+      "component": "WDCard",
+      "pane": "detail"
+    },
+    {
+      "id": "confirm",
+      "kind": "actions",
+      "component": "WDButton",
+      "variant": "filled",
+      "action": "confirmSelection",
+      "pane": "detail"
+    }
+  ],
+  "accessibility": {
+    "title": "规则 5 正例：基础 listDetail 在 compact 单向降级为 single"
+  },
+  "acceptance": [
+    "规则 5 正例：基础 listDetail 在 compact 单向降级为 single"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "expanded",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "listDetail",
+    "maxContentWidth": "content.maxWidth.expanded",
+    "panes": [
+      {
+        "id": "list",
+        "role": "list",
+        "width": "pane.listWidth.default",
+        "minWidth": "pane.listWidth.min"
+      },
+      {
+        "id": "detail",
+        "role": "detail"
+      }
+    ],
+    "adaptiveRules": [
+      {
+        "when": {
+          "widthClass": "compact"
+        },
+        "set": {
+          "layoutVariant": "single"
+        }
+      }
+    ]
+  }
+}

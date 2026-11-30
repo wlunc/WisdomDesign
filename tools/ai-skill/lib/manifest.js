@@ -499,7 +499,7 @@ function buildManifest(root, options) {
     package: options.packageName,
     version: {
       skill: options.skillVersion || SKILL_VERSION,
-      pageSpecSchema: '1.1',
+      pageSpecSchema: '1.2',
       providerSchema: '1.0',
       manifestSchema: '1.0'
     },

@@ -128,6 +128,92 @@ Regular 及以上才用两列。上两列的条件：
 
 按分屏后的**实际宽度**选择尺寸类别，不按设备型号。
 
+### 5.5 横版设计语法与 pane 策略
+
+横版不是「把竖屏拉宽」。本仓的横版 MVP 只有两层：**手机横屏响应式变体**、**平板 / iPad list + detail 两栏**；其余横版形态一律标【未验证】（见 §5.5.7）。Page Spec 1.2 用根级可选 `layout` 表达这些决定，省略即 1.1 语义（390px 竖屏、单列）。
+
+#### 5.5.1 手机横屏：仍是单列
+
+- 容器宽 < 428（Compact）且方向为横屏：保持单列，左右边距 20，内容最大宽 640 居中（令牌 `content.maxWidth.compact`）。
+- **不要为手机横屏做双列**：横屏可用高度小，双列会让每列都放不下一屏内容；§2.2 的「每列 ≥ 300」在手机横屏下不成立。
+- 大标题导航降级为内联标题（高 44），滚动折叠逻辑不变。
+- Tab 栏保持**底部等宽**形态，2–5 项等分，不转侧轨。
+- 弹层：BottomSheet 在 Compact 下贴底全宽；Alert 恒为居中定宽 270，不随容器拉伸。
+
+#### 5.5.2 平板 / 平板分屏：list + detail 两栏
+
+- 触发条件是**容器总宽 ≥ 840**——不是设备型号、不是屏幕宽，也不是第二次窗口 size class。
+- list pane 宽 320–360（默认 320，令牌 `pane.listWidth.*`），detail pane 最小 480；两栏之间不加额外栅格间距，由 pane 内边距承担。
+- 列表选中必须**受控**：宿主持有 selection，容器只回调；返回时清空选中。
+- detail 未加载或未选中时显示空状态（`WDEmptyState`），不留白、不自动跳页。
+- 总宽不足 840 时必须退化为单列（§5.5.3），不允许把两栏压窄。
+- 表单在分栏里**仍然单列**，只做居中限宽（640 / 720）。
+
+#### 5.5.3 显式退化
+
+- 退化只能由 Page Spec 1.2 的 `adaptiveRules` 显式声明：`set.layoutVariant = single`。
+- 只允许单向：`listDetail → single`；**禁止**把 `single` 升级成 `listDetail`。
+- 只允许出现在**不宽于**基础布局的 `widthClass` 上（compact < regular < expanded）。compact 是最窄档，同档声明即「该档显式退化」；写在更宽档等于升级，校验会报错。
+- 容器**不做隐式退化**：没有 `adaptiveRules` 就不许在窄容器里自行改布局形态。
+
+#### 5.5.4 Page Spec 1.2 表达
+
+```json
+"schemaVersion": "1.2",
+"layout": {
+  "orientation": "landscape",
+  "viewport": { "widthClass": "expanded", "breakpointSource": "container" },
+  "layoutVariant": "listDetail",
+  "maxContentWidth": "content.maxWidth.expanded",
+  "panes": [
+    { "id": "list", "role": "list", "width": "pane.listWidth.default", "minWidth": "pane.listWidth.min" },
+    { "id": "detail", "role": "detail" }
+  ],
+  "adaptiveRules": [ { "when": { "widthClass": "compact" }, "set": { "layoutVariant": "single" } } ]
+}
+```
+
+- `layout` 全字段可选；省略即 1.1 语义。1.1 规格**不得**携带 `layout`（结构校验会报 `LAYOUT_REQUIRES_SCHEMA_1_2`）。
+- `panes[].role` 只接受 `list` 与 `detail`；`layoutVariant=listDetail` 时恰好各一个（`main` 预留、1.2 不接受）。
+- `regions[].pane` 引用 `panes[].id`；`layoutVariant=single` 时不得出现 `panes` 或组件级 `pane`。
+- 布局宽度**只能写令牌路径**（`panes[].width`、`panes[].minWidth`、`layout.maxContentWidth`），不得写数值字面量；校验器报 `LAYOUT_WIDTH_NOT_TOKEN` 并给出可用令牌。
+- `orientation` / `viewport.widthClass` 是**设计期元数据**，供校验与预览；运行时仍以容器实测宽为准，不构成第二真源。
+
+#### 5.5.5 断点与 pane 令牌（U 键）
+
+U = 两端必须一致，进共享令牌 `tokens/wisdom.tokens.json`；Page Spec 只引符号名。
+
+| 令牌 | 值 | 含义 |
+| --- | --- | --- |
+| `breakpoint.compact.max` | 427 | Compact 上界（容器宽 < 428） |
+| `breakpoint.regular.min` | 428 | Regular 下界 |
+| `breakpoint.expanded.min` | 744 | Expanded 下界 |
+| `content.maxWidth.compact` | 640 | 手机（含横屏）内容最大宽 |
+| `content.maxWidth.expanded` | 720 | 平板 / 宽容器内容最大宽 |
+| `pane.listWidth.min` | 320 | list pane 最小宽 |
+| `pane.listWidth.default` | 320 | list pane 默认宽 |
+| `pane.listWidth.max` | 360 | list pane 最大宽 |
+
+#### 5.5.6 各端自由项（F 键，只登记、不进共享令牌）
+
+材质、物理切边与系统字号缩放各端不同，以下键由**各端自行取值**并在本端文档登记，不写进共享令牌；验收按端各出一张图，不承诺像素一致（允许 2–4dp 观感差）。
+
+| F 键 | 当前登记 | 说明 |
+| --- | --- | --- |
+| `nav.bar.height.landscape` | iOS 44（内联）；Android 取本端栏高令牌 | 横屏导航栏高；大标题只在竖屏 Compact 保留 |
+| `tabBar.height.landscape` | 各端按本端 Tab 栏几何 | 横屏形态恒为底部等宽，不转侧轨 |
+| `sheet.maxWidth` | 480（沿用共享 `size.sheet.max-width`） | Regular / Expanded 下居中卡片的上限 |
+| `alert.maxWidth` | 270（两端平台常量） | 居中定宽，不随容器拉伸 |
+| `insets.strategy.*` | iOS 容器实测安全区；Android WindowInsets 订阅 | 横向 / 底部安全区各承担一次，不叠加 |
+
+#### 5.5.7 边界与【未验证】
+
+- Tab 栏横屏锁「底部等宽不变形」；**侧轨 / 侧栏未验证**。
+- 导航轨、Stage Manager / 多窗口、折叠铰链、16:9 独立横向画布、ActionSheet→Popover、宽屏 Popover 形态：**未验证**，不进 MVP。
+- 横屏键盘压缩策略走系统默认上推，**未验证**。
+- 分屏 / 多窗口下只认容器实测宽（§5.4），不认设备型号。
+- 分栏容器由组件库提供只读原语（iOS `WDListDetailContainer`、Android 对应容器），不接管导航与状态恢复；未落地前，Page Spec 的 `panes` 只表达设计意图，不能当作已实现。
+
 ---
 
 ## 6. 键盘与安全区
@@ -190,6 +276,19 @@ Regular 及以上才用两列。上两列的条件：
 - [ ] 折叠屏铰链区域没有交互元素
 - [ ] 横竖屏切换、分屏后滚动位置保持
 - [ ] 空列表都有空状态，没有留白
+
+横版（Page Spec 1.2，§5.5）：
+
+- [ ] `layout` 只在 `schemaVersion: "1.2"` 出现；1.1 规格没有 `layout` 字段
+- [ ] `orientation` / `viewport.widthClass` 与容器实测宽一致，没有按设备型号或屏幕宽判断
+- [ ] 手机横屏仍是单列、边距 20、内容最大宽 640，没有排成双列
+- [ ] 分栏只在容器总宽 ≥ 840 时出现，list pane 320–360、detail pane ≥ 480
+- [ ] 分栏选中受控、返回清空选中，空详情用 `WDEmptyState` 而不是留白
+- [ ] 从 listDetail 退化到 single 由 `adaptiveRules` 显式声明，且只写在更窄或同档的 widthClass
+- [ ] 布局宽度只引用令牌（`pane.listWidth.*` / `content.maxWidth.*`），没有数值字面量
+- [ ] 横屏 Tab 栏保持底部等宽，没有侧轨（侧轨属【未验证】）
+- [ ] 横屏导航为内联标题（44），弹层宽 ≤ 480、Alert 定宽 270
+- [ ] 未验证项（导航轨 / Stage Manager / 铰链 / 16:9 画布 / 键盘）没有被写成「已验证」
 
 ---
 

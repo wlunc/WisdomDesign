@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.2",
+  "profile": "cross-platform",
+  "page": {
+    "id": "landscape-primary",
+    "intent": "手机横屏下查看并管理家庭任务",
+    "navigation": "tabRoot",
+    "contentPattern": "collection",
+    "primaryAction": "createTask",
+    "sourceRefs": [
+      "docs/09-layout.md#5.5.1",
+      "docs/specs/03-patterns.md#R1"
+    ]
+  },
+  "states": [
+    {
+      "id": "loading",
+      "kind": "loading"
+    },
+    {
+      "id": "content",
+      "kind": "content"
+    },
+    {
+      "id": "empty",
+      "kind": "empty",
+      "note": "显示可执行的新建任务入口"
+    },
+    {
+      "id": "error",
+      "kind": "error"
+    }
+  ],
+  "regions": [
+    {
+      "id": "tasks",
+      "kind": "collection",
+      "component": "WDListSection",
+      "itemPattern": "TaskRow",
+      "intent": "按完成状态分组的任务列表"
+    },
+    {
+      "id": "primary-action",
+      "kind": "actions",
+      "component": "WDFAB",
+      "action": "createTask",
+      "intent": "新建任务"
+    }
+  ],
+  "accessibility": {
+    "title": "家庭任务",
+    "readingOrder": "visual-order",
+    "announcements": [
+      "横屏布局保持单列"
+    ]
+  },
+  "acceptance": [
+    "Compact + 横屏时仍是单列，左右边距 20",
+    "内容最大宽 640 居中，不拉满整屏",
+    "导航标题为内联样式，大标题不在横屏出现",
+    "Tab 栏保持底部等宽，没有侧轨",
+    "空列表显示可执行的空状态"
+  ],
+  "layout": {
+    "orientation": "landscape",
+    "viewport": {
+      "widthClass": "compact",
+      "breakpointSource": "container"
+    },
+    "layoutVariant": "single",
+    "maxContentWidth": "content.maxWidth.compact"
+  }
+}
