@@ -82,6 +82,7 @@ SKILL.md 只放路由；本文件放需要时才加载的路径清单与裁决�
 - 退化必须显式：`adaptiveRules[].set.layoutVariant` 只能取 `single`，只能写在更窄或同档的 `widthClass`；`single` 不能升级为 `listDetail`。
 - `layout` 是 1.2 字段：1.1 文档携带它会报 `LAYOUT_REQUIRES_SCHEMA_1_2`；省略 `layout` 时 1.1 语义完全不变。
 - F 键（`nav.bar.height.landscape`、`tabBar.height.landscape`、`sheet.maxWidth`、`alert.maxWidth`、`insets.strategy.*`）**只登记在各端文档**，不进共享令牌；不要拿设计仓的 U 令牌去断言两端像素一致。
+- 预览：`runtime/render-spec.js` 的设备框按 `{orientation, widthClass, pane}` 取档（`--frame auto|portrait|landscape|split|degraded`）；1.1 规格仍只出 390px 竖屏，分栏预览的 list pane 宽取 `pane.listWidth.default`，不做第二份宽度真源。
 - 1.2 **没有**组件参数位（如 Tab 动作位的 `accessory`）：上一节 C3 的四条重开条件仍未满足，布局字段不是打开组件参数位的先例。
 
 ## 实现超前于契约（截至 2026-11-29）

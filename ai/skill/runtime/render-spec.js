@@ -38,10 +38,24 @@ const SCHEMES = ['light', 'dark', 'both'];
 const SCHEME_LABEL = { light: '浅色', dark: '深色' };
 const CHROME_COMPONENTS = ['WDNavigationBar', 'WDToolbar', 'WDTabBar'];
 
+// Device frames are a three-part tuple: {orientation, widthClass, pane}. The numbers below are
+// presentation geometry (a phone/tablet bezel), not design tokens; content widths and pane widths
+// still come from tokens/wisdom.tokens.json at render time. auto resolves the frames a Page Spec
+// implies: 1.1 (no layout) stays a single 390px portrait screen, 1.2 landscape single adds a
+// landscape screen, listDetail adds the split screen, and an explicit adaptiveRules degradation
+// adds the degraded screen.
+const FRAMES = {
+  portrait: { id: 'portrait', orientation: 'portrait', widthClass: 'compact', pane: null, width: 390, minHeight: 760, label: '竖屏 · Compact', detail: '单列 · 390 × 844' },
+  landscape: { id: 'landscape', orientation: 'landscape', widthClass: 'compact', pane: null, width: 844, minHeight: 390, label: '横版 · Compact', detail: '单列 · 844 × 390' },
+  split: { id: 'split', orientation: 'landscape', widthClass: 'expanded', pane: 'list+detail', width: 1024, minHeight: 768, label: '横版 · Expanded', detail: 'list + detail' },
+  degraded: { id: 'degraded', orientation: 'landscape', widthClass: 'compact', pane: null, width: 844, minHeight: 390, label: '横版 · Compact · 显式退化', detail: 'adaptiveRules → single' },
+};
+const FRAME_IDS = Object.keys(FRAMES);
+
 function usage(message) {
   if (message) console.error('error: ' + message);
   console.error('usage: node ' + path.relative(SKILL_ROOT, __filename) +
-    ' --file <page-spec.json> [--out <file.html>] [--scheme light|dark|both] [--annotate] [--png <file.png>] [--json]');
+    ' --file <page-spec.json> [--out <file.html>] [--scheme light|dark|both] [--frame auto|' + FRAME_IDS.join('|') + '] [--annotate] [--png <file.png>] [--json]');
   process.exit(2);
 }
 function nextValue(argv, index, flag) {
@@ -55,6 +69,7 @@ function parseArgs(argv) {
     if (argv[i] === '--file') { args.file = nextValue(argv, i, '--file'); i += 1; }
     else if (argv[i] === '--out') { args.out = nextValue(argv, i, '--out'); i += 1; }
     else if (argv[i] === '--scheme') { args.scheme = nextValue(argv, i, '--scheme'); i += 1; }
+    else if (argv[i] === '--frame') { args.frame = nextValue(argv, i, '--frame'); i += 1; }
     else if (argv[i] === '--png') { args.png = nextValue(argv, i, '--png'); i += 1; }
     else if (argv[i] === '--annotate') args.annotate = true;
     else if (argv[i] === '--json') args.json = true;
@@ -63,6 +78,8 @@ function parseArgs(argv) {
   }
   if (!args.file) usage('--file is required');
   if (!SCHEMES.includes(args.scheme)) usage('--scheme must be light, dark or both');
+  if (args.frame === undefined) args.frame = 'auto';
+  if (args.frame !== 'auto' && !FRAME_IDS.includes(args.frame)) usage('--frame must be auto, ' + FRAME_IDS.join(', '));
   if (args.png && !args.out) usage('--png requires --out: the HTML next to it is the canonical artifact, the PNG is a render of it');
   return args;
 }
@@ -212,6 +229,7 @@ function baseStyles(tokens) {
     'html, body { margin: 0; padding: 0; }',
     'body { background: var(--wd-board); color: var(--wd-board-ink); font-family: var(--wd-font); -webkit-font-smoothing: antialiased; padding: 40px 20px 56px; }',
     '.wd-board { max-width: 880px; margin: 0 auto; }',
+    '.wd-board--wide { max-width: 1100px; }',
     '.wd-head { margin: 0 0 24px; }',
     '.wd-kicker { color: var(--wd-board-muted); text-transform: uppercase; letter-spacing: .12em; }',
     '.wd-head h1 { margin: 6px 0 6px; }',
@@ -220,7 +238,21 @@ function baseStyles(tokens) {
     '.wd-device { display: flex; flex-direction: column; align-items: center; gap: 12px; }',
     '.wd-device-caption { color: var(--wd-board-muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }',
     '.wd-phone { padding: 10px; border-radius: var(--wd-device-radius); background: var(--wd-bezel); box-shadow: 0 28px 60px -28px color-mix(in srgb, var(--wd-bezel) 55%, transparent); }',
-    '.wd-screen { width: var(--wd-device-w); min-height: 760px; display: flex; flex-direction: column; border-radius: var(--wd-screen-radius); overflow: hidden; background: var(--wd-bg-canvas); color: var(--wd-text-primary); position: relative; }',
+    '.wd-phone--landscape { border-radius: 34px; padding: 12px; }',
+    '.wd-phone--split { border-radius: 30px; padding: 14px; }',
+    '.wd-screen { display: flex; flex-direction: column; border-radius: var(--wd-screen-radius); overflow: hidden; background: var(--wd-bg-canvas); color: var(--wd-text-primary); position: relative; }',
+    '.wd-screen--portrait { width: 390px; min-height: 760px; }',
+    '.wd-screen--landscape, .wd-screen--degraded { width: 844px; min-height: 390px; border-radius: 26px; }',
+    '.wd-screen--split { width: 1024px; min-height: 768px; border-radius: 26px; }',
+    '.wd-frame { display: flex; flex-direction: column; gap: 10px; align-items: center; }',
+    '.wd-frame-head { color: var(--wd-board-muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }',
+    '.wd-frame-tag { align-self: center; padding: 2px 10px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--wd-board-ink) 28%, transparent); color: var(--wd-board-muted); }',
+    '.wd-content--wide { width: 100%; margin: 0 auto; padding: 2px 20px 24px; }',
+    '.wd-split { display: flex; flex: 1 1 auto; min-height: 0; }',
+    '.wd-pane { display: flex; flex-direction: column; gap: 20px; padding: 4px 16px 20px; overflow: hidden; }',
+    '.wd-pane--list { flex: none; border-right: 1px solid var(--wd-border-hairline); }',
+    '.wd-pane--detail { flex: 1 1 auto; }',
+    '.wd-pane--detail .wd-block { gap: 12px; }',
     '.wd-status { height: 48px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 8px; }',
     '.wd-time { font-size: 15px; line-height: 1; font-weight: 600; letter-spacing: -.01em; }',
     '.wd-status-icons { display: flex; align-items: center; gap: 6px; }',
@@ -361,7 +393,6 @@ function stylesheet(tokens, schemes) {
   lines.push(boardVariables(tokens));
   lines.push('  --wd-font: ' + fontStack(tokens) + ';');
   lines.push('  --wd-gradient-destructive: ' + (resolveToken(tokens, 'gradient.destructive', 'light') || 'none') + ';');
-  lines.push('  --wd-device-w: 390px;');
   lines.push('  --wd-device-radius: 54px;');
   lines.push('  --wd-screen-radius: 44px;');
   lines.push('}');
@@ -577,25 +608,94 @@ function renderFab(region) {
 
 // ---------------------------------------------------------------- document
 
-function renderDevice(spec, tokens, scheme, annotate) {
+// The frames a spec implies. 1.1 has no layout object, so it keeps exactly one 390px portrait
+// screen — the historical behaviour — and never grows a landscape/split frame by accident.
+function hasExplicitDegradation(spec) {
+  const layout = spec && spec.layout && typeof spec.layout === 'object' ? spec.layout : null;
+  const rules = layout && Array.isArray(layout.adaptiveRules) ? layout.adaptiveRules : [];
+  return rules.some(function (rule) { return rule && rule.set && rule.set.layoutVariant === 'single'; });
+}
+function resolveFrames(spec, requested) {
+  if (requested && requested !== 'auto') return [FRAMES[requested]];
+  const layout = spec && spec.layout && typeof spec.layout === 'object' ? spec.layout : null;
+  if (!layout) return [FRAMES.portrait];
+  const frames = [FRAMES.portrait];
+  if (layout.layoutVariant === 'listDetail') {
+    frames.push(FRAMES.split);
+    if (hasExplicitDegradation(spec)) frames.push(FRAMES.degraded);
+  } else if (layout.orientation === 'landscape') {
+    frames.push(FRAMES.landscape);
+  }
+  return frames;
+}
+function paneIdsOf(spec) {
+  const layout = spec && spec.layout && typeof spec.layout === 'object' ? spec.layout : {};
+  const panes = Array.isArray(layout.panes) ? layout.panes : [];
+  const list = panes.filter(function (pane) { return pane && pane.role === 'list'; })[0];
+  const detail = panes.filter(function (pane) { return pane && pane.role === 'detail'; })[0];
+  return { list: list ? list.id : null, detail: detail ? detail.id : null };
+}
+function frameDetail(spec, tokens, frame) {
+  const maxContent = num(tokens, 'content.maxWidth.compact', 640);
+  const expandedContent = num(tokens, 'content.maxWidth.expanded', 720);
+  if (frame.id === 'split') {
+    const listWidth = num(tokens, 'pane.listWidth.default', 320);
+    return 'list ' + listWidth + ' · detail ≥ 480 · 内容 ' + expandedContent;
+  }
+  if (frame.id === 'landscape' || frame.id === 'degraded') return '单列 · 内容最大宽 ' + maxContent;
+  return frame.detail;
+}
+function renderPaneEmpty(label) {
+  return '<div class="wd-empty"><div class="wd-empty-icon"></div><div class="wd-empty-body wd-t-callout">' + esc(label) + '</div></div>';
+}
+function renderSplit(spec, regions, context, tokens) {
+  const ids = paneIdsOf(spec);
+  if (!ids.list || !ids.detail) {
+    throw new Error('frame split needs layout.panes with one list and one detail pane; this spec declares ' + (ids.list || ids.detail ? 'only one role' : 'no panes'));
+  }
+  const listWidth = num(tokens, 'pane.listWidth.default', 320);
+  const detailMin = 480; // layout rule from docs/09-layout.md §5.5.2, not a token
+  const paneRegions = regions.filter(function (region) { return region.component !== 'WDFAB'; });
+  const listRegions = paneRegions.filter(function (region) { return region.pane === ids.list; });
+  const detailRegions = paneRegions.filter(function (region) { return region.pane === ids.detail || region.pane === undefined; });
+  const listBody = listRegions.map(function (region) { return renderRegion(region, context); }).filter(Boolean).join('');
+  const detailBody = detailRegions.map(function (region) { return renderRegion(region, context); }).filter(Boolean).join('');
+  return '<div class="wd-split">' +
+    '<div class="wd-pane wd-pane--list" data-pane="' + esc(ids.list) + '" style="width: ' + listWidth + 'px">' + (listBody || renderPaneEmpty('列表 pane 为空')) + '</div>' +
+    '<div class="wd-pane wd-pane--detail" data-pane="' + esc(ids.detail) + '" style="min-width: ' + detailMin + 'px">' + (detailBody || renderPaneEmpty('选择左侧项目查看详情')) + '</div>' +
+    '</div>';
+}
+function renderDevice(spec, tokens, scheme, annotate, frame) {
   const page = spec.page || {};
   const regions = Array.isArray(spec.regions) ? spec.regions : [];
   const title = (spec.accessibility && spec.accessibility.title) || page.id || 'Page';
   const hasTab = regions.some(function (region) { return region.component === 'WDTabBar'; });
   const hasToolbar = regions.some(function (region) { return region.component === 'WDToolbar'; });
   const inlineNav = page.navigation === 'detail' || page.navigation === 'modal';
-  const body = regions.map(function (region) { return renderRegion(region, { annotate: annotate, page: page }); }).filter(Boolean).join('');
+  const context = { annotate: annotate, page: page };
+  const wide = frame.id === 'landscape' || frame.id === 'degraded';
+  const body = frame.id === 'split'
+    ? renderSplit(spec, regions, context, tokens)
+    : regions.map(function (region) { return renderRegion(region, context); }).filter(Boolean).join('');
+  const content = frame.id === 'split'
+    ? body
+    : '<div class="wd-content' + (wide ? ' wd-content--wide' : '') + '"' + (wide ? ' style="max-width: ' + num(tokens, 'content.maxWidth.compact', 640) + 'px"' : '') + '>' + body + '</div>';
   const fab = regions.filter(function (region) { return region.component === 'WDFAB'; }).map(renderFab).join('');
-  return '<div class="wd-device">' +
-    '<div class="wd-phone"><div class="wd-screen wd-theme-' + scheme + (hasTab ? ' wd-screen--tab' : '') + '">' +
+  const tag = frame.id === 'degraded'
+    ? '<div class="wd-frame-tag wd-t-caption2">' + (hasExplicitDegradation(spec) ? 'adaptiveRules → single' : '强制预览档 · spec 未声明 adaptiveRules') + '</div>'
+    : '';
+  const screenClass = 'wd-screen wd-screen--' + frame.id + ' wd-theme-' + scheme + (hasTab ? ' wd-screen--tab' : '');
+  const phoneClass = 'wd-phone' + (frame.id === 'split' ? ' wd-phone--split' : wide ? ' wd-phone--landscape' : '');
+  return '<div class="wd-device" data-frame="' + frame.id + '">' + tag +
+    '<div class="' + phoneClass + '"><div class="' + screenClass + '">' +
     renderStatusBar() +
     renderNav(page, title, hasToolbar, inlineNav) +
-    '<div class="wd-content">' + body + '</div>' +
+    content +
     (fab ? '<div class="wd-fab-layer">' + fab + '</div>' : '') +
     (hasTab ? renderTabBar() : '') +
     '<div class="wd-home"><span></span></div>' +
     '</div></div>' +
-    '<div class="wd-device-caption wd-t-caption2 wd-device-label">' + SCHEME_LABEL[scheme] + '</div>' +
+    '<div class="wd-device-caption wd-t-caption2 wd-device-label">' + SCHEME_LABEL[scheme] + ' · ' + esc(frame.label) + ' · ' + esc(frameDetail(spec, tokens, frame)) + '</div>' +
     '</div>';
 }
 function renderHead(spec, tokens, schemes, tokenSha) {
@@ -609,13 +709,29 @@ function renderHead(spec, tokens, schemes, tokenSha) {
     ' · ' + schemes.map(function (scheme) { return SCHEME_LABEL[scheme]; }).join(' + ') + '）</p>' +
     '</header>';
 }
-function renderMeta(spec, tokens, schemes) {
+function layoutFact(spec) {
+  const layout = spec && spec.layout && typeof spec.layout === 'object' ? spec.layout : null;
+  if (!layout) return '1.1 · 无 layout（竖屏单列）';
+  const viewport = layout.viewport && typeof layout.viewport === 'object' ? layout.viewport : {};
+  const parts = [layout.layoutVariant || 'single', layout.orientation || 'portrait', viewport.widthClass || 'compact'];
+  if (Array.isArray(layout.panes) && layout.panes.length > 0) {
+    parts.push('panes ' + layout.panes.map(function (pane) { return pane.role + ':' + pane.id; }).join(' + '));
+  }
+  if (Array.isArray(layout.adaptiveRules) && layout.adaptiveRules.length > 0) {
+    parts.push('adaptiveRules ' + layout.adaptiveRules.map(function (rule) {
+      const when = rule.when || {};
+      return (when.widthClass || when.orientation || 'always') + '→' + (rule.set && rule.set.layoutVariant);
+    }).join(', '));
+  }
+  return parts.join(' · ');
+}
+function renderMeta(spec, tokens, schemes, frames) {
   const page = spec.page || {};
   const states = (Array.isArray(spec.states) ? spec.states : []).map(function (state) {
     return '<span class="wd-state' + (state.kind === 'content' ? ' wd-state--primary' : '') + '" title="' + esc(state.note || '') + '">' + esc(state.kind) + '</span>';
   }).join('');
   const regions = (Array.isArray(spec.regions) ? spec.regions : []).map(function (region) {
-    return '<li><b>' + esc(region.id) + '</b><span>' + esc(region.component) + ' · ' + esc(region.kind) + (region.variant ? ' · ' + esc(region.variant) : '') + (region.itemPattern ? ' · ' + esc(region.itemPattern) : '') + (region.action ? ' · action:' + esc(region.action) : '') + '</span></li>';
+    return '<li><b>' + esc(region.id) + '</b><span>' + esc(region.component) + ' · ' + esc(region.kind) + (region.variant ? ' · ' + esc(region.variant) : '') + (region.itemPattern ? ' · ' + esc(region.itemPattern) : '') + (region.action ? ' · action:' + esc(region.action) : '') + (region.pane ? ' · pane:' + esc(region.pane) : '') + '</span></li>';
   }).join('');
   const facts = [
     ['page', esc(page.id)],
@@ -623,6 +739,8 @@ function renderMeta(spec, tokens, schemes) {
     ['contentPattern', esc(page.contentPattern)],
     ['primaryAction', esc(page.primaryAction)],
     ['intent', esc(page.intent)],
+    ['layout', esc(layoutFact(spec))],
+    ['frames', esc(frames.map(function (frame) { return frame.id + ' (' + frame.orientation + ' · ' + frame.widthClass + (frame.pane ? ' · ' + frame.pane : '') + ')'; }).join(' + '))],
     ['schemes', schemes.map(function (scheme) { return SCHEME_LABEL[scheme]; }).join(' + ')],
   ].map(function (entry) {
     return '<dt>' + entry[0] + '</dt><dd>' + entry[1] + '</dd>';
@@ -637,11 +755,17 @@ function renderMeta(spec, tokens, schemes) {
     '<p class="wd-note wd-t-caption1">占位文案与图形仅用于呈现布局层级；真实文案、状态数据与最终视觉由 Page Brief 与设计评审决定。原生编译、快照/UI、视觉评审与宿主加载均未执行。</p>' +
     '</section>';
 }
-function renderDocument(spec, tokens, schemes, annotate) {
+function renderDocument(spec, tokens, schemes, annotate, frames) {
   const page = spec.page || {};
   const title = (spec.accessibility && spec.accessibility.title) || page.id || 'Page';
   const tokenSha = crypto.createHash('sha256').update(fs.readFileSync(tokenFile())).digest('hex').slice(0, 12);
-  const devices = schemes.map(function (scheme) { return renderDevice(spec, tokens, scheme, annotate); }).join('\n');
+  const rows = frames.map(function (frame) {
+    const devices = schemes.map(function (scheme) { return renderDevice(spec, tokens, scheme, annotate, frame); }).join('\n');
+    return '<section class="wd-frame" data-frame="' + frame.id + '">' +
+      '<div class="wd-frame-head wd-t-caption2">' + esc(frame.label) + ' · ' + esc(frame.orientation) + ' · ' + esc(frame.widthClass) + (frame.pane ? ' · ' + esc(frame.pane) : '') + '</div>' +
+      '<div class="wd-devices">' + devices + '</div>' +
+      '</section>';
+  }).join('\n');
   return [
     '<!doctype html>',
     '<html lang="zh-CN">',
@@ -654,12 +778,10 @@ function renderDocument(spec, tokens, schemes, annotate) {
     '</style>',
     '</head>',
     '<body>',
-    '<main class="wd-board' + (annotate ? ' wd-board--annotate' : '') + '">',
+    '<main class="wd-board' + (annotate ? ' wd-board--annotate' : '') + (frames.some(function (frame) { return frame.id === 'split'; }) ? ' wd-board--wide' : '') + '">',
     renderHead(spec, tokens, schemes, tokenSha),
-    '<div class="wd-devices">',
-    devices,
-    '</div>',
-    renderMeta(spec, tokens, schemes),
+    rows,
+    renderMeta(spec, tokens, schemes, frames),
     '</main>',
     '</body>',
     '</html>',
@@ -826,7 +948,8 @@ function main() {
   if (!spec || typeof spec !== 'object') throw new Error('Page Spec must be a JSON object');
 
   const schemes = args.scheme === 'both' ? ['light', 'dark'] : [args.scheme];
-  const html = renderDocument(spec, tokens, schemes, Boolean(args.annotate));
+  const frames = resolveFrames(spec, args.frame);
+  const html = renderDocument(spec, tokens, schemes, Boolean(args.annotate), frames);
   if (args.out) {
     const out = path.resolve(args.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -839,6 +962,13 @@ function main() {
     mode: args.annotate ? 'annotate' : 'preview',
     scheme: args.scheme,
     schemes: schemes,
+    frame: args.frame,
+    // The three-part tuple this preview was rendered with. 1.1 specs have no layout, so they
+    // resolve to exactly one portrait frame and stay 390px wide.
+    frames: frames.map(function (frame) {
+      return { id: frame.id, orientation: frame.orientation, widthClass: frame.widthClass, pane: frame.pane, width: frame.width, minHeight: frame.minHeight };
+    }),
+    layout: spec.layout || null,
     out: args.out ? args.out : null,
     png: args.png ? args.png : null,
     bytes: Buffer.byteLength(html, 'utf8'),

@@ -21,7 +21,7 @@ node tools/pwa/serve.js      # http://localhost:4173
 ## 生成文件
 
 - `docs/*.html` — 从设计稿 wrapper 抽出的自包含画廊页面（已本地化脚本、注入锚点与移动端微调）
-- `data/index.json` — 画廊与 42 个条目（37 个组件 + 5 个场景配方）的索引，供首页搜索与查看器使用
+- `data/index.json` — 画廊与 45 个条目（37 个组件 + 5 个场景配方 + 3 个横版布局档）的索引，供首页搜索与查看器使用
 - `sw.js` — 预缓存清单与版本号，随内容自动更新
 - `assets/icons/` — 由 `node tools/pwa/make-icons.js` 从 `icon.svg` 生成
 

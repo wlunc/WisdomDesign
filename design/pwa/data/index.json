@@ -1,13 +1,13 @@
 {
-  "version": "81632f649623",
+  "version": "1c69f89c7810",
   "app": {
     "name": "Wisdom Design",
     "designVersion": "v1.0"
   },
   "totals": {
     "galleries": 4,
-    "specs": 42,
-    "sections": 5
+    "specs": 45,
+    "sections": 6
   },
   "galleries": [
     {
@@ -21,7 +21,7 @@
       "meta": "设计基础",
       "hasModes": false,
       "file": "docs/wisdom-light.html",
-      "count": 5
+      "count": 6
     },
     {
       "id": "components",
@@ -57,10 +57,10 @@
       "description": "家庭场景组件，以及 5 个由基础组件拼出的固定配方。",
       "icon": "blocks",
       "theme": "mid",
-      "meta": "6 个条目",
+      "meta": "9 个条目",
       "hasModes": true,
       "file": "docs/wisdom-patterns.html",
-      "count": 6
+      "count": 9
     }
   ],
   "specs": [
@@ -441,6 +441,33 @@
       "desc": "首页上进入某个家庭空间的入口。 不进组件库 ——它带着产品概念，进库会让库和这一个产品绑死。",
       "gallery": "patterns",
       "file": "docs/wisdom-patterns.html"
+    },
+    {
+      "id": "spec-landscapesingle",
+      "no": "L1",
+      "name": "LandscapeSingle",
+      "tier": "布局 · P1",
+      "desc": "手机横屏（Compact）仍是单列：边距 20、内容最大宽 640 居中；大标题降级为内联标题，Tab 栏保持底部等宽，不做双列。",
+      "gallery": "patterns",
+      "file": "docs/wisdom-patterns.html"
+    },
+    {
+      "id": "spec-listdetailsplit",
+      "no": "L2",
+      "name": "ListDetailSplit",
+      "tier": "布局 · P1",
+      "desc": "平板 / iPad 用 list + detail 两栏：容器总宽 ≥ 840 才分栏，list 320–360、detail ≥ 480；选中受控，空详情用空状态，返回清空选中。",
+      "gallery": "patterns",
+      "file": "docs/wisdom-patterns.html"
+    },
+    {
+      "id": "spec-compactdegraded",
+      "no": "L3",
+      "name": "CompactDegraded",
+      "tier": "布局 · P1",
+      "desc": "分栏页进入 compact 时只能由 adaptiveRules 显式退化：set.layoutVariant=single，且只写在更窄或同档 widthClass；容器不隐式改形态。",
+      "gallery": "patterns",
+      "file": "docs/wisdom-patterns.html"
     }
   ],
   "sections": [
@@ -471,6 +498,12 @@
     {
       "id": "sec-screens",
       "name": "双端屏幕",
+      "gallery": "preview",
+      "file": "docs/wisdom-light.html"
+    },
+    {
+      "id": "sec-landscape",
+      "name": "横版布局",
       "gallery": "preview",
       "file": "docs/wisdom-light.html"
     }

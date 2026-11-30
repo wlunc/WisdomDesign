@@ -50,10 +50,16 @@ node runtime/render-spec.js --file page-spec/examples/task-list.valid.json --out
 node runtime/render-spec.js --file my-spec.json --scheme dark --out preview-dark.html
 node runtime/render-spec.js --file my-spec.json --out preview.html --png preview.png
 node runtime/render-spec.js --file my-spec.json --annotate --out preview-annotated.html
+# 设备框参数化：{orientation, widthClass, pane} 四档
+node runtime/render-spec.js --file page-spec/examples/ipad-split.valid.json --frame split --out split.html
+node runtime/render-spec.js --file page-spec/examples/ipad-split.valid.json --frame landscape --out landscape.html
+node runtime/render-spec.js --file page-spec/examples/ipad-split.valid.json --frame degraded --out degraded.html
 ```
 
 - 默认输出**给人看的页面预览**：每个 scheme 一块手机屏幕，按 region 组合成页面（导航栏、列表、卡片、表单、FAB、Tab 栏等），浅 / 深色并排；占位文案取自 region 的 `intent`，不伪装成最终内容。人可以直接打开 HTML 读布局与层级。
-- 设备框目前固定 390px 竖屏手机；Page Spec 1.2 `layout` 的横版 / 分栏 / 显式退化三档预览属后续 P2（`{orientation, widthClass, pane}` 参数化），**未实现**，不要按 `layout` 推断预览已经验证过横版。
+- 设备框按 `{orientation, widthClass, pane}` 参数化，默认 `--frame auto` 按 Page Spec 的 `layout` 取档：1.1（无 `layout`）仍只输出 **390px 竖屏单列**；1.2 横屏单列追加 `landscape`（844 × 390，内容最大宽取 `content.maxWidth.compact`）；`listDetail` 追加 `split`（list pane 宽取 `pane.listWidth.default`，detail ≥ 480）；有显式 `adaptiveRules → single` 时再追加 `degraded`。
+- `--frame portrait|landscape|split|degraded` 强制单档，便于同一份 1.2 规格输出四档对照；`split` 需要规格声明 `layout.panes`（缺 panes 以退出码 2 报错，不猜分栏）。
+- 设备框尺寸、机身与屏幕圆角是呈现几何，不是设计令牌；内容最大宽、pane 宽、间距、颜色仍全部在运行时从 `tokens/wisdom.tokens.json` 读取。
 - `--annotate` 在同一页面上叠加 component / kind / variant / action 标签与页面事实表，供评审取证；默认预览不带这些调试标记。
 - 所有**应用内视觉数值在运行时从 `tokens/wisdom.tokens.json` 派生**（语义色槽、间距、圆角、字阶、阴影各生成一条 CSS 变量）。包内没有第二份配色，因此不存在「预览与令牌不一致」这种漂移。机身、屏幕圆角是呈现画布常量，不属于设计令牌。
 - 输出确定性：同一 spec 逐字节相同，无时间戳、无绝对路径、无脚本、无外链，可直接进 CI diff。

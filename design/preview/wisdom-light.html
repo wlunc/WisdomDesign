@@ -1647,6 +1647,30 @@ html&gt;body{padding:0}&lt;/style&gt;
 @media (prefers-reduced-motion:reduce){
   #wd-board *{animation:none!important}
 }
+
+/* 横版布局（P2）：三档示意 */
+#wd-board .wd-layouts{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start}
+#wd-board .wd-layout{display:flex;flex-direction:column;gap:8px;align-items:center;max-width:100%}
+#wd-board .wd-layout-cap{font-weight:600}
+#wd-board .wd-layout-cap span{font-weight:400}
+#wd-board .wd-layout-frame{padding:8px;border-radius:22px;background:var(--wd-frame);box-shadow:var(--wd-sh3)}
+#wd-board .wd-layout-screen{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:15px;background:var(--wd-canvas);color:var(--wd-text);overflow:hidden}
+#wd-board .wd-layout-screen--land{width:430px;height:198px}
+#wd-board .wd-layout-screen--tab{width:430px;height:300px}
+#wd-board .wd-layout-status{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.06em;color:var(--wd-text3)}
+#wd-board .wd-layout-nav{font-size:10px;font-weight:600;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--wd-hairline)}
+#wd-board .wd-layout-content{flex:1;display:flex;gap:8px;min-height:0}
+#wd-board .wd-layout-col{flex:1;display:flex;flex-direction:column;gap:5px;width:100%;max-width:300px;margin:0 auto}
+#wd-board .wd-layout-pane{display:flex;flex-direction:column;gap:5px;padding:6px;border:1px dashed var(--wd-hairline2);border-radius:10px;min-width:0}
+#wd-board .wd-layout-pane--list{width:140px;flex:none}
+#wd-board .wd-layout-pane--detail{flex:1}
+#wd-board .wd-layout-label{font-size:8px;font-weight:600;letter-spacing:.04em;color:var(--wd-text3);text-transform:uppercase}
+#wd-board .wd-layout-row{height:16px;border-radius:6px;background:var(--wd-card-solid);border:1px solid var(--wd-hairline);box-shadow:var(--wd-sh1)}
+#wd-board .wd-layout-row--on{outline:2px solid var(--wd-brand);outline-offset:-1px}
+#wd-board .wd-layout-card{flex:1;min-height:44px;border-radius:10px;background:var(--wd-card-solid);border:1px solid var(--wd-hairline);box-shadow:var(--wd-sh1)}
+#wd-board .wd-layout-tab{height:20px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--wd-glass);border:1px solid var(--wd-hairline);font-size:8px;color:var(--wd-text2)}
+#wd-board .wd-layout-badge{position:absolute;top:6px;right:6px;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;background:var(--wd-brand-tint);color:var(--wd-brand-strong);border:1px solid var(--wd-hairline)}
+#wd-board .wd-layout-note{max-width:430px;text-align:center}
 &lt;/style&gt;
 
 &lt;div class=&quot;wd-head&quot;&gt;
@@ -2057,6 +2081,74 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;wd-sec&quot;&gt;
+  &lt;h2&gt;横版布局&lt;/h2&gt;
+  &lt;p class=&quot;wd-note text-small text-muted&quot;&gt;横版不是把竖屏拉宽：手机横屏仍是单列（边距 20、内容最大宽 640 居中），平板才用 list + detail 两栏（容器总宽 ≥ 840，list 320–360、detail ≥ 480）。窄容器必须由 Page Spec 的 adaptiveRules 显式退化，容器不自行改形态。&lt;/p&gt;
+  &lt;div class=&quot;wd-layouts&quot;&gt;
+    &lt;div class=&quot;wd-layout&quot;&gt;
+      &lt;div class=&quot;wd-layout-cap text-small&quot;&gt;横版 · 单列 &lt;span class=&quot;text-muted&quot;&gt;Compact · 844 × 390&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;wd-layout-frame&quot;&gt;
+        &lt;div class=&quot;wd-layout-screen wd-layout-screen--land&quot;&gt;
+          &lt;div class=&quot;wd-layout-status&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;▮▮▮&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-nav&quot;&gt;家庭任务&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-content&quot;&gt;
+            &lt;div class=&quot;wd-layout-col&quot;&gt;
+              &lt;div class=&quot;wd-layout-label&quot;&gt;单列 · 内容最大宽 640&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;wd-layout-tab&quot;&gt;底部 Tab 栏 · 等宽 · 不转侧轨&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;wd-layout-note text-small text-muted&quot;&gt;大标题降级为内联标题 44 · 不做双列&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;wd-layout&quot;&gt;
+      &lt;div class=&quot;wd-layout-cap text-small&quot;&gt;分栏 · list + detail &lt;span class=&quot;text-muted&quot;&gt;Expanded · ≥ 840&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;wd-layout-frame&quot;&gt;
+        &lt;div class=&quot;wd-layout-screen wd-layout-screen--tab&quot;&gt;
+          &lt;div class=&quot;wd-layout-status&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;▮▮▮&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-nav&quot;&gt;任务&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-content&quot;&gt;
+            &lt;div class=&quot;wd-layout-pane wd-layout-pane--list&quot;&gt;
+              &lt;div class=&quot;wd-layout-label&quot;&gt;list · 320–360&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row wd-layout-row--on&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;wd-layout-pane wd-layout-pane--detail&quot;&gt;
+              &lt;div class=&quot;wd-layout-label&quot;&gt;detail · ≥ 480&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-card&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;wd-layout-note text-small text-muted&quot;&gt;选中受控 · 空详情用空状态 · 返回清空选中&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;wd-layout&quot;&gt;
+      &lt;div class=&quot;wd-layout-cap text-small&quot;&gt;compact 显式退化 &lt;span class=&quot;text-muted&quot;&gt;adaptiveRules → single&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;wd-layout-frame&quot;&gt;
+        &lt;div class=&quot;wd-layout-screen wd-layout-screen--land&quot;&gt;
+          &lt;span class=&quot;wd-layout-badge&quot;&gt;显式退化&lt;/span&gt;
+          &lt;div class=&quot;wd-layout-status&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;▮▮▮&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-nav&quot;&gt;任务&lt;/div&gt;
+          &lt;div class=&quot;wd-layout-content&quot;&gt;
+            &lt;div class=&quot;wd-layout-col&quot;&gt;
+              &lt;div class=&quot;wd-layout-label&quot;&gt;single · 原分栏页降为单列&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+              &lt;div class=&quot;wd-layout-row&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;wd-layout-tab&quot;&gt;容器不隐式改形态&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;wd-layout-note text-small text-muted&quot;&gt;只允许 listDetail → single · 只写在更窄或同档 widthClass&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -2605,7 +2697,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 &lt;/body&gt;
 &lt;/html&gt;
-"></iframe>
+""></iframe>
 <script>(() => {
   const frame = document.getElementById("codex-visualization");
   if (!(frame instanceof HTMLIFrameElement)) {

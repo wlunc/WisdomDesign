@@ -1370,6 +1370,24 @@ html>body{padding:0}</style>
 #wd-gal3 .wd-assign .it.off .wd-av{opacity:.4;filter:grayscale(.6)}
 #wd-gal3 .wd-assign .it.none .pick{border:1.5px dashed var(--g-line2);color:var(--g-text3)}
 #wd-gal3 .wd-assign .it.dim{opacity:.4}
+
+/* 横版布局三档（P2） */
+#wd-gal3 .lay{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;min-height:180px;padding:8px;border-radius:12px;background:var(--g-canvas);border:1px solid var(--g-line);color:var(--g-text)}
+#wd-gal3 .lay--tab{min-height:240px}
+#wd-gal3 .lay-status{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.06em;color:var(--g-text3)}
+#wd-gal3 .lay-nav{font-size:10px;font-weight:600;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--g-line)}
+#wd-gal3 .lay-body{flex:1;display:flex;gap:8px;min-height:0}
+#wd-gal3 .lay-col{flex:1;display:flex;flex-direction:column;gap:5px;width:100%;max-width:300px;margin:0 auto}
+#wd-gal3 .lay-pane{display:flex;flex-direction:column;gap:5px;padding:6px;border:1px dashed var(--g-line2);border-radius:9px;min-width:0}
+#wd-gal3 .lay-pane--list{width:140px;flex:none}
+#wd-gal3 .lay-pane--detail{flex:1}
+#wd-gal3 .lay-lab{font-size:8px;font-weight:600;letter-spacing:.04em;color:var(--g-text3);text-transform:uppercase}
+#wd-gal3 .lay-row{height:16px;border-radius:6px;background:var(--g-card-solid);border:1px solid var(--g-line)}
+#wd-gal3 .lay-row.on{outline:2px solid var(--g-brand);outline-offset:-1px}
+#wd-gal3 .lay-card{flex:1;min-height:44px;border-radius:9px;background:var(--g-card-solid);border:1px solid var(--g-line)}
+#wd-gal3 .lay-tab{height:18px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--g-glass);border:1px solid var(--g-line);font-size:8px;color:var(--g-text2)}
+#wd-gal3 .lay-badge{position:absolute;top:6px;right:6px;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;background:var(--g-surface);color:var(--g-brand-strong);border:1px solid var(--g-line)}
+#wd-gal3 .lay-note{font-size:11px;color:var(--g-text2);margin-top:2px}
 </style>
 
 <div class="gal-head">
@@ -1563,6 +1581,87 @@ html>body{padding:0}</style>
     <div class="cell wd-dark" data-label="深色" data-clone></div>
   </div>
   <div class="acts"><span class="act"><em>整卡可点</em> → 进入家庭空间，按下时整卡降到 96% 亮度</span><span class="act"><em>不加箭头</em> → 整卡可点时箭头是冗余的</span><span class="act"><em>成员只剩 1 人</em> → 显示"邀请家人一起用"，不显示孤立头像</span></div>
+</section>
+
+<!-- L1 横版单列 -->
+<section class="spec" id="spec-landscapesingle">
+  <div class="spec-head"><span class="spec-id">L1</span><h2 class="spec-name">LandscapeSingle</h2><span class="spec-tier">布局 · P1</span></div>
+  <p class="spec-desc text-small">手机横屏（Compact）仍是单列：边距 20、内容最大宽 640 居中；大标题降级为内联标题，Tab 栏保持底部等宽，不做双列。</p>
+  <p class="compose">Page Spec：<code>layout.orientation=landscape</code> + <code>viewport.widthClass=compact</code> + <code>layoutVariant=single</code> + <code>maxContentWidth=content.maxWidth.compact</code></p>
+  <div class="pair">
+    <div class="cell wd-light" data-label="横版 · 单列 · 844 × 390">
+      <div class="lay">
+        <div class="lay-status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="lay-nav">家庭任务</div>
+        <div class="lay-body"><div class="lay-col">
+          <div class="lay-lab">单列 · 内容最大宽 640</div>
+          <div class="lay-row"></div>
+          <div class="lay-row"></div>
+          <div class="lay-row"></div>
+        </div></div>
+        <div class="lay-tab">底部 Tab 栏 · 等宽 · 不转侧轨</div>
+      </div>
+      <div class="lay-note">边距 20 · 内联标题 44 · 不做双列</div>
+    </div>
+    <div class="cell wd-dark" data-label="深色" data-clone></div>
+  </div>
+  <div class="acts"><span class="act"><em>容器宽 &lt; 428</em> → 单列，内容 640 居中</span><span class="act"><em>横屏</em> → 大标题降级内联，滚动折叠逻辑不变</span><span class="act"><em>禁止</em> → 为手机横屏排双列</span></div>
+</section>
+
+<!-- L2 平板分栏 -->
+<section class="spec" id="spec-listdetailsplit">
+  <div class="spec-head"><span class="spec-id">L2</span><h2 class="spec-name">ListDetailSplit</h2><span class="spec-tier">布局 · P1</span></div>
+  <p class="spec-desc text-small">平板 / iPad 用 list + detail 两栏：容器总宽 ≥ 840 才分栏，list 320–360、detail ≥ 480；选中受控，空详情用空状态，返回清空选中。</p>
+  <p class="compose">Page Spec：<code>layoutVariant=listDetail</code> + <code>panes[list,detail]</code> + <code>pane.listWidth.*</code>；<code>regions[].pane</code> 引用 pane id</p>
+  <div class="pair">
+    <div class="cell wd-light" data-label="分栏 · Expanded · ≥ 840">
+      <div class="lay lay--tab">
+        <div class="lay-status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="lay-nav">任务</div>
+        <div class="lay-body">
+          <div class="lay-pane lay-pane--list">
+            <div class="lay-lab">list · 320–360</div>
+            <div class="lay-row on"></div>
+            <div class="lay-row"></div>
+            <div class="lay-row"></div>
+          </div>
+          <div class="lay-pane lay-pane--detail">
+            <div class="lay-lab">detail · ≥ 480</div>
+            <div class="lay-card"></div>
+            <div class="lay-row"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lay-note">分栏只在容器总宽 ≥ 840 时出现；不足 840 必须显式退化，不允许压窄两栏</div>
+    </div>
+    <div class="cell wd-dark" data-label="深色" data-clone></div>
+  </div>
+  <div class="acts"><span class="act"><em>选中</em> → 受控，容器只回调，宿主持有 selection</span><span class="act"><em>空详情</em> → WDEmptyState，不留白也不自动跳页</span><span class="act"><em>返回</em> → 清空选中</span></div>
+</section>
+
+<!-- L3 compact 显式退化 -->
+<section class="spec" id="spec-compactdegraded">
+  <div class="spec-head"><span class="spec-id">L3</span><h2 class="spec-name">CompactDegraded</h2><span class="spec-tier">布局 · P1</span></div>
+  <p class="spec-desc text-small">分栏页进入 compact 时只能由 adaptiveRules 显式退化：set.layoutVariant=single，且只写在更窄或同档 widthClass；容器不隐式改形态。</p>
+  <p class="compose">Page Spec：<code>adaptiveRules[{"when":{"widthClass":"compact"},"set":{"layoutVariant":"single"}}]</code></p>
+  <div class="pair">
+    <div class="cell wd-light" data-label="compact · 显式退化">
+      <div class="lay">
+        <span class="lay-badge">显式退化</span>
+        <div class="lay-status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="lay-nav">任务</div>
+        <div class="lay-body"><div class="lay-col">
+          <div class="lay-lab">single · 原分栏页降为单列</div>
+          <div class="lay-row"></div>
+          <div class="lay-row"></div>
+        </div></div>
+        <div class="lay-tab">容器不隐式改形态</div>
+      </div>
+      <div class="lay-note">单向：只允许 listDetail → single；写在更宽 widthClass 等于升级，校验报错</div>
+    </div>
+    <div class="cell wd-dark" data-label="深色" data-clone></div>
+  </div>
+  <div class="acts"><span class="act"><em>退化依据</em> → Page Spec 显式声明，不靠容器猜</span><span class="act"><em>窄容器</em> → 单列、边距 20、内容最大宽 640</span><span class="act"><em>禁止</em> → 把 single 升级为 listDetail</span></div>
 </section>
 </div>
 <script>
@@ -2205,3 +2304,4 @@ html>body{padding:0}</style>
 </script>
 </body>
 </html>
+"

@@ -8,7 +8,7 @@
 
 \`\`\`
 design/pwa/
-├── index.html               首页：四份画廊 + 42 个条目的索引 + 搜索
+├── index.html               首页：四份画廊 + 45 个条目的索引 + 搜索
 ├── viewer.html              全屏查看器：返回、浅/深/并排、分享
 ├── manifest.webmanifest     安装信息、图标、快捷方式
 ├── sw.js                    预缓存清单（由构建生成，含版本号）
@@ -40,9 +40,9 @@ node tools/pwa/build.js --check  # CI 校验生成物是否过期
 
 1. **拆 wrapper**：四份画廊是 Codex visualization 生成的 wrapper，真正页面在 iframe 的 \`data-srcdoc\` 里。构建反转义出完整 HTML，并去掉已经失效的 Codex host shim（它在独立打开时会因占位 JSON 报错）。
 2. **本地化运行时**：把 lucide 与 floating-ui 三个 CDN 脚本换成本地 \`vendor/\` 文件，CSP 收回为 \`'self'\`。这样断网后图标、tooltip 仍然可用。
-3. **加锚点**：给每个 \`<section class="spec">\` 写 \`id="spec-<name>"\`，给浅色预览的五个二级标题写 \`id="sec-<slug>"\`。首页索引与查看器深链都依赖这些 id。
+3. **加锚点**：给每个 \`<section class="spec">\` 写 \`id="spec-<name>"\`，给浅色预览的六个二级标题写 \`id="sec-<slug>"\`。首页索引与查看器深链都依赖这些 id。
 4. **加移动端模式桥**：注入 \`window.__wdPwaSetMode()\`，读取查看器传入的 \`?mode=light|dark|pair\`，并在画廊内原生 \`select\` 变化时 \`postMessage\` 回查看器，两边状态始终一致。
-5. **生成索引与缓存清单**：\`data/index.json\` 汇总四份画廊、42 个条目和版本号；\`sw.js\` 以内容哈希做版本，内容一变就换缓存。
+5. **生成索引与缓存清单**：\`data/index.json\` 汇总四份画廊、45 个条目（含浅色版预览新增的「横版布局」小节与 3 个布局条目）和版本号；\`sw.js\` 以内容哈希做版本，内容一变就换缓存。
 
 图标只在图形变化时重新生成：
 
@@ -111,7 +111,7 @@ node tools/pwa/build.js --check
 
 已在 Chrome 157 headless 的 390×844 与 320×568 视口验证：
 
-- 首页 4 张画廊卡片、42 条索引；搜索"按钮"命中 2 条；"高级组件"筛选 16 条
+- 首页 4 张画廊卡片、45 条索引（含「横版布局」小节与 L1–L3 三档缩略图）；搜索"按钮"命中 2 条；"高级组件"筛选 16 条
 - 深链 \`viewer.html?doc=components&spec=spec-button\` 正确滚动到 01 Button，顶部留 12px
 - 查看器浅 / 深 / 并排切换会同步 iframe 内的 \`select\`；iframe 内切换也会回传
 - 断网后首页、查看器、组件内容仍能打开（Service Worker 缓存 20 个 URL）

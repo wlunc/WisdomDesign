@@ -38,6 +38,7 @@ Xcode Preview 和 Android Studio Preview 都是开发者本机的东西，设计
 `ai/skill/runtime/render-spec.js` 把一份 Page Spec 渲染成给设计 / 产品直接看的页面预览：
 
 - 默认浅 / 深两块手机屏幕并排：导航栏、列表、卡片、表单、FAB、Tab 栏按 region 组合；默认不带调试标签，读起来就是一页。
+- 设备框按 `{orientation, widthClass, pane}` 参数化：1.1 规格仍是 390px 竖屏单列；1.2 规格按 `layout` 追加横版单列 / 分栏 / 显式退化档，也可用 `--frame portrait|landscape|split|degraded` 强制单档做四档对照（见 [09-layout §5.5](09-layout.md)）。
 - `--annotate` 在同一页上叠加 component / kind / variant / action 标签与页面事实表，用于评审取证。
 - 所有应用内视觉数值在运行时从 `tokens/wisdom.tokens.json` 派生；机身与屏幕圆角是呈现画布常量，不是设计令牌。包内没有第二份配色。
 - `--png` 可选：本机 headless Chrome / Chromium 把同一份 HTML 栅格化，方便聊天或工单里直接看；HTML 才是正式产物。

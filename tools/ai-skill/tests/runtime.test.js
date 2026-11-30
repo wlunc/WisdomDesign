@@ -258,6 +258,51 @@ test('render_spec preview reads as a page: phone screens, no region labels unles
   assert.doesNotMatch(light, /wd-theme-dark/, '--scheme light must not render a dark screen');
   assert.doesNotMatch(dark, /wd-theme-light/, '--scheme dark must not render a light screen');
 });
+// Page Spec 1.2 preview frames are a {orientation, widthClass, pane} tuple. 1.1 must keep exactly
+// one 390px portrait screen; the same 1.2 spec must be renderable at all four tiers so a reviewer
+// can compare portrait / landscape / split / degraded without editing the spec.
+test('render_spec keeps 1.1 at one 390px portrait frame and renders the four 1.2 tiers', () => {
+  const legacySpec = path.join(SKILL_ROOT, VALID_SPECS[0]);
+  const legacy = JSON.parse(run('node', [RENDERER, '--file', legacySpec, '--json']).stdout);
+  assert.deepStrictEqual(legacy.frames.map(frame => frame.id), ['portrait'], '1.1 must stay portrait-only');
+  assert.strictEqual(legacy.frames[0].width, 390, '1.1 keeps the 390px portrait frame');
+  const legacyHtml = run('node', [RENDERER, '--file', legacySpec]).stdout;
+  const legacyBody = legacyHtml.split('</style>')[1] || '';
+  assert.match(legacyBody, /wd-screen--portrait/);
+  assert.doesNotMatch(legacyBody, /data-frame="(landscape|split|degraded)"/, 'a 1.1 spec must not grow landscape frames');
+  assert.match(legacyHtml, /--wd-device-radius/, 'device geometry stays presentation-only CSS');
+
+  const splitSpec = path.join(SKILL_ROOT, 'page-spec/examples/ipad-split.valid.json');
+  for (const frame of ['portrait', 'landscape', 'split', 'degraded']) {
+    const result = run('node', [RENDERER, '--file', splitSpec, '--frame', frame, '--json']);
+    assert.strictEqual(result.status, 0, frame + ': ' + result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.deepStrictEqual(report.frames.map(entry => entry.id), [frame]);
+    const html = run('node', [RENDERER, '--file', splitSpec, '--frame', frame]).stdout;
+    assert.match(html, new RegExp('data-frame="' + frame + '"'), frame + ' marker must be in the HTML');
+  }
+
+  const tokens = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, '..', '..', 'tokens', 'wisdom.tokens.json'), 'utf8'));
+  const listWidth = tokens.pane.listWidth.default.$value;
+  const splitHtml = run('node', [RENDERER, '--file', splitSpec, '--frame', 'split']).stdout;
+  assert.match(splitHtml, new RegExp('data-pane="list" style="width: ' + listWidth + 'px"'), 'list pane width comes from pane.listWidth.default');
+  assert.match(splitHtml, /data-pane="detail"/);
+
+  const degraded = run('node', [RENDERER, '--file', path.join(SKILL_ROOT, 'page-spec/examples/compact-degraded.valid.json'), '--frame', 'degraded']).stdout;
+  assert.match(degraded, /adaptiveRules → single/, 'an explicit degradation must be visible');
+  const forced = run('node', [RENDERER, '--file', splitSpec, '--frame', 'degraded']).stdout;
+  assert.match(forced, /spec 未声明 adaptiveRules/, 'a forced tier must say the spec declares no degradation');
+
+  const auto = JSON.parse(run('node', [RENDERER, '--file', splitSpec, '--json']).stdout);
+  assert.deepStrictEqual(auto.frames.map(frame => frame.id), ['portrait', 'split'], 'auto follows layoutVariant=listDetail');
+  const landscapeAuto = JSON.parse(run('node', [RENDERER, '--file', path.join(SKILL_ROOT, 'page-spec/examples/landscape-primary.valid.json'), '--json']).stdout);
+  assert.deepStrictEqual(landscapeAuto.frames.map(frame => frame.id), ['portrait', 'landscape'], 'auto follows landscape single');
+});
+test('render_spec refuses a split frame without panes instead of inventing one', () => {
+  const result = run('node', [RENDERER, '--file', path.join(SKILL_ROOT, VALID_SPECS[0]), '--frame', 'split']);
+  assert.strictEqual(result.status, 2);
+  assert.match(result.stderr, /needs layout\.panes/);
+});
 test('render_spec --png rasterises the same HTML when a local browser exists', () => {
   const out = path.join(os.tmpdir(), 'preview-shot.html');
   const png = path.join(os.tmpdir(), 'preview-shot.png');

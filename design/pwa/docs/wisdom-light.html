@@ -1350,6 +1350,30 @@ html>body{padding:0}</style>
 @media (prefers-reduced-motion:reduce){
   #wd-board *{animation:none!important}
 }
+
+/* 横版布局（P2）：三档示意 */
+#wd-board .wd-layouts{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start}
+#wd-board .wd-layout{display:flex;flex-direction:column;gap:8px;align-items:center;max-width:100%}
+#wd-board .wd-layout-cap{font-weight:600}
+#wd-board .wd-layout-cap span{font-weight:400}
+#wd-board .wd-layout-frame{padding:8px;border-radius:22px;background:var(--wd-frame);box-shadow:var(--wd-sh3)}
+#wd-board .wd-layout-screen{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:15px;background:var(--wd-canvas);color:var(--wd-text);overflow:hidden}
+#wd-board .wd-layout-screen--land{width:430px;height:198px}
+#wd-board .wd-layout-screen--tab{width:430px;height:300px}
+#wd-board .wd-layout-status{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.06em;color:var(--wd-text3)}
+#wd-board .wd-layout-nav{font-size:10px;font-weight:600;text-align:center;padding-bottom:4px;border-bottom:1px solid var(--wd-hairline)}
+#wd-board .wd-layout-content{flex:1;display:flex;gap:8px;min-height:0}
+#wd-board .wd-layout-col{flex:1;display:flex;flex-direction:column;gap:5px;width:100%;max-width:300px;margin:0 auto}
+#wd-board .wd-layout-pane{display:flex;flex-direction:column;gap:5px;padding:6px;border:1px dashed var(--wd-hairline2);border-radius:10px;min-width:0}
+#wd-board .wd-layout-pane--list{width:140px;flex:none}
+#wd-board .wd-layout-pane--detail{flex:1}
+#wd-board .wd-layout-label{font-size:8px;font-weight:600;letter-spacing:.04em;color:var(--wd-text3);text-transform:uppercase}
+#wd-board .wd-layout-row{height:16px;border-radius:6px;background:var(--wd-card-solid);border:1px solid var(--wd-hairline);box-shadow:var(--wd-sh1)}
+#wd-board .wd-layout-row--on{outline:2px solid var(--wd-brand);outline-offset:-1px}
+#wd-board .wd-layout-card{flex:1;min-height:44px;border-radius:10px;background:var(--wd-card-solid);border:1px solid var(--wd-hairline);box-shadow:var(--wd-sh1)}
+#wd-board .wd-layout-tab{height:20px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--wd-glass);border:1px solid var(--wd-hairline);font-size:8px;color:var(--wd-text2)}
+#wd-board .wd-layout-badge{position:absolute;top:6px;right:6px;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;background:var(--wd-brand-tint);color:var(--wd-brand-strong);border:1px solid var(--wd-hairline)}
+#wd-board .wd-layout-note{max-width:430px;text-align:center}
 </style>
 
 <div class="wd-head">
@@ -1760,6 +1784,74 @@ html>body{padding:0}</style>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="wd-sec">
+  <h2 id="sec-landscape">横版布局</h2>
+  <p class="wd-note text-small text-muted">横版不是把竖屏拉宽：手机横屏仍是单列（边距 20、内容最大宽 640 居中），平板才用 list + detail 两栏（容器总宽 ≥ 840，list 320–360、detail ≥ 480）。窄容器必须由 Page Spec 的 adaptiveRules 显式退化，容器不自行改形态。</p>
+  <div class="wd-layouts">
+    <div class="wd-layout">
+      <div class="wd-layout-cap text-small">横版 · 单列 <span class="text-muted">Compact · 844 × 390</span></div>
+      <div class="wd-layout-frame">
+        <div class="wd-layout-screen wd-layout-screen--land">
+          <div class="wd-layout-status"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="wd-layout-nav">家庭任务</div>
+          <div class="wd-layout-content">
+            <div class="wd-layout-col">
+              <div class="wd-layout-label">单列 · 内容最大宽 640</div>
+              <div class="wd-layout-row"></div>
+              <div class="wd-layout-row"></div>
+              <div class="wd-layout-row"></div>
+            </div>
+          </div>
+          <div class="wd-layout-tab">底部 Tab 栏 · 等宽 · 不转侧轨</div>
+        </div>
+      </div>
+      <div class="wd-layout-note text-small text-muted">大标题降级为内联标题 44 · 不做双列</div>
+    </div>
+    <div class="wd-layout">
+      <div class="wd-layout-cap text-small">分栏 · list + detail <span class="text-muted">Expanded · ≥ 840</span></div>
+      <div class="wd-layout-frame">
+        <div class="wd-layout-screen wd-layout-screen--tab">
+          <div class="wd-layout-status"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="wd-layout-nav">任务</div>
+          <div class="wd-layout-content">
+            <div class="wd-layout-pane wd-layout-pane--list">
+              <div class="wd-layout-label">list · 320–360</div>
+              <div class="wd-layout-row wd-layout-row--on"></div>
+              <div class="wd-layout-row"></div>
+              <div class="wd-layout-row"></div>
+            </div>
+            <div class="wd-layout-pane wd-layout-pane--detail">
+              <div class="wd-layout-label">detail · ≥ 480</div>
+              <div class="wd-layout-card"></div>
+              <div class="wd-layout-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wd-layout-note text-small text-muted">选中受控 · 空详情用空状态 · 返回清空选中</div>
+    </div>
+    <div class="wd-layout">
+      <div class="wd-layout-cap text-small">compact 显式退化 <span class="text-muted">adaptiveRules → single</span></div>
+      <div class="wd-layout-frame">
+        <div class="wd-layout-screen wd-layout-screen--land">
+          <span class="wd-layout-badge">显式退化</span>
+          <div class="wd-layout-status"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="wd-layout-nav">任务</div>
+          <div class="wd-layout-content">
+            <div class="wd-layout-col">
+              <div class="wd-layout-label">single · 原分栏页降为单列</div>
+              <div class="wd-layout-row"></div>
+              <div class="wd-layout-row"></div>
+            </div>
+          </div>
+          <div class="wd-layout-tab">容器不隐式改形态</div>
+        </div>
+      </div>
+      <div class="wd-layout-note text-small text-muted">只允许 listDetail → single · 只写在更窄或同档 widthClass</div>
     </div>
   </div>
 </div>
@@ -2320,3 +2412,4 @@ html>body{padding:0}</style>
 }</style>
 </body>
 </html>
+"

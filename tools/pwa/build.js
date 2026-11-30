@@ -40,7 +40,7 @@ const GALLERIES = [
     meta: '设计基础',
     hasModes: false,
     expectedSpecs: 0,
-    expectedSections: 5,
+    expectedSections: 6,
   },
   {
     id: 'components',
@@ -82,10 +82,10 @@ const GALLERIES = [
     description: '家庭场景组件，以及 5 个由基础组件拼出的固定配方。',
     icon: 'blocks',
     theme: 'mid',
-    meta: '6 个条目',
+    meta: '9 个条目',
     hasModes: true,
     modeSelect: '#wd-gal3-mode',
-    expectedSpecs: 6,
+    expectedSpecs: 9,
   },
 ];
 
@@ -120,6 +120,7 @@ const SECTION_SLUGS = new Map([
   ['组件画廊', 'gallery'],
   ['动效', 'motion'],
   ['双端屏幕', 'screens'],
+  ['横版布局', 'landscape'],
 ]);
 
 const CSP = [
