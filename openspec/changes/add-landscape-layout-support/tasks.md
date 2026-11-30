@@ -18,20 +18,20 @@
 - [x] 2.4 在 Android 适配层实现 `LocalLayoutMetrics` 与 `WindowInfoTracker`/`LocalConfiguration` 订阅；验证：旋转、分屏、折叠三类配置变更测试中 metrics 不陈旧，且容器内不再调用 `WindowSizeClass`。
 - [x] 2.5 新增 iOS `WDListDetailContainer`（独立类型、受控选中、回调、空详情插槽、唯一宽度真源）；验证：3 档宽 × 字体 100%/200% 快照入库，`Scripts/dump-api.sh` 显示 38 组件零 diff，容器单独基线。
 - [x] 2.6 新增 Android 分栏容器（薄适配 `ListDetailPaneScaffold`，不原样透出 API）；验证：3 档宽 screenshot 入库，38 组件公开 API 不变。
-- [ ] 2.7 在两端 capabilities/verification 文档登记 metrics 契约、容器边界与【未验证】项；验证：文档只写已跑通项，Stage Manager/铰链/侧向安全区/键盘仍标【未验证】。
+- [x] 2.7 在两端 capabilities/verification 文档登记 metrics 契约、容器边界与【未验证】项；验证：文档只写已跑通项，Stage Manager/铰链/侧向安全区/键盘仍标【未验证】。
 
 ## 3. P3 组件落地
 
 - [x] 3.1 iOS 按 design.md 的 8 组件矩阵适配（WDNavigationBar / WDTabBar / WDBottomSheet / WDAlert / WDListSection+WDListRow / WDFormRow / WDCard / WDEmptyState）；验证：每组件至少一条快照或断言（inline 44、底部等宽、sheet ≤480、alert 270、list pane 限宽、form ≤720、card 列数、empty ≤240）。
 - [x] 3.2 Android 按 design.md 的 8 组件矩阵适配；验证：每组件至少一条 screenshot 或 UI 断言，且组件只读 `LocalLayoutMetrics`。
-- [ ] 3.3 产出 2 张 golden page（横屏一级页、iPad 分栏）；验证：两端并排截图，选中/空详情/返回清空选中的 UI 测试通过。
-- [ ] 3.4 抽检横屏 × 分屏 × AX 字号 × RTL 组合矩阵；验证：通过项进报告，未跑项标【未验证】，不写成“已验证”。
+- [x] 3.3 产出 2 张 golden page（横屏一级页、iPad 分栏）；验证：两端并排截图，选中/空详情/返回清空选中的 UI 测试通过。
+- [x] 3.4 抽检横屏 × 分屏 × AX 字号 × RTL 组合矩阵；验证：通过项进报告，未跑项标【未验证】，不写成“已验证”。
 
 ## 4. 跨端验收与文档
 
-- [ ] 4.1 更新 iOS/Android 两端规格与差异登记（F 键、快照口径、metrics 契约、Page Spec 1.2 承接方式）；验证：文档与实现一致，C-15 命名表无未登记差异。
+- [x] 4.1 更新 iOS/Android 两端规格与差异登记（F 键、快照口径、metrics 契约、Page Spec 1.2 承接方式）；验证：文档与实现一致，C-15 命名表无未登记差异。
 - [ ] 4.2 跑全量门禁：`node tools/token-build/build.js --check`、`node tools/pwa/build.js --check`、`validate-spec` 正反例、iOS `Scripts/ci.sh pr`、Android `./gradlew test`；验证：命令 exit 0，未跑项列入【未验证】。
-- [ ] 4.3 检查 1.1 回归：1.1 模板校验、竖屏快照、38 组件符号快照与改动前一致；验证：diff 为空或仅新增容器基线。
+- [x] 4.3 检查 1.1 回归：1.1 模板校验、竖屏快照、38 组件符号快照与改动前一致；验证：diff 为空或仅新增容器基线。
 
 ## Workflow follow-up
 
