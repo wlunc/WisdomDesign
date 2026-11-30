@@ -8,7 +8,7 @@
 - [x] 1.4 在 `tokens/wisdom.tokens.json` 增加 U 令牌（3 个断点、2 个内容最大宽、`pane.listWidth` 的 min/default/max），把 F 键写进 09-layout/平台文档而不进共享令牌；验证：`node tools/token-build/build.js --check` 通过，DTCG diff 只有新增键。
 - [x] 1.5 新增 3 个 1.2 Page Spec 模板（横屏一级页、iPad 分栏、compact 显式退化）；验证：三个模板 `validate-spec` 均通过，1.1 模板输出与改动前一致。
 - [x] 1.6 更新 AI skill 的 schema/validator/renderer 说明与 truth-source 引用，重新生成 core dist；验证：`node tools/ai-skill/cli.js build` 通过，生成物与源文件一致。
-- [ ] 1.7 扩展 `tools/token-build/build.js`，把 `breakpoint.*`、`content.maxWidth.*`、`pane.listWidth.*` 真正 emit 到两端生成物；验证：`WDTokens.swift`/`WDTokens.kt` 出现 428/744/640/720/320/360 常量，`node tools/token-build/build.js --check` 通过，两端删除手写镜像常量后编译/单测通过。
+- [x] 1.7 扩展 `tools/token-build/build.js`，把 `breakpoint.*`、`content.maxWidth.*`、`pane.listWidth.*` 真正 emit 到两端生成物；验证：`WDTokens.swift`/`WDTokens.kt` 出现 428/744/640/720/320/360 常量，`node tools/token-build/build.js --check` 通过，两端删除手写镜像常量后编译/单测通过。
 
 ## 2. P2 预览与两端底座
 
