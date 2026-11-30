@@ -30,7 +30,7 @@
 ## 4. 跨端验收与文档
 
 - [x] 4.1 更新 iOS/Android 两端规格与差异登记（F 键、快照口径、metrics 契约、Page Spec 1.2 承接方式）；验证：文档与实现一致，C-15 命名表无未登记差异。
-- [ ] 4.2 跑全量门禁：`node tools/token-build/build.js --check`、`node tools/pwa/build.js --check`、`validate-spec` 正反例、iOS `Scripts/ci.sh pr`、Android `./gradlew test`；验证：命令 exit 0，未跑项列入【未验证】。
+- [x] 4.2 跑全量门禁：`node tools/token-build/build.js --check`、`node tools/pwa/build.js --check`、`validate-spec` 正反例、iOS `Scripts/ci.sh pr`、Android `./gradlew test`；验证：命令 exit 0，未跑项列入【未验证】。
 - [x] 4.3 检查 1.1 回归：1.1 模板校验、竖屏快照、38 组件符号快照与改动前一致；验证：diff 为空或仅新增容器基线。
 
 ## Workflow follow-up
