@@ -23,7 +23,7 @@
 ## 3. P3 组件落地
 
 - [x] 3.1 iOS 按 design.md 的 8 组件矩阵适配（WDNavigationBar / WDTabBar / WDBottomSheet / WDAlert / WDListSection+WDListRow / WDFormRow / WDCard / WDEmptyState）；验证：每组件至少一条快照或断言（inline 44、底部等宽、sheet ≤480、alert 270、list pane 限宽、form ≤720、card 列数、empty ≤240）。
-- [ ] 3.2 Android 按 design.md 的 8 组件矩阵适配；验证：每组件至少一条 screenshot 或 UI 断言，且组件只读 `LocalLayoutMetrics`。
+- [x] 3.2 Android 按 design.md 的 8 组件矩阵适配；验证：每组件至少一条 screenshot 或 UI 断言，且组件只读 `LocalLayoutMetrics`。
 - [ ] 3.3 产出 2 张 golden page（横屏一级页、iPad 分栏）；验证：两端并排截图，选中/空详情/返回清空选中的 UI 测试通过。
 - [ ] 3.4 抽检横屏 × 分屏 × AX 字号 × RTL 组合矩阵；验证：通过项进报告，未跑项标【未验证】，不写成“已验证”。
 
