@@ -12,12 +12,12 @@
 
 ## 2. P2 预览与两端底座
 
-- [ ] 2.1 把 `ai/skill/runtime/render-spec.js` 的设备框参数化为 `{orientation, widthClass, pane}`，按 Page Spec 的 `layout` 渲染；验证：同一 1.2 spec 输出竖屏/横屏/分栏/退化 4 档 HTML，1.1 spec 仍为 390px 竖屏。
-- [ ] 2.2 更新 `design/preview`、`design/gallery` 与 PWA 构建，新增「横版·单列 / 分栏 / compact 显式退化」三档缩略图；验证：`node tools/pwa/build.js --check` 通过，三档缩略图可见。
+- [x] 2.1 把 `ai/skill/runtime/render-spec.js` 的设备框参数化为 `{orientation, widthClass, pane}`，按 Page Spec 的 `layout` 渲染；验证：同一 1.2 spec 输出竖屏/横屏/分栏/退化 4 档 HTML，1.1 spec 仍为 390px 竖屏。
+- [x] 2.2 更新 `design/preview`、`design/gallery` 与 PWA 构建，新增「横版·单列 / 分栏 / compact 显式退化」三档缩略图；验证：`node tools/pwa/build.js --check` 通过，三档缩略图可见。
 - [x] 2.3 在 iOS Foundation 实现 `WDSizeClass`/`WDLayoutMetrics` 与 `onGeometryChange` 单值重载注入（不使用 iOS 18 双值重载）；验证：注入单测覆盖竖屏/横屏/分屏，iOS 17 模拟器编译通过，未注入时默认竖屏 Compact。
-- [ ] 2.4 在 Android 适配层实现 `LocalLayoutMetrics` 与 `WindowInfoTracker`/`LocalConfiguration` 订阅；验证：旋转、分屏、折叠三类配置变更测试中 metrics 不陈旧，且容器内不再调用 `WindowSizeClass`。
+- [x] 2.4 在 Android 适配层实现 `LocalLayoutMetrics` 与 `WindowInfoTracker`/`LocalConfiguration` 订阅；验证：旋转、分屏、折叠三类配置变更测试中 metrics 不陈旧，且容器内不再调用 `WindowSizeClass`。
 - [x] 2.5 新增 iOS `WDListDetailContainer`（独立类型、受控选中、回调、空详情插槽、唯一宽度真源）；验证：3 档宽 × 字体 100%/200% 快照入库，`Scripts/dump-api.sh` 显示 38 组件零 diff，容器单独基线。
-- [ ] 2.6 新增 Android 分栏容器（薄适配 `ListDetailPaneScaffold`，不原样透出 API）；验证：3 档宽 screenshot 入库，38 组件公开 API 不变。
+- [x] 2.6 新增 Android 分栏容器（薄适配 `ListDetailPaneScaffold`，不原样透出 API）；验证：3 档宽 screenshot 入库，38 组件公开 API 不变。
 - [ ] 2.7 在两端 capabilities/verification 文档登记 metrics 契约、容器边界与【未验证】项；验证：文档只写已跑通项，Stage Manager/铰链/侧向安全区/键盘仍标【未验证】。
 
 ## 3. P3 组件落地
